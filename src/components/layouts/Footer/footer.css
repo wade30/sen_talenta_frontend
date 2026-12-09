@@ -1,0 +1,23 @@
+/* Effet de brillance subtil sur le Footer */
+.footer-newsletter-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-newsletter-glow::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    /* Gradient centré avec la teinte Bleu / Sky de SenTalenta (Blue 600) */
+    background: radial-gradient(circle at center, rgba(37, 99, 235, 0.12) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Prise en charge du mode sombre avec une lueur Sky adoucie */
+.dark .footer-newsletter-glow::before {
+    background: radial-gradient(circle at center, rgba(14, 165, 233, 0.08) 0%, transparent 70%);
+}

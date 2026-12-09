@@ -1,0 +1,863 @@
+
+import { lazy, Suspense } from "react";
+import {
+    Routes,
+    Route,
+    Navigate,
+    useParams,
+} from "react-router-dom";
+
+import RoleBasedRoute from "./RoleBasedRoute.jsx";
+import PublicLayout from "../layouts/PublicLayout.jsx";
+import AuthLayout from "../layouts/AuthLayout.jsx";
+import DashboardShell from "../layouts/DashboardShell.jsx";
+
+import Notifications from "@/components/layouts/topbar/Notifications.jsx";
+import Overview from "@/pages/Course/Overview.jsx";
+
+import { ROLES } from "../config/roles.js";
+
+// Chargement différé des pages
+const PageLoader = () => (
+    <div
+        className="grid min-h-[60vh] w-full place-items-center p-8"
+        role="status"
+        aria-live="polite"
+    >
+        <div className="bande-wax w-28 animate-pulse rounded-full" />
+        <span className="sr-only">Chargement…</span>
+    </div>
+);
+
+const page = (loader) => lazy(loader);
+
+// Pages publiques
+const Home = page(() => import("../pages/Home"));
+const About = page(() => import("../pages/About"));
+const Projects = page(() => import("../pages/Projects"));
+const ProjectDetail = page(() => import("../pages/Project"));
+const Contributions = page(() => import("../pages/Contributions"));
+const Talents = page(() => import("../pages/Talents"));
+const TalentDetail = page(() => import("../pages/Talent"));
+const Programs = page(() => import("../pages/Programs"));
+const ProgramDetail = page(() => import("../pages/Program"));
+const Opportunities = page(() => import("../pages/Opportunities"));
+const OpportunityDetail = page(() => import("../pages/Opportunity"));
+const Training = page(() => import("../pages/Training"));
+const CourseDetail = page(() => import("../pages/Course"));
+const Events = page(() => import("../pages/Events"));
+const EventDetail = page(() => import("../pages/Event"));
+const Community = page(() => import("../pages/Community"));
+const Partners = page(() => import("../pages/Partners"));
+const News = page(() => import("../pages/News"));
+const ArticleDetail = page(() => import("../pages/Article"));
+const Contact = page(() => import("../pages/Contact"));
+const Search = page(() => import("../pages/Search"));
+const FAQ = page(() => import("../pages/FAQ"));
+const Legal = page(() => import("../pages/Legal"));
+const Ecosystem = page(() => import("../pages/Ecosystem"));
+const Pricing = page(() => import("../pages/Pricing"));
+const Trust = page(() => import("../pages/Trust"));
+
+// Authentification
+const Login = page(() => import("../pages/Auth/Login"));
+const Register = page(() => import("../pages/Auth/Register"));
+const ForgotPassword = page(
+    () => import("../pages/Auth/ForgotPassword")
+);
+const ResetPassword = page(
+    () => import("../pages/Auth/ResetPassword")
+);
+const VerifyOTP = page(() => import("../pages/Auth/VerifyOTP"));
+const VerifyEmail = page(() => import("../pages/Auth/VerifyEmail"));
+
+// Tableau de bord
+/**const Overview = page(() => import("../pages/Dashboard/Overview"));
+const Profile = page(() => import("../pages/Dashboard/Profile"));
+const DashboardProjects = page(
+    () => import("../pages/Dashboard/Projects")
+);
+const Donations = page(() => import("../pages/Dashboard/Donations"));
+const Wallet = page(() => import("../pages/Dashboard/Wallet"));
+const Mentoring = page(() => import("../pages/Dashboard/Mentoring"));
+const Notifications = page(
+    () => import("../pages/Dashboard/Notifications")
+);
+const Settings = page(() => import("../pages/Dashboard/Settings"));
+const Validation = page(
+    () => import("../pages/Dashboard/Validation")
+);
+*/
+// Pages d'erreur
+const Unauthorized = page(
+    () => import("../pages/Errors/Unauthorized")
+);
+const Forbidden = page(() => import("../pages/Errors/Forbidden"));
+const NotFound = page(() => import("../pages/Errors/NotFound"));
+const ServerError = page(
+    () => import("../pages/Errors/ServerError")
+);
+
+// Modules disponibles
+const MODULES = {
+    /*profile: <Profile />,
+    "projects/*": <DashboardProjects />,
+    "donations/*": <Donations />,
+    "wallet/*": <Wallet />,
+    "mentoring/*": <Mentoring />,
+    "validation/*": <Validation />,
+    "settings/*": <Settings />,*/
+    "notifications/*": <Notifications />,
+};
+
+// Modules autorisés par rôle de tableau de bord
+const MODULES_PAR_ROLE = {
+    creative: [
+        "profile",
+        "projects/*",
+        "donations/*",
+        "wallet/*",
+        "mentoring/*",
+        "notifications/*",
+        "settings/*",
+    ],
+    donor: [
+        "profile",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+    organization: [
+        "profile",
+        "projects/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+    mentor: [
+        "profile",
+        "mentoring/*",
+        "notifications/*",
+        "settings/*",
+    ],
+    investor: [
+        "profile",
+        "projects/*",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+    admin: [
+        "profile",
+        "projects/*",
+        "validation/*",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+};
+
+/**
+ * Convertit le rôle ou le type de compte reçu du backend
+ * en clé de rôle utilisée par les routes.
+ *
+ * Vérifie cette correspondance avec tes choix métier et roles.js.
+ */
+const ROLE_ALIASES = {
+    creative: "creative",
+    artiste: "creative",
+    artist: "creative",
+
+    donor: "donor",
+    backer: "donor",
+
+    organization: "organization",
+    project_holder: "organization",
+
+    mentor: "mentor",
+    coach: "mentor",
+
+    investor: "investor",
+    investisseur: "investor",
+
+    admin: "admin",
+};
+
+function normalizeRole(user) {
+    const rawRole = user?.role ?? user?.account_type;
+
+    if (typeof rawRole !== "string") return null;
+
+    return ROLE_ALIASES[rawRole.trim().toLowerCase()] ?? null;
+}
+
+// Ancien lien /projects/:id/contribution
+function AncienneRouteContribution() {
+    const { id } = useParams();
+
+    return (
+        <Navigate
+            to={`/projects/${encodeURIComponent(id)}/contribute`}
+            replace
+        />
+    );
+}
+
+// Redirection vers l'espace correspondant au rôle
+function RedirectionEspace({ currentUser, isLoading }) {
+    if (isLoading) return <PageLoader />;
+
+    if (!currentUser) {
+        return <Navigate to="/auth/login" replace />;
+    }
+
+    const role = normalizeRole(currentUser);
+    const target = role ? ROLES[role]?.base : null;
+
+    // Un utilisateur connecté sans espace de tableau de bord
+    // défini revient à l'accueil plutôt qu'à la page de connexion.
+    if (!target) {
+        return <Navigate to="/" replace />;
+    }
+
+    return <Navigate to={target} replace />;
+}
+
+export default function AppRoutes({currentUser, isLoadingSession = false,}) {
+    const userRole = normalizeRole(currentUser);
+
+    return (
+        <Suspense fallback={<PageLoader />}>
+            <Routes>
+                {/* Routes publiques */}
+                <Route element={<PublicLayout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/projects/:id" element={<ProjectDetail />} />
+                    <Route
+                        path="/projects/:id/contribute"
+                        element={<Contributions />}
+                    />
+                    <Route
+                        path="/projects/:id/contribution"
+                        element={<AncienneRouteContribution />}
+                    />
+
+                    <Route
+                        path="/campaigns"
+                        element={<Navigate to="/projects" replace />}
+                    />
+                    <Route
+                        path="/campaigns/:id"
+                        element={<Navigate to="/projects" replace />}
+                    />
+
+                    <Route path="/talents" element={<Talents />} />
+                    <Route path="/talents/:id" element={<TalentDetail />} />
+                    <Route path="/programs" element={<Programs />} />
+                    <Route path="/programs/:id" element={<ProgramDetail />} />
+                    <Route path="/opportunities" element={<Opportunities />} />
+                    <Route
+                        path="/opportunities/:id"
+                        element={<OpportunityDetail />}
+                    />
+                    <Route path="/training" element={<Training />} />
+                    <Route path="/training/:id" element={<CourseDetail />} />
+                    <Route path="/events" element={<Events />} />
+                    <Route path="/events/:id" element={<EventDetail />} />
+
+                    <Route path="/ecosystem" element={<Ecosystem />} />
+                    <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/trust" element={<Trust />} />
+                    <Route path="/community" element={<Community />} />
+                    <Route path="/partners" element={<Partners />} />
+                    <Route path="/news" element={<News />} />
+                    <Route path="/news/:id" element={<ArticleDetail />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/search" element={<Search />} />
+                    <Route path="/faq" element={<FAQ />} />
+                    <Route path="/legal/*" element={<Legal />} />
+                </Route>
+
+                {/* Authentification */}
+                <Route path="/auth" element={<AuthLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="login" replace />}
+                    />
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route
+                        path="forgot-password"
+                        element={<ForgotPassword />}
+                    />
+                    <Route
+                        path="reset-password"
+                        element={<ResetPassword />}
+                    />
+                    <Route path="verify-otp" element={<VerifyOTP />} />
+                    <Route path="verify-email" element={<VerifyEmail />} />
+                </Route>
+
+                {/* Espaces protégés */}
+                {Object.keys(MODULES_PAR_ROLE).map((role) => {
+                    const roleConfig = ROLES[role];
+
+                    // Évite un crash si roles.js ne définit pas cette clé.
+                    if (!roleConfig?.base) {
+                        console.error(
+                            `[SEN TALENTA] Le rôle "${role}" est absent de roles.js.`
+                        );
+                        return null;
+                    }
+
+                    const allowedRoles =
+                        role === "admin" ? ["admin"] : [role, "admin"];
+
+                    return (
+                        <Route
+                            key={`rbac-${role}`}
+                            element={
+                                <RoleBasedRoute
+                                    userRole={userRole}
+                                    allowedRoles={allowedRoles}
+                                    isLoading={isLoadingSession}
+                                />
+                            }
+                        >
+                            <Route
+                                path={roleConfig.base}
+                                element={
+                                    <DashboardShell
+                                        role={role}
+                                        modules={MODULES_PAR_ROLE[role]}
+                                    />
+                                }
+                            >
+                                <Route index element={<Overview />} />
+
+                                {MODULES_PAR_ROLE[role].map((modulePath) => (
+                                    <Route
+                                        key={`${role}-${modulePath}`}
+                                        path={modulePath}
+                                        element={MODULES[modulePath]}
+                                    />
+                                ))}
+                            </Route>
+                        </Route>
+                    );
+                })}
+
+                {/* Redirection générale du tableau de bord */}
+                <Route
+                    path="/dashboard"
+                    element={
+                        <RedirectionEspace
+                            currentUser={currentUser}
+                            isLoading={isLoadingSession}
+                        />
+                    }
+                />
+
+                {/* Erreurs */}
+                <Route path="/401" element={<Unauthorized />} />
+                <Route path="/403" element={<Forbidden />} />
+                <Route path="/500" element={<ServerError />} />
+                <Route path="/404" element={<NotFound />} />
+                <Route
+                    path="*"
+                    element={<Navigate to="/404" replace />}
+                />
+            </Routes>
+        </Suspense>
+    );
+}
+
+________________________________________________________
+
+import { lazy, Suspense } from "react";
+import {
+    Routes,
+    Route,
+    Navigate,
+    useParams,
+} from "react-router-dom";
+
+import RoleBasedRoute from "./RoleBasedRoute.jsx";
+import PublicLayout from "../layouts/PublicLayout.jsx";
+import AuthLayout from "../layouts/AuthLayout.jsx";
+import DashboardShell from "../layouts/DashboardShell.jsx";
+
+import { ROLES } from "../config/roles.js";
+import Overview from "@/pages/Course/Overview.jsx";
+
+// Chargement différé
+const PageLoader = () => (
+    <div
+        className="grid min-h-[60vh] w-full place-items-center p-8"
+        role="status"
+        aria-live="polite"
+    >
+        <div className="bande-wax w-28 animate-pulse rounded-full" />
+        <span className="sr-only">Chargement...</span>
+    </div>
+);
+
+const page = (loader) => lazy(loader);
+
+// Pages publiques
+const Home = page(() => import("../pages/Home"));
+const About = page(() => import("../pages/About"));
+const Projects = page(() => import("../pages/Projects"));
+const ProjectDetail = page(() => import("../pages/Project"));
+const CreateProject = page(
+    () => import("../pages/Project/CreateProject")
+);
+const Contributions = page(
+    () => import("../pages/Contributions")
+);
+
+const Talents = page(() => import("../pages/Talents"));
+const TalentDetail = page(() => import("../pages/Talent"));
+const Programs = page(() => import("../pages/Programs"));
+const ProgramDetail = page(() => import("../pages/Program"));
+const Opportunities = page(() => import("../pages/Opportunities"));
+const OpportunityDetail = page(
+    () => import("../pages/Opportunity")
+);
+const Training = page(() => import("../pages/Training"));
+const CourseDetail = page(() => import("../pages/Course"));
+const Events = page(() => import("../pages/Events"));
+const EventDetail = page(() => import("../pages/Event"));
+const Community = page(() => import("../pages/Community"));
+const Partners = page(() => import("../pages/Partners"));
+const News = page(() => import("../pages/News"));
+const ArticleDetail = page(() => import("../pages/Article"));
+const Contact = page(() => import("../pages/Contact"));
+const Search = page(() => import("../pages/Search"));
+const FAQ = page(() => import("../pages/FAQ"));
+const Legal = page(() => import("../pages/Legal"));
+const Ecosystem = page(() => import("../pages/Ecosystem"));
+const Pricing = page(() => import("../pages/Pricing"));
+const Trust = page(() => import("../pages/Trust"));
+
+// Authentification
+const Login = page(() => import("../pages/Auth/Login"));
+const Register = page(() => import("../pages/Auth/Register"));
+const ForgotPassword = page(
+    () => import("../pages/Auth/ForgotPassword")
+);
+const ResetPassword = page(
+    () => import("../pages/Auth/ResetPassword")
+);
+const VerifyOTP = page(() => import("../pages/Auth/VerifyOTP"));
+const VerifyEmail = page(
+    () => import("../pages/Auth/VerifyEmail")
+);
+
+// Tableau de bord
+/**
+const Overview = page(
+    () => import("../pages/Dashboard/Overview")
+);*/
+const Profile = page(
+    () => import("../pages/Dashboard/Profile")
+);
+const DashboardProjects = page(
+    () => import("../pages/Dashboard/Projects")
+);/**
+const Donations = page(
+    () => import("../pages/Dashboard/Donations")
+);
+const Wallet = page(
+    () => import("../pages/Dashboard/Wallet")
+);
+const Mentoring = page(
+    () => import("../pages/Dashboard/Mentoring")
+);
+const DashboardNotifications = page(
+    () => import("../pages/Dashboard/Notifications")
+);
+const Settings = page(
+    () => import("../pages/Dashboard/Settings")
+);
+const Validation = page(
+    () => import("../pages/Dashboard/Validation")
+);
+*/
+// Erreurs
+const Unauthorized = page(
+    () => import("../pages/Errors/Unauthorized")
+);
+const Forbidden = page(
+    () => import("../pages/Errors/Forbidden")
+);
+const NotFound = page(
+    () => import("../pages/Errors/NotFound")
+);
+const ServerError = page(
+    () => import("../pages/Errors/ServerError")
+);
+
+// Composants associés aux chemins de modules.
+// Les clés doivent correspondre exactement aux valeurs
+// de MODULES_PAR_ROLE.
+/**const MODULES = {
+    profile: <Profile />,
+    "projects/*": <DashboardProjects />,
+    "donations/*": <Donations />,
+    "wallet/*": <Wallet />,
+    "mentoring/*": <Mentoring />,
+    "notifications/*": <DashboardNotifications />,
+    "settings/*": <Settings />,
+    "validation/*": <Validation />,
+};*/
+
+// Modules accessibles par espace.
+const MODULES = {
+    profile: <Profile />,
+    "projects/*": <DashboardProjects />,
+    /*"donations/*": <Donations />,
+    "wallet/*": <Wallet />,
+    "mentoring/*": <Mentoring />,
+    "validation/*": <Validation />,
+    "settings/*": <Settings />,
+    "notifications/*": <Notifications />,*/
+
+};
+// Ces clés doivent exister dans roles.js.
+const MODULES_PAR_ROLE = {
+    creative: [
+        "profile",
+        "projects/*",
+        "donations/*",
+        "wallet/*",
+        "mentoring/*",
+        "notifications/*",
+        "settings/*",
+    ],
+
+    donor: [
+        "profile",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+
+    organization: [
+        "profile",
+        "projects/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+
+    mentor: [
+        "profile",
+        "mentoring/*",
+        "notifications/*",
+        "settings/*",
+    ],
+
+    investor: [
+        "profile",
+        "projects/*",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+
+    admin: [
+        "profile",
+        "projects/*",
+        "validation/*",
+        "donations/*",
+        "wallet/*",
+        "notifications/*",
+        "settings/*",
+    ],
+};
+
+// Correspondance entre les valeurs du backend et les espaces
+// frontend. Les alias historiques sont conservés explicitement.
+const ROLE_ALIASES = {
+    user: "donor",
+    backer: "donor",
+    donor: "donor",
+
+    project_holder: "organization",
+    organization: "organization",
+
+    creative: "creative",
+    artiste: "creative",
+    artist: "creative",
+
+    mentor: "mentor",
+    coach: "mentor",
+
+    investor: "investor",
+    investisseur: "investor",
+
+    admin: "admin",
+};
+
+function normalizeRole(user) {
+    const rawRole = user?.account_type ?? user?.role;
+
+    if (typeof rawRole !== "string") {
+        return null;
+    }
+
+    return ROLE_ALIASES[rawRole.trim().toLowerCase()] ?? null;
+}
+
+// Redirection de l'ancien lien de contribution.
+function AncienneRouteContribution() {
+    const { id } = useParams();
+
+    return (
+        <Navigate
+            to={`/projects/${encodeURIComponent(id)}/contribute`}
+            replace
+        />
+    );
+}
+
+// Redirection vers l'espace correspondant au rôle.
+function RedirectionEspace({ currentUser, isLoading }) {
+    if (isLoading) {
+        return <PageLoader />;
+    }
+
+    if (!currentUser) {
+        return <Navigate to="/auth/login" replace />;
+    }
+
+    const role = normalizeRole(currentUser);
+    const target = role ? ROLES[role]?.base : null;
+
+    if (!target) {
+        return <Navigate to="/403" replace />;
+    }
+
+    return <Navigate to={target} replace />;
+}
+
+export default function AppRoutes({currentUser, isLoadingSession = false,}) {
+    const userRole = normalizeRole(currentUser);
+
+    return (
+        <Suspense fallback={<PageLoader />}>
+            <Routes>
+                {/* Pages publiques */}
+                <Route element={<PublicLayout />}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+
+                    <Route
+                        path="/projects"
+                        element={<Projects />}
+                    />
+                    <Route
+                        path="/projects/:id"
+                        element={<ProjectDetail />}
+                    />
+                    <Route
+                        path="/projects/:id/contribute"
+                        element={<Contributions />}
+                    />
+                    <Route
+                        path="/projects/:id/contribution"
+                        element={<AncienneRouteContribution />}
+                    />
+
+                    <Route
+                        path="/projets/deposer"
+                        element={<CreateProject />}
+                    />
+
+                    <Route
+                        path="/campaigns"
+                        element={<Navigate to="/projects" replace />}
+                    />
+                    <Route
+                        path="/campaigns/:id"
+                        element={<Navigate to="/projects" replace />}
+                    />
+
+                    <Route path="/talents" element={<Talents />} />
+                    <Route
+                        path="/talents/:id"
+                        element={<TalentDetail />}
+                    />
+
+                    <Route path="/programs" element={<Programs />} />
+                    <Route
+                        path="/programs/:id"
+                        element={<ProgramDetail />}
+                    />
+
+                    <Route
+                        path="/opportunities"
+                        element={<Opportunities />}
+                    />
+                    <Route
+                        path="/opportunities/:id"
+                        element={<OpportunityDetail />}
+                    />
+
+                    <Route path="/training" element={<Training />} />
+                    <Route
+                        path="/training/:id"
+                        element={<CourseDetail />}
+                    />
+
+                    <Route path="/events" element={<Events />} />
+                    <Route
+                        path="/events/:id"
+                        element={<EventDetail />}
+                    />
+
+                    <Route path="/ecosystem" element={<Ecosystem />} />
+                    <Route path="/pricing" element={<Pricing />} />
+                    <Route path="/trust" element={<Trust />} />
+                    <Route path="/community" element={<Community />} />
+                    <Route path="/partners" element={<Partners />} />
+                    <Route path="/news" element={<News />} />
+                    <Route
+                        path="/news/:id"
+                        element={<ArticleDetail />}
+                    />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/search" element={<Search />} />
+                    <Route path="/faq" element={<FAQ />} />
+                    <Route path="/legal/*" element={<Legal />} />
+                </Route>
+
+                {/* Compatibilité avec les anciennes URL */}
+                <Route
+                    path="/login"
+                    element={<Navigate to="/auth/login" replace />}
+                />
+                <Route
+                    path="/register"
+                    element={<Navigate to="/auth/register" replace />}
+                />
+
+                {/* Authentification */}
+                <Route path="/auth" element={<AuthLayout />}>
+                    <Route
+                        index
+                        element={<Navigate to="login" replace />}
+                    />
+                    <Route path="login" element={<Login />} />
+                    <Route path="register" element={<Register />} />
+                    <Route
+                        path="forgot-password"
+                        element={<ForgotPassword />}
+                    />
+                    <Route
+                        path="reset-password"
+                        element={<ResetPassword />}
+                    />
+                    <Route path="verify-otp" element={<VerifyOTP />} />
+                    <Route
+                        path="verify-email"
+                        element={<VerifyEmail />}
+                    />
+                </Route>
+
+                {/* Espaces protégés */}
+                {Object.entries(MODULES_PAR_ROLE).map(
+                    ([role, modulePaths]) => {
+                        const roleConfig = ROLES[role];
+
+                        if (!roleConfig?.base) {
+                            return null;
+                        }
+
+                        const allowedRoles =
+                            role === "admin"
+                                ? ["admin"]
+                                : [role];
+
+                        return (
+                            <Route
+                                key={`rbac-${role}`}
+                                element={
+                                    <RoleBasedRoute
+                                        userRole={userRole}
+                                        allowedRoles={allowedRoles}
+                                        isLoading={isLoadingSession}
+                                    />
+                                }
+                            >
+                                <Route
+                                    path={roleConfig.base}
+                                    element={
+                                        <DashboardShell
+                                            role={role}
+                                            modules={modulePaths}
+                                        />
+                                    }
+                                >
+                                    <Route
+                                        index
+                                        element={<Overview />}
+                                    />
+                                    <Route path="profile" element={<Profile />} />
+
+                                    { modulePaths.map((modulePath) => {
+                                        const element = MODULES[modulePath];
+
+                                        if (!element) {
+                                            return null;
+                                        }
+
+                                        return (
+                                            <Route
+                                                key={`${role}-${modulePath}`}
+                                                path={modulePath}
+                                                element={element}
+                                            />
+                                        );
+                                    })}
+                                </Route>
+                            </Route>
+                        );
+                    }
+                )}
+
+                {/* Entrée générale du tableau de bord */}
+                <Route
+                    path="/dashboard"
+                    element={
+                        <RedirectionEspace
+                            currentUser={currentUser}
+                            isLoading={isLoadingSession}
+                        />
+                    }
+                />
+
+                {/* Erreurs */}
+                <Route path="/401" element={<Unauthorized />} />
+                <Route path="/403" element={<Forbidden />} />
+                <Route path="/404" element={<NotFound />} />
+                <Route path="/500" element={<ServerError />} />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/404" replace />}
+                />
+            </Routes>
+        </Suspense>
+    );
+}
+

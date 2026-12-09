@@ -1,0 +1,14 @@
+// Liste d'intérêt pour les services à valeur ajoutée (visibilité, mise en avant) dont les tarifs restent à fixer.
+import { http, choisir } from './http.js';
+import { db, persister, pause } from '../mock/db.js';
+
+const reel = { inscrire: (payload) => http.post('/waitlist/', payload).then((r) => r.data) };
+const demo = {
+    async inscrire(payload) {
+        await pause(250);
+        db().interets.push({ ...payload, date: new Date().toISOString() }); persister();
+        return { detail: 'ok' };
+    },
+};
+export const interestService = choisir(reel, demo);
+export default interestService;

@@ -1,0 +1,56 @@
+import { http, choisir, ApiError } from './http.js';
+import { db, persister, pause, nouvelId } from '../mock/db.js';
+import { etapeProjet } from '../../lib/etape.js';
+
+const data = (r) => r.data;
+
+const reel = {
+    liste: (params) => http.get('/projects/', { params }).then(data),
+    detail: (id) => http.get(`/projects/${id}/`).then(data),
+    creer: (payload) => http.post('/projects/', payload).then(data),
+    soumettre: (id) => http.post(`/projects/${id}/submit/`).then(data),
+    mesProjets: () => http.get('/projects/mine/').then(data),
+};
+
+const demo = {
+    async liste({ q = '', secteur = 'all', etape = 'all', region = 'all', tri = 'populaire', page = 1, taille = 6 } = {}) {
+        await pause(200);
+        let items = db().projets.filter((p) => p.statut === 'publie');
+        if (secteur !== 'all') items = items.filter((p) => p.secteur === secteur);
+        if (etape !== 'all') items = items.filter((p) => etapeProjet(p) === etape);
+        if (region !== 'all') items = items.filter((p) => p.region === region);
+        const terme = q.trim().toLowerCase();
+        if (terme) items = items.filter((p) => `${p.titre} ${p.resume} ${p.ville} ${p.porteur.nom}`.toLowerCase().includes(terme));
+        const tris = {
+            populaire: (a, b) => b.contributeurs - a.contributeurs,
+            recent: (a, b) => new Date(b.fin) - new Date(a.fin),
+            fin: (a, b) => new Date(a.fin) - new Date(b.fin),
+            avancement: (a, b) => b.collecte / b.objectif - a.collecte / a.objectif,
+        };
+        items = [...items].sort(tris[tri] ?? tris.populaire);
+        const total = items.length;
+        return { total, page, pages: Math.max(1, Math.ceil(total / taille)), resultats: items.slice((page - 1) * taille, page * taille) };
+    },
+    async detail(id) {
+        await pause(150);
+        const p = db().projets.find((x) => x.id === id || x.slug === id);
+        if (!p) throw new ApiError('Projet introuvable.', { status: 404 });
+        return p;
+    },
+    async creer(payload) {
+        await pause();
+        const p = { id: nouvelId('p'), slug: nouvelId('projet'), statut: 'brouillon', phase: 'structuration', contributeurs: 0, collecte: 0, image: '/img/visuel-1.svg', porteur: { nom: 'Vous', ville: payload.ville }, jalons: payload.jalons ?? [], contreparties: [], ...payload };
+        db().projets.push(p); persister();
+        return p;
+    },
+    async soumettre(id) {
+        await pause();
+        const p = db().projets.find((x) => x.id === id);
+        if (p) { p.statut = 'en_revue'; persister(); }
+        return p;
+    },
+    async mesProjets() { await pause(200); return db().projets.filter((p) => p.statut !== 'publie' || p.porteur.nom === 'Mame Diarra Sène').slice(0, 6); },
+};
+
+export const projectService = choisir(reel, demo);
+export default projectService;

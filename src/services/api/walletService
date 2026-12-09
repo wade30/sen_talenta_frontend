@@ -1,0 +1,27 @@
+import { http, choisir, ApiError } from './http.js';
+import { db, persister, pause, nouvelId, CODE_OTP_DEMO } from '../mock/db.js';
+
+const data = (r) => r.data;
+
+const reel = {
+    solde: () => http.get('/wallet/').then(data),
+    retirer: ({ montant, moyen, telephone, code }) => http.post('/wallet/withdraw/', { montant, moyen, telephone, otp: code }).then(data),
+};
+
+const demo = {
+    async solde() { await pause(200); return db().portefeuille; },
+    async retirer({ montant, moyen, telephone, code }) {
+        await pause(400);
+        // Retrait = action sensible : second facteur obligatoire (fiche §5.1)
+        if (code !== CODE_OTP_DEMO) throw new ApiError('Code de sécurité invalide.', { status: 400, fieldErrors: { code: 'Code de sécurité invalide.' } });
+        const w = db().portefeuille;
+        if (montant > w.solde) throw new ApiError('Solde disponible insuffisant.', { status: 400, fieldErrors: { montant: 'Solde disponible insuffisant.' } });
+        w.solde -= montant;
+        w.mouvements.unshift({ id: nouvelId('w'), type: 'debit', libelle: `Retrait vers ${moyen} (${telephone})`, montant, date: new Date().toISOString() });
+        persister();
+        return { detail: 'Retrait enregistré.', solde: w.solde };
+    },
+};
+
+export const walletService = choisir(reel, demo);
+export default walletService;

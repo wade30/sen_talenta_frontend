@@ -1,0 +1,117 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { HiOutlineUser, HiOutlineFolder, HiOutlineLogout, HiOutlineCog } from 'react-icons/hi';
+
+export default function UserDropdown({ user, onLogout }) {
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useRef(null);
+
+    // Fermeture du menu si l'on clique à l'extérieur ou appuie sur Échap
+    useEffect(() => {
+        function handleClickOutside(event) {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsOpen(false);
+            }
+        }
+        function handleKeyDown(event) {
+            if (event.key === 'Escape') {
+                setIsOpen(false);
+            }
+        }
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+
+    // Si l'utilisateur n'est pas connecté (Sécurité de repli)
+    if (!user) {
+        return (
+            <Link
+                to="/auth/login"
+                className="inline-flex items-center gap-1.5 bg-violet-600 hover:bg-violet-500 text-white font-extrabold uppercase tracking-wider text-[11px] px-4 py-2.5 rounded-xl transition-all duration-200 shadow-md shadow-violet-600/20 active:scale-95 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 font-sans antialiased"
+            >
+                <HiOutlineUser size={15} />
+                <span>Espace Membre</span>
+            </Link>
+        );
+    }
+
+    return (
+        <div className="relative shrink-0 font-sans antialiased" ref={dropdownRef}>
+            {/* Bouton Trigger Profil */}
+            <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                className="flex items-center gap-2.5 p-1 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
+                aria-expanded={isOpen}
+                aria-haspopup="true"
+            >
+                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white font-extrabold text-xs flex items-center justify-center uppercase shadow-md shadow-violet-600/20 shrink-0">
+                    {user.avatar || (user.name ? user.name.charAt(0).toUpperCase() : 'U')}
+                </div>
+                <div className="hidden md:flex flex-col text-left pr-1">
+                    <span className="text-[11px] font-extrabold uppercase tracking-tight text-slate-900 dark:text-white leading-none truncate max-w-[120px]">
+                        {user.name || 'Membre TALENTA'}
+                    </span>
+                    <span className="text-[9px] font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider pt-0.5 leading-none">
+                        {user.role || 'Porteur de Projet'}
+                    </span>
+                </div>
+            </button>
+
+            {/* Menu Déroulant */}
+            {isOpen && (
+                <div className="absolute right-0 mt-2 w-56 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800/80 rounded-3xl shadow-2xl shadow-violet-950/10 dark:shadow-black/50 p-2 z-50 animate-in fade-in zoom-in-95 duration-150 space-y-1">
+
+                    {/* En-tête Utilisateur */}
+                    <div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800/80">
+                        <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                            {user.name}
+                        </p>
+                        <p className="text-[10px] font-mono text-slate-400 dark:text-slate-500 truncate pt-0.5">
+                            {user.email || 'membre@talenta.org'}
+                        </p>
+                    </div>
+
+                    {/* Liens de Navigation du Profil */}
+                    <Link
+                        to="/dashboard"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-300 hover:bg-violet-50/80 dark:hover:bg-violet-950/40 hover:text-violet-600 dark:hover:text-violet-400 transition-colors duration-200 cursor-pointer"
+                    >
+                        <HiOutlineFolder size={15} className="text-violet-600 dark:text-violet-400" />
+                        <span>Mon Dashboard</span>
+                    </Link>
+
+                    <Link
+                        to="/dashboard/settings"
+                        onClick={() => setIsOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors duration-200 cursor-pointer"
+                    >
+                        <HiOutlineCog size={15} className="text-slate-400 dark:text-slate-500" />
+                        <span>Paramètres</span>
+                    </Link>
+
+                    {/* Bouton de Déconnexion */}
+                    <div className="border-t border-slate-100 dark:border-slate-800/80 pt-1">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setIsOpen(false);
+                                if (onLogout) onLogout();
+                            }}
+                            className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors duration-200 cursor-pointer"
+                        >
+                            <HiOutlineLogout size={15} />
+                            <span>Déconnexion</span>
+                        </button>
+                    </div>
+
+                </div>
+            )}
+        </div>
+    );
+}
