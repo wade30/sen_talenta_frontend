@@ -7,7 +7,7 @@ import {
 } from "@tanstack/react-query";
 import { Toaster } from "react-hot-toast";
 import App from "./App.jsx";
-import { AuthProvider } from "./services/context/AuthContext.jsx";
+import { AuthProvider } from "./services/context/AuthProvider.jsx";
 import "./index.css";
 
 // Cache serveur : 60 secondes de fraîcheur.

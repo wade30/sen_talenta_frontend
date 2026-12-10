@@ -1,4 +1,3 @@
-import React from 'react';
 import MobileMenuItem from './MobileMenuItem';
 import { HiOutlineX, HiOutlineHome, HiOutlineFolder, HiOutlineSparkles, HiOutlineCalendar, HiOutlineUser } from 'react-icons/hi';
 

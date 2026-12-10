@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function MobileSidebarItem({ label, href, icon: Icon, isActive, badge, onClick }) {
     return (
         <a

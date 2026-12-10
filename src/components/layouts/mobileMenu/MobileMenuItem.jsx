@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiOutlineChevronRight } from 'react-icons/hi';
 
 export default function MobileMenuItem({ label, href, icon: Icon, onClick }) {
