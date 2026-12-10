@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import SearchBar from './SearchBar';
 import Filters from './Filters';
 import Sort from './Sort';
@@ -59,24 +59,22 @@ export default function Talents() {
     ];
 
     // Logique de filtrage et de tri dynamique
-    const filteredTalents = useMemo(() => {
-        return mockTalents
-            .filter((talent) => {
-                const matchesSearch =
-                    talent.title.toLowerCase().includes(search.toLowerCase()) ||
-                    talent.promoter.toLowerCase().includes(search.toLowerCase()) ||
-                    talent.description.toLowerCase().includes(search.toLowerCase());
+    const filteredTalents = mockTalents
+        .filter((talent) => {
+            const matchesSearch =
+                talent.title.toLowerCase().includes(search.toLowerCase()) ||
+                talent.promoter.toLowerCase().includes(search.toLowerCase()) ||
+                talent.description.toLowerCase().includes(search.toLowerCase());
 
-                const matchesCategory = category === 'all' || !category || talent.category === category;
+            const matchesCategory = category === 'all' || !category || talent.category === category;
 
-                return matchesSearch && matchesCategory;
-            })
-            .sort((a, b) => {
-                if (sort === 'popular') return b.popularity - a.popularity;
-                if (sort === 'recent') return b.id - a.id;
-                return 0;
-            });
-    }, [search, category, sort]);
+            return matchesSearch && matchesCategory;
+        })
+        .sort((a, b) => {
+            if (sort === 'popular') return b.popularity - a.popularity;
+            if (sort === 'recent') return b.id - a.id;
+            return 0;
+        });
 
     const handleReset = () => {
         setSearch('');

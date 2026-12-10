@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Hero from '../Programs/Hero';
 import SearchBar from '../Programs/SearchBar';
@@ -102,22 +102,20 @@ export default function Programs() {
     };
 
     // Filtrage dynamique combiné
-    const filteredPrograms = useMemo(() => {
-        return mockPrograms.filter((program) => {
-            const matchesSearch = searchQuery === '' ||
-                program.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                program.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const filteredPrograms = mockPrograms.filter((program) => {
+        const matchesSearch = searchQuery === '' ||
+            program.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            program.description.toLowerCase().includes(searchQuery.toLowerCase());
 
-            const matchesCategory = selectedCategory === 'all' ||
-                program.category.toLowerCase().includes(selectedCategory.toLowerCase());
+        const matchesCategory = selectedCategory === 'all' ||
+            program.category.toLowerCase().includes(selectedCategory.toLowerCase());
 
-            const matchesFilter = selectedFilter === 'all' ||
-                program.type.toLowerCase().includes(selectedFilter.toLowerCase()) ||
-                program.status.toLowerCase().includes(selectedFilter.toLowerCase());
+        const matchesFilter = selectedFilter === 'all' ||
+            program.type.toLowerCase().includes(selectedFilter.toLowerCase()) ||
+            program.status.toLowerCase().includes(selectedFilter.toLowerCase());
 
-            return matchesSearch && matchesCategory && matchesFilter;
-        });
-    }, [searchQuery, selectedCategory, selectedFilter]);
+        return matchesSearch && matchesCategory && matchesFilter;
+    });
 
     // Pagination
     const totalPages = Math.ceil(filteredPrograms.length / ITEMS_PER_PAGE) || 1;

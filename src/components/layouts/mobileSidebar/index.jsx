@@ -1,4 +1,3 @@
-import React from 'react';
 import MobileSidebarItem from './MobileSidebarItem';
 import {
     HiOutlineX,

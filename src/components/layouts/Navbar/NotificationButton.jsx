@@ -1,4 +1,3 @@
-import React from 'react';
 import { HiOutlineBell } from 'react-icons/hi';
 
 export default function NotificationButton({ count = 3, onClick }) {

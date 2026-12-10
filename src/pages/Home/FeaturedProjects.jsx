@@ -213,7 +213,3 @@ export default function FeaturedProjects() {
         </section>
     );
 }
-
-// Export utile pour réutiliser les données dans les pages de détail
-// et de contribution sans recopier les six projets.
-export { projets };
