@@ -58,15 +58,13 @@ const INITIAL_FORM = {
 };
 
 const INPUT_CLASS =
-    "mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 " +
-    "text-sm text-slate-900 outline-none transition dark:border-slate-700 " +
-    "dark:bg-slate-900 dark:text-slate-100 " +
-    "placeholder:text-slate-400 dark:placeholder:text-slate-500 " +
-    "focus:border-blue-600 focus:ring-4 focus:ring-blue-100 " +
-    "dark:focus:border-blue-400 dark:focus:ring-blue-950 " +
-    "disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-800";
+    "mt-2 w-full rounded-xl border border-[var(--st-line)] bg-[var(--st-card)] px-4 py-3 " +
+    "text-sm text-[var(--st-ink)] outline-none transition " +
+    "placeholder:text-[var(--st-muted)] focus:border-[var(--st-forest)] focus:ring-4 " +
+    "focus:ring-[var(--st-forest)]/10 disabled:cursor-not-allowed disabled:bg-[var(--st-clay)]";
 
-const LABEL_CLASS = "text-sm font-semibold text-slate-700 dark:text-slate-200";
+const LABEL_CLASS =
+    "font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--st-muted)]";
 
 const STEPS = [
     { number: 1, label: "Présentation" },
@@ -76,15 +74,17 @@ const STEPS = [
 
 function Section({ icon: Icon, title, description, children }) {
     return (
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-6 flex items-start gap-3">
-                <div className="rounded-xl bg-blue-50 p-3 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                    <Icon size={21} />
+        <section className="rounded-[1.75rem] border border-[var(--st-line)] bg-[var(--st-card)] p-5 sm:p-7">
+            <div className="mb-6 flex items-start gap-3.5">
+                <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-[var(--st-clay)] text-[var(--st-forest)] dark:text-[var(--st-sun)]">
+                    <Icon size={20} />
                 </div>
 
                 <div>
-                    <h2 className="font-bold text-slate-900 dark:text-white">{title}</h2>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <h2 className="font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--st-ink)]">
+                        {title}
+                    </h2>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--st-muted)]">
                         {description}
                     </p>
                 </div>
@@ -100,7 +100,7 @@ function Field({label, name, value, onChange, placeholder, required = false, typ
         <div>
             <label htmlFor={name} className={LABEL_CLASS}>
                 {label}
-                {required && <span className="ml-1 text-red-500 dark:text-red-400">*</span>}
+                {required && <span className="ml-1 text-[var(--st-terra)]">*</span>}
             </label>
 
             <input
@@ -119,7 +119,7 @@ function Field({label, name, value, onChange, placeholder, required = false, typ
             />
 
             {hint && (
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+                <p className="mt-1.5 text-xs text-[var(--st-muted)]">{hint}</p>
             )}
         </div>
     );
@@ -130,7 +130,7 @@ function TextArea({label, name, value, onChange, placeholder, required = false, 
         <div>
             <label htmlFor={name} className={LABEL_CLASS}>
                 {label}
-                {required && <span className="ml-1 text-red-500 dark:text-red-400">*</span>}
+                {required && <span className="ml-1 text-[var(--st-terra)]">*</span>}
             </label>
 
             <textarea
@@ -146,7 +146,7 @@ function TextArea({label, name, value, onChange, placeholder, required = false, 
             />
 
             {hint && (
-                <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+                <p className="mt-1.5 text-xs text-[var(--st-muted)]">{hint}</p>
             )}
         </div>
     );
@@ -546,10 +546,10 @@ export default function CreateProject() {
         return (
             <div className="flex min-h-[60vh] items-center justify-center">
                 <LoaderCircle
-                    className="animate-spin text-blue-600 dark:text-blue-400"
+                    className="animate-spin text-[var(--st-forest)]"
                     size={32}
                 />
-                <span className="ml-3 text-sm text-slate-600 dark:text-slate-300">
+                <span className="ml-3 text-sm text-[var(--st-muted)]">
                     Vérification de votre session...
                 </span>
             </div>
@@ -558,17 +558,17 @@ export default function CreateProject() {
 
     if (!isAuthenticated) {
         return (
-            <main className="flex min-h-[70vh] items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-                <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+            <main className="flex min-h-[70vh] items-center justify-center bg-[var(--st-bg)] px-4">
+                <div className="w-full max-w-md rounded-3xl border border-[var(--st-line)] bg-[var(--st-card)] p-8 text-center shadow-sm">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--st-clay)] text-[var(--st-forest)]">
                         <FileText size={27} />
                     </div>
 
-                    <h1 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
+                    <h1 className="mt-5 text-2xl font-bold text-[var(--st-ink)]">
                         Déposer un projet
                     </h1>
 
-                    <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 text-sm leading-6 text-[var(--st-muted)]">
                         Connectez-vous pour présenter votre projet artistique
                         ou culturel sur SEN TALENTA.
                     </p>
@@ -580,7 +580,7 @@ export default function CreateProject() {
                                 state: { from: "/projets/deposer" },
                             })
                         }
-                        className="mt-6 w-full rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300"
+                        className="mt-6 w-full rounded-xl bg-[var(--st-terra)] px-5 py-3 font-semibold text-white transition hover:bg-[var(--st-terra-deep)]"
                     >
                         Se connecter
                     </button>
@@ -592,7 +592,7 @@ export default function CreateProject() {
                                 state: { from: "/projets/deposer" },
                             })
                         }
-                        className="mt-3 w-full rounded-xl border border-slate-200 px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                        className="mt-3 w-full rounded-xl border border-[var(--st-line)] px-5 py-3 font-semibold text-[var(--st-ink)] hover:bg-[var(--st-bg)]"
                     >
                         Créer un compte
                     </button>
@@ -605,10 +605,10 @@ export default function CreateProject() {
         return (
             <div className="flex min-h-[60vh] items-center justify-center">
                 <LoaderCircle
-                    className="animate-spin text-blue-600 dark:text-blue-400"
+                    className="animate-spin text-[var(--st-forest)]"
                     size={32}
                 />
-                <span className="ml-3 text-sm text-slate-600 dark:text-slate-300">
+                <span className="ml-3 text-sm text-[var(--st-muted)]">
                     Chargement du projet...
                 </span>
             </div>
@@ -618,17 +618,17 @@ export default function CreateProject() {
     if (isEditing && !loadedProject) {
         return (
             <main className="mx-auto max-w-xl px-4 py-16">
-                <div className="rounded-2xl border border-red-200 bg-red-50 p-6 dark:border-red-900 dark:bg-red-950/40">
-                    <h1 className="text-xl font-bold text-red-900 dark:text-red-200">
+                <div className="rounded-2xl border border-[var(--st-terra)]/30 bg-[var(--st-sun-soft)] p-6">
+                    <h1 className="text-xl font-bold text-[var(--st-terra-deep)]">
                         Modification impossible
                     </h1>
-                    <p className="mt-2 whitespace-pre-line text-sm text-red-800 dark:text-red-300">
+                    <p className="mt-2 whitespace-pre-line text-sm text-[var(--st-terra-deep)]">
                         {error || "Le projet demandé n’a pas pu être chargé."}
                     </p>
                     <button
                         type="button"
                         onClick={() => navigate("/dashboard")}
-                        className="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300"
+                        className="mt-5 rounded-xl bg-[var(--st-terra)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--st-terra-deep)]"
                     >
                         Retour à mon espace
                     </button>
@@ -639,33 +639,33 @@ export default function CreateProject() {
 
     if (projectCreated) {
         return (
-            <main className="flex min-h-[70vh] items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+            <main className="flex min-h-[70vh] items-center justify-center bg-[var(--st-bg)] px-4">
                 <section
-                    className="w-full max-w-xl rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-sm dark:border-emerald-900 dark:bg-slate-900"
+                    className="w-full max-w-xl rounded-3xl border border-[var(--st-line)] bg-[var(--st-card)] p-8 text-center shadow-sm"
                     role="status"
                     aria-live="polite"
                 >
                     <CheckCircle2
-                        className="mx-auto text-emerald-600 dark:text-emerald-400"
+                        className="mx-auto text-[var(--st-forest)] dark:text-[var(--st-sun)]"
                         size={48}
                     />
-                    <h1 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
+                    <h1 className="mt-5 text-2xl font-bold text-[var(--st-ink)]">
                         {isEditing
                             ? "Modifications enregistrées"
                             : "Projet transmis pour validation"}
                     </h1>
-                    <p className="mt-3 text-slate-600 dark:text-slate-300">
+                    <p className="mt-3 text-[var(--st-muted)]">
                         {isEditing
                             ? `Les informations de « ${projectCreated.title} » ont été mises à jour. Le projet reste dans la file de validation.`
                             : `« ${projectCreated.title} » a été enregistré sur le serveur. Après son approbation et la vérification de votre profil, vous pourrez créer une campagne de financement réelle.`}
                     </p>
-                    <p className="mt-3 break-all text-xs text-slate-500 dark:text-slate-400">
+                    <p className="mt-3 break-all text-xs text-[var(--st-muted)]">
                         Référence du projet : {projectCreated.id}
                     </p>
                     <button
                         type="button"
                         onClick={() => navigate('/dashboard')}
-                        className="mt-6 rounded-xl bg-blue-700 px-5 py-3 font-semibold text-white hover:bg-blue-800 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300"
+                        className="mt-6 rounded-xl bg-[var(--st-terra)] px-5 py-3 font-semibold text-white hover:bg-[var(--st-terra-deep)]"
                     >
                         Accéder à mon espace
                     </button>
@@ -675,91 +675,119 @@ export default function CreateProject() {
     }
 
     return (
-        <main className="min-h-screen bg-slate-50 pb-16 dark:bg-slate-950">
-            <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
-                <button
-                    type="button"
-                    onClick={() => navigate(-1)}
-                    disabled={isSaving}
-                    className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-blue-700 disabled:opacity-50 dark:text-slate-300 dark:hover:text-blue-300"
+        <div className="st-page min-h-dvh pb-20">
+            <div className="mx-auto w-full max-w-5xl px-4 pt-6 sm:px-6 lg:px-8">
+                <nav
+                    aria-label="Fil d’Ariane"
+                    className="flex flex-wrap items-center gap-2 border-b border-[var(--st-line)] pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--st-muted)]"
                 >
-                    <ArrowLeft size={17} />
-                    Retour
-                </button>
+                    <span>Accueil</span>
+                    <span aria-hidden="true" className="opacity-40">/</span>
+                    <span>Projets</span>
+                    <span aria-hidden="true" className="opacity-40">/</span>
+                    <span className="text-[var(--st-ink)]">
+                        {isEditing ? 'Modifier' : 'Déposer'}
+                    </span>
+                </nav>
 
-                <header className="mb-8">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                        <Sparkles size={14} />
+                <header className="border-b border-[var(--st-line)] pb-9 pt-8">
+                    <p className="st-kicker flex items-center gap-2.5 text-[var(--st-terra)]">
+                        <span aria-hidden="true" className="size-1.5 rotate-45 bg-[var(--st-terra)]" />
                         SEN TALENTA · Porteurs de projets
-                    </div>
+                    </p>
 
-                    <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+                    <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.35rem,4.6vw,3.6rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-[var(--st-ink)]">
                         {isEditing
                             ? "Modifier votre projet"
                             : "Donnez vie à votre projet"}
                     </h1>
 
-                    <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base dark:text-slate-300">
+                    <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-[var(--st-muted)]">
                         {isEditing
                             ? "Mettez à jour les informations ou l’image de couverture. Le projet restera en attente de validation."
                             : "Présentez votre initiative artistique ou culturelle. Complétez les trois étapes pour transmettre les informations de votre projet à SEN TALENTA."}
                     </p>
 
-                    {user && (
-                        <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-                            Connecté en tant que{" "}
-                            <span className="font-semibold text-slate-700 dark:text-slate-200">
-                                {user.full_name ||
-                                    user.fullName ||
-                                    user.email}
-                            </span>
-                        </p>
-                    )}
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => navigate(-1)}
+                            disabled={isSaving}
+                            className="inline-flex items-center gap-2 text-[13px] font-medium text-[var(--st-muted)] transition-colors hover:text-[var(--st-terra)] disabled:opacity-50"
+                        >
+                            <ArrowLeft size={16} />
+                            Retour
+                        </button>
+
+                        {user && (
+                            <p className="text-[12px] text-[var(--st-muted)]">
+                                Connecté en tant que{" "}
+                                <span className="font-semibold text-[var(--st-ink)]">
+                                    {user.full_name ||
+                                        user.fullName ||
+                                        user.email}
+                                </span>
+                            </p>
+                        )}
+                    </div>
                 </header>
 
-                <div className="mb-8 grid grid-cols-3 gap-2">
-                    {STEPS.map((item) => (
-                        <button
-                            key={item.number}
-                            type="button"
-                            disabled={isSaving || item.number >= step}
-                            onClick={() => {
-                                setStep(item.number);
-                                setError("");
-                            }}
-                            className={`rounded-xl border p-3 text-left transition ${
-                                step === item.number
-                                    ? "border-blue-600 bg-blue-50 dark:border-blue-400 dark:bg-blue-950/40"
-                                    : step > item.number
-                                        ? "border-blue-200 bg-white dark:border-blue-800 dark:bg-slate-900"
-                                        : "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
-                            } disabled:cursor-default`}
-                        >
-                            <span
-                                className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                                    step >= item.number
-                                        ? "bg-blue-700 text-white"
-                                        : "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
-                                }`}
-                            >
-                                {step > item.number ? (
-                                    <CheckCircle2 size={16} />
-                                ) : (
-                                    item.number
-                                )}
-                            </span>
+                <ol className="mb-8 mt-7 grid gap-2 sm:grid-cols-3">
+                    {STEPS.map((item) => {
+                        const fait = step > item.number;
+                        const actif = step === item.number;
 
-                            <span className="mt-2 block text-xs font-semibold text-slate-700 sm:text-sm dark:text-slate-300">
-                                {item.label}
-                            </span>
-                        </button>
-                    ))}
-                </div>
+                        return (
+                            <li key={item.number}>
+                                <button
+                                    type="button"
+                                    disabled={isSaving || item.number >= step}
+                                    onClick={() => {
+                                        setStep(item.number);
+                                        setError("");
+                                    }}
+                                    aria-current={actif ? 'step' : undefined}
+                                    className={`flex w-full items-center gap-3 rounded-[1.1rem] border p-3.5 text-left transition-colors ${
+                                        actif
+                                            ? 'border-[var(--st-forest)] bg-[var(--st-forest)]'
+                                            : 'border-[var(--st-line)] bg-[var(--st-card)]'
+                                    } disabled:cursor-default`}
+                                >
+                                    <span
+                                        className={`grid size-8 shrink-0 place-items-center rounded-full font-mono text-[11px] font-bold ${
+                                            actif
+                                                ? 'bg-[var(--st-sun)] text-[#14231c]'
+                                                : fait
+                                                    ? 'bg-[var(--st-clay)] text-[var(--st-forest)] dark:text-[var(--st-sun)]'
+                                                    : 'bg-[var(--st-clay)] text-[var(--st-muted)]'
+                                        }`}
+                                    >
+                                        {fait ? (
+                                            <CheckCircle2 size={16} />
+                                        ) : (
+                                            String(item.number).padStart(2, '0')
+                                        )}
+                                    </span>
+
+                                    <span
+                                        className={`block text-[13px] font-semibold ${
+                                            actif
+                                                ? 'text-[var(--st-on-forest)]'
+                                                : 'text-[var(--st-ink)]'
+                                        }`}
+                                    >
+                                        {item.label}
+                                    </span>
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ol>
 
                 {error && (
                     <div
                         role="alert"
-                        className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                        className="mb-5 rounded-2xl border border-[var(--st-terra)]/30 bg-[var(--st-sun-soft)] p-4 text-[13px] leading-relaxed text-[var(--st-terra-deep)]"
                     >
                         {error}
                     </div>
@@ -817,7 +845,7 @@ export default function CreateProject() {
                                                 className={LABEL_CLASS}
                                             >
                                                 Type de projet{" "}
-                                                <span className="text-red-500 dark:text-red-400">
+                                                <span className="text-[var(--st-terra)]">
                                                     *
                                                 </span>
                                             </label>
@@ -887,7 +915,7 @@ export default function CreateProject() {
                                     </label>
 
                                     {imagePreview || existingCoverImage ? (
-                                        <div className="relative mt-3 overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+                                        <div className="relative mt-3 overflow-hidden rounded-2xl border border-[var(--st-line)]">
                                             <img
                                                 src={
                                                     imagePreview ||
@@ -903,7 +931,7 @@ export default function CreateProject() {
                                                     onClick={removeCover}
                                                     disabled={isSaving}
                                                     aria-label="Annuler le remplacement de l'image"
-                                                    className="absolute right-3 top-3 rounded-full bg-white p-2 text-slate-700 shadow hover:text-red-600 disabled:opacity-50 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-red-400"
+                                                    className="absolute right-3 top-3 rounded-full bg-[var(--st-card)] p-2 text-[var(--st-ink)] shadow hover:text-[var(--st-terra)] disabled:opacity-50"
                                                 >
                                                     <X size={18} />
                                                 </button>
@@ -912,18 +940,18 @@ export default function CreateProject() {
                                     ) : (
                                         <label
                                             htmlFor="cover_image"
-                                            className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center transition hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-950 dark:hover:border-blue-500 dark:hover:bg-slate-900"
+                                            className="mt-2 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--st-line)] bg-[var(--st-bg)] px-6 py-10 text-center transition hover:border-[var(--st-terra)] hover:bg-[var(--st-clay)]"
                                         >
                                             <ImagePlus
                                                 size={30}
-                                                className="text-blue-600 dark:text-blue-400"
+                                                className="text-[var(--st-forest)]"
                                             />
 
-                                            <span className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                            <span className="mt-3 text-sm font-semibold text-[var(--st-ink)]">
                                                 Cliquez pour sélectionner une image
                                             </span>
 
-                                            <span className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                            <span className="mt-1 text-xs text-[var(--st-muted)]">
                                                 Image uniquement · 5 Mo maximum
                                             </span>
                                         </label>
@@ -938,12 +966,12 @@ export default function CreateProject() {
                                         disabled={isSaving}
                                         className={
                                             imagePreview || existingCoverImage
-                                                ? "mt-3 block text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:font-semibold file:text-blue-700 dark:text-slate-300 dark:file:bg-slate-800 dark:file:text-blue-300"
+                                                ? "mt-3 block text-sm"
                                                 : "sr-only"
                                         }
                                     />
                                     {isEditing && existingCoverImage && (
-                                        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                                        <p className="mt-2 text-xs text-[var(--st-muted)]">
                                             Sélectionnez une nouvelle image pour remplacer la couverture actuelle.
                                         </p>
                                     )}
@@ -1086,20 +1114,20 @@ export default function CreateProject() {
                                 </div>
                             </div>
 
-                            <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-4 dark:border-blue-900 dark:bg-blue-950/40">
-                                <h3 className="text-sm font-bold text-blue-900 dark:text-blue-200">
+                            <div className="mt-6 rounded-xl border border-[var(--st-line)] bg-[var(--st-clay)] p-4">
+                                <h3 className="text-sm font-bold text-[var(--st-forest)]">
                                     Avant l'enregistrement
                                 </h3>
 
-                                <p className="mt-2 text-sm leading-6 text-blue-800 dark:text-blue-300">
+                                <p className="mt-2 text-sm leading-6 text-[var(--st-muted)]">
                                     {isEditing
                                         ? "Les modifications sont enregistrées sur le dossier existant. Son statut de validation ne change pas."
                                         : "Votre projet sera créé selon les règles définies par SEN TALENTA. Le backend détermine son statut initial et sa visibilité. La création ne lance pas automatiquement une campagne de financement."}
                                 </p>
                             </div>
 
-                            <div className="mt-5 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
-                                <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
+                            <div className="mt-5 rounded-xl border border-[var(--st-line)] p-4">
+                                <p className="text-xs leading-5 text-[var(--st-muted)]">
                                     {isEditing
                                         ? "Porteur du projet : "
                                         : "Compte connecté : "}
@@ -1108,7 +1136,7 @@ export default function CreateProject() {
                                     </strong>
                                 </p>
 
-                                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                                <p className="mt-1 text-xs leading-5 text-[var(--st-muted)]">
                                     {isEditing
                                         ? "Le projet ne peut être modifié que par son porteur."
                                         : "Le backend associe le projet au compte authentifié et vérifie les permissions nécessaires."}
@@ -1117,7 +1145,7 @@ export default function CreateProject() {
                         </Section>
                     )}
 
-                    <div className="flex flex-col-reverse justify-between gap-3 sm:flex-row">
+                    <div className="flex flex-col-reverse justify-between gap-3 border-t border-[var(--st-line)] pt-6 sm:flex-row">
                         <button
                             type="button"
                             onClick={() => {
@@ -1128,7 +1156,7 @@ export default function CreateProject() {
                                 }
                             }}
                             disabled={isSaving}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                            className="st-btn st-btn--cream"
                         >
                             <ArrowLeft size={17} />
                             {step === 1
@@ -1141,7 +1169,7 @@ export default function CreateProject() {
                                 type="button"
                                 onClick={handleNext}
                                 disabled={isSaving}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300"
+                                className="st-btn st-btn--terra"
                             >
                                 Continuer
                                 <ArrowRight size={17} />
@@ -1150,7 +1178,7 @@ export default function CreateProject() {
                             <button
                                 type="submit"
                                 disabled={isSaving}
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-blue-400 dark:text-slate-950 dark:hover:bg-blue-300"
+                                className="st-btn st-btn--terra"
                             >
                                 {isSaving ? (
                                     <>
@@ -1174,6 +1202,6 @@ export default function CreateProject() {
                     </div>
                 </form>
             </div>
-        </main>
+        </div>
     );
 }

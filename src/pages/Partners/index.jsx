@@ -14,53 +14,81 @@ export default function Partners() {
                 id: 1,
                 name: 'Naatangue Media Group',
                 role: 'Coproduction & Distribution',
-                description: 'Accompagnement de l\'incubation et diffusion des œuvres cinématographiques.',
-                logo: '/images/partners/naatangue.png'
+                description:
+                    'Accompagnement de l’incubation et diffusion des œuvres cinématographiques.',
             },
             {
                 id: 2,
                 name: 'AfroTech Hub',
                 role: 'Innovation EdTech & Incubateur',
-                description: 'Support technique et mentorat des startups de l\'industrie créative.',
-                logo: '/images/partners/afrotech.png'
-            }
+                description:
+                    'Support technique et mentorat des startups de l’industrie créative.',
+            },
         ],
         institutional: [
-            { id: 1, name: 'Ministère de la Culture & du Patrimoine', location: 'Sénégal', type: 'Soutien Institutionnel' },
-            { id: 2, name: 'Fondation pour les Industries Créatives', location: 'Afrique de l\'Ouest', type: 'Mécénat Culturel' }
+            {
+                id: 1,
+                name: 'Ministère de la Culture & du Patrimoine',
+                location: 'Sénégal',
+                type: 'Soutien Institutionnel',
+            },
+            {
+                id: 2,
+                name: 'Fondation pour les Industries Créatives',
+                location: 'Afrique de l’Ouest',
+                type: 'Mécénat Culturel',
+            },
         ],
         financial: [
-            { id: 1, name: 'West Africa Culture Fund', category: 'Subventions & Fonds d\'Amorçage', reach: 'Régional' },
-            { id: 2, name: 'Impact Capital Africa', category: 'Investissement à Impact', reach: 'International' }
+            {
+                id: 1,
+                name: 'West Africa Culture Fund',
+                category: 'Subventions & Fonds d’Amorçage',
+                reach: 'Régional',
+            },
+            {
+                id: 2,
+                name: 'Impact Capital Africa',
+                category: 'Investissement à Impact',
+                reach: 'International',
+            },
         ],
         technical: [
-            { id: 1, name: 'LegalTech ICC', service: 'Conseil en Propriété Intellectuelle & Droit d\'Auteur' },
-            { id: 2, name: 'CloudStudio Network', service: 'Infrastructures d\'Hébergement & Streaming Audio/Vidéo' }
-        ]
+            {
+                id: 1,
+                name: 'LegalTech ICC',
+                service: 'Conseil en Propriété Intellectuelle & Droit d’Auteur',
+            },
+            {
+                id: 2,
+                name: 'CloudStudio Network',
+                service: 'Infrastructures d’Hébergement & Streaming Audio/Vidéo',
+            },
+        ],
     };
 
     return (
-        <div className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen space-y-16 pb-20 font-sans antialiased transition-colors duration-300">
-            {/* 1. Hero / En-tête */}
+        <div className="st-page min-h-screen pb-16 sm:pb-20">
+            {/* 1. Chapô */}
             <Hero />
 
-            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
-                {/* 2. Partenaires Stratégiques */}
+            <div className="st-shell mt-10 space-y-14 sm:mt-12 sm:space-y-16">
+                {/* 2. Partenaires stratégiques */}
                 <StrategicPartners list={partnersData.strategic} />
 
-                {/* 3. Partenaires Institutionnels & Publics */}
+                {/* 3. Partenaires institutionnels */}
                 <InstitutionalPartners list={partnersData.institutional} />
 
-                {/* 4. Partenaires Financiers & Fonds d'Investissement */}
+                {/* 4. Partenaires financiers */}
                 <FinancialPartners list={partnersData.financial} />
 
-                {/* 5. Partenaires Techniques & Technologiques */}
+                {/* 5. Partenaires techniques */}
                 <TechnicalPartners list={partnersData.technical} />
 
-                {/* 6. Section "Devenir Partenaire" */}
+                {/* 6. Devenir partenaire */}
                 <BecomePartner />
 
-                {/* 7. Formulaire de Contact Partenariat */}
+                {/* 7. Formulaire d’alliance */}
                 <ContactPartner />
             </div>
         </div>

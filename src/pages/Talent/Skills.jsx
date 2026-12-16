@@ -3,15 +3,24 @@ export default function Skills({ skills = [] }) {
     const list = skills.length > 0 ? skills : ["Direction de tournage", "Montage DaVinci", "Scénarisation", "Production exécutive", "Gestion de budget"];
 
     return (
-        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">Compétences & Expertise</h3>
-            <div className="flex flex-wrap gap-2">
-                {list.map((s, idx) => (
-                    <span key={idx} className="px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-bold tracking-wide">
-                        {s}
-                    </span>
-                ))}
+        <section className="rounded-[1.75rem] bg-[var(--st-card)] p-6 ring-1 ring-[var(--st-line)] sm:p-8">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--st-line)] pb-4">
+                <h2 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--st-ink)]">
+                    Compétences & expertise
+                </h2>
+                <span className="st-kicker shrink-0 text-[var(--st-muted)]">Savoir-faire</span>
             </div>
-        </div>
+
+            <ul className="mt-5 flex flex-wrap gap-2">
+                {list.map((s, idx) => (
+                    <li
+                        key={idx}
+                        className="rounded-full bg-[var(--st-clay)] px-3.5 py-1.5 text-[12px] font-semibold text-[var(--st-forest)] dark:text-[var(--st-sun)]"
+                    >
+                        {s}
+                    </li>
+                ))}
+            </ul>
+        </section>
     );
 }

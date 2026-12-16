@@ -3,48 +3,65 @@ import { HiOutlineArrowRight } from 'react-icons/hi';
 
 export default function Results({ results = [], query }) {
     return (
-        <section className="space-y-6">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-400">
-                <span>
-                    {results.length} résultat{results.length > 1 ? 's' : ''} trouvé{results.length > 1 ? 's' : ''}
-                    {query && <span> pour "<span className="text-white">{query}</span>"</span>}
-                </span>
+        <section aria-labelledby="resultats-recherche" className="space-y-5">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[var(--st-line)] pt-5">
+                <div className="flex items-center gap-3">
+                    <h2 id="resultats-recherche" className="st-kicker text-[var(--st-terra)]">
+                        Résultats
+                    </h2>
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(results.length).padStart(2, '0')}
+                    </span>
+                </div>
+                {query && (
+                    <p className="text-[12px] text-[var(--st-muted)]">
+                        pour «&nbsp;
+                        <span className="font-semibold text-[var(--st-ink)]">{query}</span>
+                        &nbsp;»
+                    </p>
+                )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ul className="border-t border-[var(--st-line)]">
                 {results.map((item) => (
-                    <div
+                    <li
                         key={item.id}
-                        className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-all"
+                        className="talenta-result border-b border-[var(--st-line)]"
                     >
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between text-[11px] font-bold ">
-                                <span className="text-amber-500 bg-amber-500/10 px-2.5 py-0.5 rounded-md border border-amber-500/20">
+                        <Link
+                            to={item.link}
+                            className="group grid gap-3 py-5 sm:grid-cols-[8rem_1fr_auto] sm:items-start sm:gap-6"
+                        >
+                            <span className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-1">
+                                <span className="st-kicker text-[var(--st-terra)]">
                                     {item.typeLabel}
                                 </span>
-                                <span className="text-slate-500">{item.category}</span>
-                            </div>
+                                <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--st-muted)]">
+                                    {item.category}
+                                </span>
+                            </span>
 
-                            <h3 className="text-base font-bold text-white leading-snug">
-                                {item.title}
-                            </h3>
+                            <span className="min-w-0">
+                                <span className="block font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.015em] text-[var(--st-ink)] transition-colors group-hover:text-[var(--st-terra)] sm:text-[1.25rem]">
+                                    {item.title}
+                                </span>
+                                <span className="mt-1.5 block max-w-[62ch] text-[13px] leading-relaxed text-[var(--st-muted)]">
+                                    {item.description}
+                                </span>
+                            </span>
 
-                            <p className="text-xs text-slate-400 line-clamp-2 font-medium leading-relaxed">
-                                {item.description}
-                            </p>
-                        </div>
-
-                        <div className="pt-3 border-t border-slate-800/80 flex justify-end">
-                            <Link
-                                to={item.link}
-                                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-500 hover:text-amber-400 transition-colors"
-                            >
-                                Voir les détails <HiOutlineArrowRight size={14} />
-                            </Link>
-                        </div>
-                    </div>
+                            <span className="flex items-center gap-2 self-center font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--st-forest)] dark:text-[var(--st-sun)]">
+                                Ouvrir
+                                <HiOutlineArrowRight
+                                    size={14}
+                                    aria-hidden="true"
+                                    className="st-arrow"
+                                />
+                            </span>
+                        </Link>
+                    </li>
                 ))}
-            </div>
+            </ul>
         </section>
     );
 }

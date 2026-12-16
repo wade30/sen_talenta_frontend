@@ -6,25 +6,37 @@ const CREATIONS = [
 
 export default function Portfolio() {
     return (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-            <h2 className="text-slate-950 font-bold text-xs tracking-wide border-b border-slate-100 pb-3">
-                Vitrine de Réalisations
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <section className="rounded-[1.75rem] bg-[var(--st-card)] p-6 ring-1 ring-[var(--st-line)] sm:p-8">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--st-line)] pb-4">
+                <h2 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--st-ink)]">
+                    Vitrine de réalisations
+                </h2>
+                <span className="st-kicker shrink-0 text-[var(--st-muted)]">Portfolio</span>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {CREATIONS.map((work, idx) => (
-                    <div key={idx} className="group border border-slate-100 rounded-2xl overflow-hidden shadow-sm bg-slate-50">
-                        <div className="aspect-video w-full overflow-hidden bg-slate-200">
-                            <img src={work.img} alt={work.title} className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500" />
+                    <article
+                        key={idx}
+                        className="group overflow-hidden rounded-[1.25rem] bg-[var(--st-bg)] ring-1 ring-[var(--st-line)]"
+                    >
+                        <div className="st-zoom aspect-[4/3] w-full overflow-hidden bg-[var(--st-clay)]">
+                            <img
+                                src={work.img}
+                                alt={work.title}
+                                loading="lazy"
+                                className="size-full object-cover"
+                            />
                         </div>
-                        <div className="p-4 bg-white space-y-0.5">
-                            <span className="text-[11px] font-bold text-blue-700 tracking-wide">{work.type}</span>
-                            <h3 className="text-slate-900 font-extrabold text-xs tracking-tight group-hover:text-blue-700 transition-colors truncate">
+                        <div className="p-4">
+                            <p className="st-kicker text-[var(--st-terra)]">{work.type}</p>
+                            <h3 className="mt-1.5 font-display text-[1.05rem] font-semibold leading-snug tracking-[-0.02em] text-[var(--st-ink)]">
                                 {work.title}
                             </h3>
                         </div>
-                    </div>
+                    </article>
                 ))}
             </div>
-        </div>
+        </section>
     );
 }

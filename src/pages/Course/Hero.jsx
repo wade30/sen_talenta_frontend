@@ -1,33 +1,37 @@
-import { HiOutlineAcademicCap, HiOutlineClock, HiOutlineBookOpen, HiStar } from 'react-icons/hi';
+import { Link } from 'react-router-dom';
+import { HiOutlineArrowRight } from 'react-icons/hi';
 
+import PageHeader from '../../components/v3/PageHeader.jsx';
+
+/** Chapô de la fiche formation : image en arche, chiffres clés, deux actions. */
 function Hero({ course }) {
-    return (
-        <section className="bg-slate-900 border-b border-slate-800 py-14">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-3 py-1 rounded-full text-[11px] font-bold ">
-                        {course.category}
-                    </span>
-                    <span className="bg-slate-800 text-slate-300 px-3 py-1 rounded-full text-[11px] font-bold ">
-                        Niveau: {course.level}
-                    </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                    {course.title}
-                </h1>
-
-                <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-bold text-slate-300">
-                    <span className="flex items-center gap-1.5 text-amber-500">
-                        <HiStar size={16} /> {course.rating} ({course.reviewsCount} avis)
-                    </span>
-                    <span className="flex items-center gap-1.5"><HiOutlineClock size={16} className="text-amber-500" /> {course.duration}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineBookOpen size={16} className="text-amber-500" /> {course.lessonsCount} leçons</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineAcademicCap size={16} className="text-amber-500" /> Par {course.instructor.name}</span>
-                </div>
-            </div>
-        </section>
-    );
+ return (
+ <PageHeader
+ titre={course.title}
+ texte={course.overview}
+ fil={[{ label: 'Academy', to: '/training' }, { label: 'Formation' }]}
+ meta={[course.category, course.level].filter(Boolean).join(' / ')}
+ stats={[
+ { valeur: course.rating, label: 'Note moyenne' },
+ { valeur: course.reviewsCount, label: 'Avis' },
+ { valeur: course.lessonsCount, label: 'Leçons' },
+ { valeur: course.duration, label: 'Durée' },
+ ]}
+ actions={
+ <>
+ <a href="#inscription" className="st-btn st-btn--terra">
+ S’inscrire maintenant
+ <HiOutlineArrowRight size={16} aria-hidden="true" />
+ </a>
+ <Link to="/training" className="st-btn st-btn--cream">
+ Tout le catalogue
+ </Link>
+ </>
+ }
+ image="/img/photos/cours-musique.jpg"
+ imageAlt="Atelier de production musicale"
+ />
+ );
 }
 
 export default Hero;

@@ -195,7 +195,7 @@ export default function DashboardLayout() {
     }
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div className="talenta-account min-h-screen">
             {/* Arrière-plan mobile */}
             {sidebarOuverte && (
                 <button
@@ -209,8 +209,8 @@ export default function DashboardLayout() {
             {/* Barre latérale */}
             <aside
                 className={[
-                    "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200",
-                    "bg-white transition-all duration-300 dark:border-slate-800 dark:bg-slate-900",
+                    "talenta-account__rail fixed inset-y-0 left-0 z-50 flex flex-col border-r border-slate-200",
+                    "bg-white motion-safe:transition-[translate,width] duration-200 dark:border-slate-800 dark:bg-slate-900",
                     sidebarReduite ? "w-20" : "w-72",
                     sidebarOuverte
                         ? "translate-x-0"
@@ -260,7 +260,7 @@ export default function DashboardLayout() {
                 </div>
 
                 {/* Navigation */}
-                <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+                <nav aria-label="Navigation de l’espace personnel" className="flex-1 space-y-1 overflow-y-auto p-3">
                     {!sidebarReduite && (
                         <p className="px-3 pb-2 pt-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
                             Mon espace
@@ -282,7 +282,7 @@ export default function DashboardLayout() {
                                         "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors",
                                         sidebarReduite ? "justify-center" : "",
                                         isActive
-                                            ? "bg-blue-600 text-white shadow-sm"
+                                            ? "font-semibold"
                                             : "text-slate-600 hover:bg-slate-100 hover:text-blue-700 dark:text-slate-300 dark:hover:bg-slate-800",
                                     ].join(" ")
                                 }
@@ -330,12 +330,12 @@ export default function DashboardLayout() {
             {/* Contenu principal */}
             <div
                 className={[
-                    "min-h-screen min-w-0 transition-all duration-300",
+                    "min-h-screen min-w-0 motion-safe:transition-[margin] duration-200",
                     sidebarReduite ? "lg:ml-20" : "lg:ml-72",
                 ].join(" ")}
             >
                 {/* En-tête */}
-                <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/90 sm:px-6 lg:px-8">
+                <header className="talenta-account__top sticky top-0 z-30 flex h-16 items-center justify-between border-b px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center gap-3">
                         <button
                             type="button"
@@ -395,7 +395,7 @@ export default function DashboardLayout() {
                 </header>
 
                 {/* Pages du dashboard */}
-                <main className="min-h-[calc(100vh-4rem)] min-w-0 p-4 sm:p-6 lg:p-8">
+                <main className="talenta-account__content talenta-tisse min-h-[calc(100vh-4rem)] min-w-0 p-4 sm:p-6 lg:p-8">
                     <Outlet />
                 </main>
 

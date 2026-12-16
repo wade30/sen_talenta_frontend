@@ -1,29 +1,52 @@
 // Offices.jsx
-import { HiOutlineBuildingOffice2 } from 'react-icons/hi2';
+import { ExternalLink, MapPin } from 'lucide-react';
 
 export function Offices({ list = [] }) {
     return (
-        <section className="space-y-6">
-            <div>
-                <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <HiOutlineBuildingOffice2 className="text-amber-500" size={24} /> Nos Bureaux & Hubs
-                </h2>
-                <p className="text-xs text-slate-400 font-medium">Nos implantations physiques en Afrique de l'Ouest</p>
-            </div>
+        <section aria-labelledby="contact-bureaux" className="space-y-6">
+            <h2 id="contact-bureaux" className="talenta-contact-heading">Bureaux en Afrique de l’Ouest</h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {list.map((office) => (
-                    <div key={office.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
-                        <div className="flex justify-between items-center">
-                            <span className="text-[11px] font-bold text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
-                                {office.tag}
-                            </span>
-                        </div>
-                        <h3 className="text-lg font-bold text-white">{office.city}, {office.country}</h3>
-                        <p className="text-xs text-slate-400 font-medium">{office.address}</p>
-                        <p className="text-xs font-mono text-slate-300 font-bold">{office.phone}</p>
-                    </div>
-                ))}
+            <div className="grid gap-4 sm:grid-cols-2">
+                {list.map((office) => {
+                    const carte = encodeURIComponent(`${office.address}, ${office.city}`);
+                    return (
+                        <article
+                            key={office.id}
+                            className="flex flex-col rounded-[var(--st-radius)] border border-[var(--st-line)] bg-[var(--st-card)] p-5 sm:p-6"
+                        >
+                            <div className="flex items-start gap-3">
+                                <MapPin size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-[var(--st-terra)]" />
+                                <div>
+                                    <h3 className="font-display text-xl font-semibold leading-tight text-[var(--st-ink)]">
+                                        {office.city}, {office.country}
+                                    </h3>
+                                    <p className="mt-1 text-sm text-[var(--st-muted)]">{office.tag}</p>
+                                </div>
+                            </div>
+
+                            <p className="mt-4 text-base text-[var(--st-muted)]">
+                                {office.address}
+                            </p>
+
+                            <a
+                                href={`tel:${office.phone.replace(/\s/g, '')}`}
+                                className="mt-2 w-fit text-sm text-[var(--st-ink)] underline underline-offset-4 hover:text-[var(--st-terra)]"
+                            >
+                                {office.phone}
+                            </a>
+
+                            <a
+                                href={`https://www.google.com/maps/search/?api=1&query=${carte}`}
+                                target="_blank"
+                                rel="noreferrer noopener"
+                                className="link-arrow mt-3 min-h-11 w-fit text-sm font-semibold text-[var(--st-terra)]"
+                            >
+                                Itinéraire à {office.city}
+                                <ExternalLink size={14} aria-hidden="true" />
+                            </a>
+                        </article>
+                    );
+                })}
             </div>
         </section>
     );

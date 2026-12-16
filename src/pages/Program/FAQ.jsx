@@ -1,40 +1,82 @@
 import { useState } from 'react';
-import { HiChevronDown } from 'react-icons/hi';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { HiOutlinePlus } from 'react-icons/hi';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
+
+const FAQS = [
+    {
+        q: 'Le programme est-il 100 % gratuit ?',
+        a: 'Oui. La plupart des programmes d’incubation TALENTA sont financés par nos partenaires et la communauté d’investisseurs.',
+    },
+    {
+        q: 'Puis-je suivre la formation si je ne suis pas basé à Dakar ?',
+        a: 'Absolument. Un format hybride (distanciel et masterclass en streaming) est prévu pour la diaspora et la sous-région.',
+    },
+];
 
 export default function FAQ() {
-    const [openIndex, setOpenIndex] = useState(null);
-
-    const faqs = [
-        {
-            q: "Le programme est-il 100% gratuit ?",
-            a: "Oui, la plupart des programmes d'incubation TALENTA sont financés par nos partenaires et la communauté d'investisseurs."
-        },
-        {
-            q: "Puis-je suivre la formation si je ne suis pas basé à Dakar ?",
-            a: "Absolument. Un format hybride (distanciel et masterclass en streaming) est prévu pour la diaspora et la sous-région."
-        }
-    ];
+    const [ouvert, setOuvert] = useState(null);
+    const reduce = useReducedMotion();
 
     return (
-        <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white">Foire aux Questions</h2>
-            <div className="space-y-3">
-                {faqs.map((faq, index) => (
-                    <div key={index} className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-                        <button
-                            onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                            className="w-full p-4 text-left flex justify-between items-center text-xs font-bold text-white"
-                        >
-                            <span>{faq.q}</span>
-                            <HiChevronDown className={`transition-transform ${openIndex === index ? 'rotate-180 text-amber-500' : 'text-slate-500'}`} size={18} />
-                        </button>
-                        {openIndex === index && (
-                            <div className="px-4 pb-4 text-xs text-slate-400 font-medium leading-relaxed border-t border-slate-800/60 pt-3">
-                                {faq.a}
-                            </div>
-                        )}
-                    </div>
-                ))}
+        <section aria-labelledby="programme-faq" className="space-y-8">
+            <SectionIntro
+                kicker="Questions fréquentes"
+                titreId="programme-faq"
+                titre={
+                    <>
+                        Avant de{' '}
+                        <span className="italic text-[var(--st-terra)]">postuler</span>.
+                    </>
+                }
+                action={<span className="st-num text-[var(--st-muted)]">02</span>}
+            />
+
+            <div className="border-t border-[var(--st-line)]">
+                {FAQS.map((faq, index) => {
+                    const ouvert_ = ouvert === index;
+
+                    return (
+                        <div key={faq.q} className="border-b border-[var(--st-line)]">
+                            <h3>
+                                <button
+                                    type="button"
+                                    aria-expanded={ouvert_}
+                                    onClick={() => setOuvert(ouvert_ ? null : index)}
+                                    className="flex w-full items-start justify-between gap-6 py-5 text-left"
+                                >
+                                    <span className="text-[14.5px] font-semibold leading-snug text-[var(--st-ink)]">
+                                        {faq.q}
+                                    </span>
+                                    <HiOutlinePlus
+                                        size={18}
+                                        aria-hidden="true"
+                                        className={`mt-0.5 shrink-0 text-[var(--st-terra)] transition-transform duration-300 ${
+                                            ouvert_ ? 'rotate-45' : ''
+                                        }`}
+                                    />
+                                </button>
+                            </h3>
+
+                            <AnimatePresence initial={false}>
+                                {ouvert_ && (
+                                    <motion.div
+                                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                                        animate={{ height: 'auto', opacity: 1 }}
+                                        exit={reduce ? {} : { height: 0, opacity: 0 }}
+                                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                                        className="overflow-hidden"
+                                    >
+                                        <p className="max-w-[64ch] pb-6 text-[13.5px] leading-relaxed text-[var(--st-muted)]">
+                                            {faq.a}
+                                        </p>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+                    );
+                })}
             </div>
         </section>
     );

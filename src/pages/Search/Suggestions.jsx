@@ -1,15 +1,22 @@
 
 export default function Suggestions({ onSelectSuggestion }) {
-    const popularTerms = ['Streaming', 'Droits d\'auteur', 'Dakar', 'Masterclass', 'Cinéma'];
+    const popularTerms = [
+        'Streaming',
+        'Droits d\'auteur',
+        'Dakar',
+        'Masterclass',
+        'Cinéma',
+    ];
 
     return (
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-[11px] font-bold text-slate-500 tracking-wide">Recherches populaires :</span>
-            {popularTerms.map((term, idx) => (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="st-kicker mr-1 text-[#fbf6e9]/50">Populaire</span>
+            {popularTerms.map((term) => (
                 <button
-                    key={idx}
+                    key={term}
+                    type="button"
                     onClick={() => onSelectSuggestion(term)}
-                    className="bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 text-slate-400 hover:text-amber-500 px-3 py-1 rounded-xl text-[11px] font-bold transition-all"
+                    className="rounded-full border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[#fbf6e9]/70 transition-colors hover:border-[var(--st-sun)]/60 hover:text-[var(--st-sun)]"
                 >
                     {term}
                 </button>

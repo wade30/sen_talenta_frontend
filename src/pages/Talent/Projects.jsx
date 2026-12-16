@@ -1,26 +1,39 @@
-import { HiOutlineArrowSmRight } from 'react-icons/hi';
+import { HiOutlineArrowRight } from 'react-icons/hi';
 import { Link } from 'react-router-dom';
 
 export default function Projects() {
     return (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
-            <h2 className="text-slate-950 font-bold text-xs tracking-wide border-b border-slate-100 pb-3">
-                Entreprises associées
-            </h2>
-            <div className="bg-slate-50/50 border border-slate-100 p-4 rounded-2xl flex items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-slate-200 rounded-xl overflow-hidden flex-shrink-0">
-                        <img src="/img/photos/portfolio-1.jpg" alt="Projet" className="w-full h-full object-cover" />
+        <section className="rounded-[1.75rem] bg-[var(--st-card)] p-6 ring-1 ring-[var(--st-line)] sm:p-8">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--st-line)] pb-4">
+                <h2 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--st-ink)]">
+                    Entreprises associées
+                </h2>
+                <span className="st-kicker shrink-0 text-[var(--st-muted)]">Réseau</span>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-[1.25rem] bg-[var(--st-bg)] p-4 ring-1 ring-[var(--st-line)]">
+                <div className="flex min-w-0 items-center gap-3">
+                    <div className="size-12 shrink-0 overflow-hidden rounded-xl bg-[var(--st-clay)]">
+                        <img src="/img/photos/portfolio-1.jpg" alt="" loading="lazy" className="size-full object-cover" />
                     </div>
-                    <div>
-                        <span className="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded tracking-wide">Co-Fondateur</span>
-                        <h4 className="text-slate-900 font-bold text-xs tracking-tight pt-1">Dakar Fashion Tech Hub</h4>
+                    <div className="min-w-0">
+                        <span className="rounded-full bg-[var(--st-clay)] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--st-forest)] dark:text-[var(--st-sun)]">
+                            Co-fondateur
+                        </span>
+                        <h3 className="mt-1.5 truncate font-display text-[1.05rem] font-semibold text-[var(--st-ink)]">
+                            Dakar Fashion Tech Hub
+                        </h3>
                     </div>
                 </div>
-                <Link to="/projects/1" className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-400 flex items-center justify-center hover:bg-blue-700 hover:text-white transition-all">
-                    <HiOutlineArrowSmRight size={16} />
+
+                <Link
+                    to="/projects/1"
+                    aria-label="Ouvrir le projet Dakar Fashion Tech Hub"
+                    className="grid size-10 shrink-0 place-items-center rounded-full border border-[var(--st-line)] text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)]"
+                >
+                    <HiOutlineArrowRight size={16} aria-hidden="true" />
                 </Link>
             </div>
-        </div>
+        </section>
     );
 }
