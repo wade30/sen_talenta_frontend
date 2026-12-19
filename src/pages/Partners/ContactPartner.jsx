@@ -1,5 +1,14 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { HiOutlineMail, HiOutlinePhone } from 'react-icons/hi';
+
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
+
+const LABEL =
+    'mb-1.5 block font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[#fbf6e9]/55';
 
 export function ContactPartner() {
+    const reduce = useReducedMotion();
+
     const handleSubmit = (e) => {
         e.preventDefault();
         // Logique de soumission à implémenter
@@ -7,83 +16,142 @@ export function ContactPartner() {
     };
 
     return (
-        <section
+        <motion.section
             id="contact-partner"
-            className="bg-gradient-to-r from-blue-600 via-blue-700 to-sky-600 rounded-2xl p-8 sm:p-12 text-white space-y-8 shadow-xl shadow-blue-500/10 font-sans antialiased relative overflow-hidden"
+            {...(reduce ? {} : revealGroup(0, 0.08))}
+            aria-labelledby="contact-partner-titre"
+            className="relative scroll-mt-24 overflow-hidden rounded-[var(--st-radius)] bg-[var(--st-forest)] px-6 py-10 text-[var(--st-on-forest)] sm:px-10 sm:py-12"
         >
-            {/* Décoration d'arrière-plan */}
-            <div className="absolute -top-12 -right-12 w-64 h-64 bg-sky-400/20 rounded-full blur-2xl pointer-events-none" />
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-24 -bottom-28 size-80 rounded-full border border-white/10"
+            />
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full border border-white/10"
+            />
 
-            <div className="space-y-2 text-center max-w-xl mx-auto relative z-10">
-                <span className="text-[11px] font-bold text-sky-200 tracking-wide">
-                    Formulaire d'Alliance
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                    Proposer une alliance
-                </h2>
-                <p className="text-xs sm:text-sm font-semibold text-blue-100 leading-relaxed">
-                    Vous représentez un fonds, une institution ou une entreprise tech ? Contactez notre pôle Partenariats.
-                </p>
-            </div>
+            <div className="relative grid gap-9 lg:grid-cols-12 lg:gap-12">
+                <motion.div variants={riseSoft} className="lg:col-span-4">
+                    <p className="st-kicker text-[var(--st-sun)]">Formulaire d’alliance</p>
 
-            <form onSubmit={handleSubmit} className="max-w-xl mx-auto space-y-4 relative z-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <h2
+                        id="contact-partner-titre"
+                        className="mt-4 font-display text-[clamp(1.8rem,3vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em]"
+                    >
+                        Proposer une{' '}
+                        <span className="italic text-[var(--st-sun)]">alliance</span>.
+                    </h2>
+
+                    <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-[#fbf6e9]/70">
+                        Vous représentez un fonds, une institution ou une entreprise tech ?
+                        Contactez notre pôle Partenariats.
+                    </p>
+
+                    <ul className="mt-7 space-y-3 border-t border-white/15 pt-5">
+                        <li className="flex items-center gap-3">
+                            <HiOutlineMail
+                                size={15}
+                                aria-hidden="true"
+                                className="shrink-0 text-[var(--st-sun)]"
+                            />
+                            <a
+                                href="mailto:partenariats@talenta.africa"
+                                className="break-all text-[13px] text-[#fbf6e9]/80 transition-colors hover:text-[var(--st-sun)]"
+                            >
+                                partenariats@talenta.africa
+                            </a>
+                        </li>
+                        <li className="flex items-center gap-3">
+                            <HiOutlinePhone
+                                size={15}
+                                aria-hidden="true"
+                                className="shrink-0 text-[var(--st-sun)]"
+                            />
+                            <a
+                                href="tel:+221338000000"
+                                className="text-[13px] text-[#fbf6e9]/80 transition-colors hover:text-[var(--st-sun)]"
+                            >
+                                +221 33 800 00 00
+                            </a>
+                        </li>
+                    </ul>
+                </motion.div>
+
+                <motion.form
+                    variants={riseSoft}
+                    onSubmit={handleSubmit}
+                    className="space-y-4 lg:col-span-8"
+                >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label htmlFor="partenaire-structure" className={LABEL}>
+                                Nom de la structure
+                            </label>
+                            <input
+                                id="partenaire-structure"
+                                type="text"
+                                className="st-field"
+                                placeholder="Ex. Fondation Culture"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label htmlFor="partenaire-type" className={LABEL}>
+                                Type de partenariat
+                            </label>
+                            <select
+                                id="partenaire-type"
+                                className="st-field cursor-pointer"
+                                defaultValue="financial"
+                            >
+                                <option value="financial">Financier / Mécénat</option>
+                                <option value="strategic">Stratégique &amp; co-création</option>
+                                <option value="technical">Technique / Infrastructure</option>
+                                <option value="institutional">Institutionnel</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div>
-                        <label className="text-[11px] font-bold text-blue-100 block mb-1.5 tracking-wide">
-                            Nom de la Structure
+                        <label htmlFor="partenaire-email" className={LABEL}>
+                            E-mail professionnel
                         </label>
                         <input
-                            type="text"
-                            className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white placeholder-blue-200/60 outline-hidden focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition-all duration-200"
-                            placeholder="Ex: Fondation Culture"
+                            id="partenaire-email"
+                            type="email"
+                            autoComplete="email"
+                            className="st-field"
+                            placeholder="contact@organisme.org"
                             required
                         />
                     </div>
+
                     <div>
-                        <label className="text-[11px] font-bold text-blue-100 block mb-1.5 tracking-wide">
-                            Type de Partenariat
+                        <label htmlFor="partenaire-message" className={LABEL}>
+                            Message / objectifs
                         </label>
-                        <select className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white outline-hidden focus:bg-white focus:text-slate-900 transition-all duration-200 cursor-pointer">
-                            <option value="financial" className="text-slate-900 font-medium">Financier / Mécénat</option>
-                            <option value="strategic" className="text-slate-900 font-medium">Stratégique & Co-création</option>
-                            <option value="technical" className="text-slate-900 font-medium">Technique / Infrastructure</option>
-                            <option value="institutional" className="text-slate-900 font-medium">Institutionnel</option>
-                        </select>
+                        <textarea
+                            id="partenaire-message"
+                            rows={4}
+                            className="st-field min-h-32 resize-none py-3 leading-relaxed"
+                            placeholder="Présentez brièvement vos intentions…"
+                            required
+                        />
                     </div>
-                </div>
 
-                <div>
-                    <label className="text-[11px] font-bold text-blue-100 block mb-1.5 tracking-wide">
-                        E-mail Professionnel
-                    </label>
-                    <input
-                        type="email"
-                        className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white placeholder-blue-200/60 outline-hidden focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition-all duration-200"
-                        placeholder="contact@organisme.org"
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label className="text-[11px] font-bold text-blue-100 block mb-1.5 tracking-wide">
-                        Message / Objectifs
-                    </label>
-                    <textarea
-                        rows={3}
-                        className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3.5 text-xs font-semibold text-white placeholder-blue-200/60 outline-hidden focus:bg-white focus:text-slate-900 focus:placeholder-slate-400 transition-all duration-200 resize-none"
-                        placeholder="Présentez brièvement vos intentions..."
-                        required
-                    />
-                </div>
-
-                <button
-                    type="submit"
-                    className="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-4 rounded-2xl text-xs tracking-wide transition-all duration-200 shadow-lg shadow-slate-950/20 active:scale-95 cursor-pointer"
-                >
-                    Envoyer la demande
-                </button>
-            </form>
-        </section>
+                    <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#fbf6e9]/45">
+                            Réponse sous 5 jours ouvrés
+                        </p>
+                        <button type="submit" className="st-btn st-btn--sun">
+                            Envoyer la demande
+                        </button>
+                    </div>
+                </motion.form>
+            </div>
+        </motion.section>
     );
 }
 

@@ -2,32 +2,44 @@ import { HiOutlineShieldCheck } from 'react-icons/hi';
 
 export default function GDPR() {
     return (
-        <article className="space-y-6 [&_h2]:text-base [&_h2]:font-bold [&_h2]:uppercase [&_h2]:text-white [&_h2]:pt-4 [&_p]:text-slate-400 [&_p]:font-medium">
-            <div className="border-b border-slate-800 pb-4">
-                <div className="flex items-center gap-2 text-amber-500 mb-1">
-                    <HiOutlineShieldCheck size={20} />
-                    <span className="text-[11px] font-mono font-bold ">Cadre de conformité</span>
-                </div>
-                <h2 className="!text-xl !pt-0">Conformité RGPD & APDP</h2>
-            </div>
+        <article>
+            <header className="border-b border-[var(--st-line)] pb-6">
+                <p className="st-kicker flex items-center gap-2 text-[var(--st-terra)]">
+                    <HiOutlineShieldCheck size={15} aria-hidden="true" />
+                    Cadre de conformité
+                </p>
+                <h2 className="!mt-3 font-display text-[clamp(1.6rem,2.6vw,2.1rem)] font-semibold leading-tight tracking-[-0.025em] text-[var(--st-ink)]">
+                    Conformité RGPD &amp; APDP
+                </h2>
+            </header>
 
-            <p>
-                TALENTA s'aligne sur les normes internationales du Règlement Général sur la Protection des Données (RGPD) ainsi que sur la législation de la Commission de Protection des Données Personnelles (CDP/APDP) des États membres.
+            <p className="!mt-6">
+                TALENTA s'aligne sur les normes internationales du Règlement Général sur
+                la Protection des Données (RGPD) ainsi que sur la législation de la
+                Commission de Protection des Données Personnelles (CDP/APDP) des États
+                membres.
             </p>
 
-            <h2>1. Délégué à la Protection des Données (DPO)</h2>
+            <h3>1. Délégué à la protection des données (DPO)</h3>
             <p>
-                Pour toute question concernant le traitement de vos données personnelles ou pour exercer vos droits informatiques et libertés, vous pouvez joindre notre DPO à : <span className="text-amber-500 font-mono">dpo@talenta.africa</span>.
+                Pour toute question concernant le traitement de vos données personnelles
+                ou pour exercer vos droits informatiques et libertés, vous pouvez
+                joindre notre DPO à :{' '}
+                <a href="mailto:dpo@talenta.africa">dpo@talenta.africa</a>.
             </p>
 
-            <h2>2. Portabilité des Données</h2>
+            <h3>2. Portabilité des données</h3>
             <p>
-                Conformément à la réglementation, vous pouvez demander à recevoir un fichier structuré contenant l'ensemble de vos candidatures, certifications et données de profil.
+                Conformément à la réglementation, vous pouvez demander à recevoir un
+                fichier structuré contenant l'ensemble de vos candidatures,
+                certifications et données de profil.
             </p>
 
-            <h2>3. Droit à l'Oubli</h2>
+            <h3>3. Droit à l'oubli</h3>
             <p>
-                En demandant la clôture de votre compte, l'intégralité de vos informations personnelles identifiables sera supprimée de nos bases de données actives sous 30 jours.
+                En demandant la clôture de votre compte, l'intégralité de vos
+                informations personnelles identifiables sera supprimée de nos bases de
+                données actives sous 30 jours.
             </p>
         </article>
     );

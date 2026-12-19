@@ -1,20 +1,28 @@
+const PARTENAIRES = ['Fadioum Hip Hop', 'Naatangue IN', 'Univers de la Tech'];
 
 export default function Partners() {
     return (
-        <div className="text-center">
-            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-                Un écosystème construit avec
-            </p>
-            <ul className="mt-7 grid gap-3 sm:grid-cols-3">
-                {['Fadioum Hip Hop', 'Naatangue IN', 'Naatangue Tech'].map((partner) => (
+        <section
+            aria-labelledby="about-partenaires"
+            className="border-t border-[var(--st-line)] pt-8"
+        >
+            <h2
+                id="about-partenaires"
+                className="st-kicker text-[var(--st-muted)]"
+            >
+                En synergie institutionnelle et technologique avec
+            </h2>
+
+            <ul className="mt-5 flex flex-wrap items-center gap-x-10 gap-y-4">
+                {PARTENAIRES.map((nom) => (
                     <li
-                        key={partner}
-                        className="flex min-h-20 items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-4 font-display text-lg font-bold text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                        key={nom}
+                        className="font-display text-[1.15rem] font-semibold tracking-[-0.02em] text-[var(--st-ink)] opacity-60 transition-opacity hover:opacity-100"
                     >
-                        {partner}
+                        {nom}
                     </li>
                 ))}
             </ul>
-        </div>
+        </section>
     );
 }

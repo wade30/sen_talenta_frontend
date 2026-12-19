@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="646" viewBox="0 0 1180 646">
+  <defs>
+    <g id="pli" fill="none" stroke="#fff" stroke-linecap="round">
+      <path d="M590 607c-18-149-23-329-13-492 1-17 5-35 12-49" stroke-width="4.8"/>
+      <path d="M594 577c14-161 20-330 7-478" stroke-width="2.2" opacity=".78"/>
+      <path d="M586 458c-18-110-28-218-23-317" stroke-width="1.6" opacity=".65"/>
+      <path d="M586 405q9-12 18-16m-21-13q10-13 22-19m-23-12 25-20m-26-12 29-21m-31-14 32-25m-33-10 33-30m-34-9 34-33m-32-8 30-33" stroke-width="2" opacity=".83"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M55 452a558 558 0 0 1 1070 0" stroke-width="2.4" opacity=".72"/>
+    <path d="M68 457a545 545 0 0 1 1044 0" stroke-width="5"/>
+    <path d="M79 464a532 532 0 0 1 1022 0" stroke-width="1.2" opacity=".72"/>
+    <path d="M101 470a509 509 0 0 1 978 0" stroke-width="2" opacity=".86"/>
+    <path d="M154 503a450 450 0 0 1 872 0" stroke-width="3" opacity=".52"/>
+    <path d="M174 509a430 430 0 0 1 832 0" stroke-width="1.6" opacity=".6"/>
+  </g>
+  <use href="#pli" transform="rotate(-72 590 608)" opacity=".68"/>
+  <use href="#pli" transform="rotate(-60 590 608)"/>
+  <use href="#pli" transform="rotate(-48 590 608)" opacity=".78"/>
+  <use href="#pli" transform="rotate(-36 590 608)"/>
+  <use href="#pli" transform="rotate(-24 590 608)" opacity=".78"/>
+  <use href="#pli" transform="rotate(-12 590 608)"/>
+  <use href="#pli"/>
+  <use href="#pli" transform="rotate(12 590 608)" opacity=".78"/>
+  <use href="#pli" transform="rotate(24 590 608)"/>
+  <use href="#pli" transform="rotate(36 590 608)" opacity=".78"/>
+  <use href="#pli" transform="rotate(48 590 608)"/>
+  <use href="#pli" transform="rotate(60 590 608)" opacity=".78"/>
+  <use href="#pli" transform="rotate(72 590 608)"/>
+</svg>

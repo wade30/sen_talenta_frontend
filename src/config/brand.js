@@ -25,7 +25,7 @@ export const secteurLabel = (id) => SECTEURS.find((s) => s.id === id)?.label ?? 
 // Les quatre étapes du parcours décrit dans la réunion : de la structuration au développement.
 export const PARCOURS = [
     { id: 'structurer', titre: 'Structurer', texte: "Clarifier l'idée, le budget et l'équipe avec un coach avant toute levée de fonds." },
-    { id: 'valider', titre: 'Valider', texte: "Un comité SENTALENTA examine le dossier : identité vérifiée (KYC), budget, jalons." },
+    { id: 'valider', titre: 'Valider', texte: "Un comité SENTALENTA examine le dossier\u00A0: identité vérifiée (KYC), budget, jalons." },
     { id: 'financer', titre: 'Financer', texte: 'La communauté et la diaspora contribuent. Les fonds sont tracés et libérés par jalons.' },
     { id: 'developper', titre: 'Développer', texte: "Suivi de la création de valeur et retour aux parties prenantes, avec visibilité sur chaque étape." },
 ];

@@ -1,12 +1,22 @@
-import { HiOutlineInformationCircle } from 'react-icons/hi';
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
 
 export default function Overview({ data }) {
     return (
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <HiOutlineInformationCircle className="text-amber-500" size={20} /> À propos du programme
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+        <section aria-labelledby="programme-apercu" className="space-y-8">
+            <SectionIntro
+                kicker="À propos"
+                titreId="programme-apercu"
+                titre={
+                    <>
+                        Le <span className="italic text-[var(--st-terra)]">cadre</span> du
+                        programme.
+                    </>
+                }
+                texte="Un accompagnement construit avec les professionnels du secteur, sur des livrables concrets."
+                action={<span className="st-num text-[var(--st-muted)]">01</span>}
+            />
+
+            <p className="max-w-[64ch] text-[15px] leading-[1.8] text-[var(--st-ink)]">
                 {data}
             </p>
         </section>

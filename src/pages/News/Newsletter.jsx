@@ -1,9 +1,13 @@
 import { useState } from 'react';
-import { HiOutlineMail } from 'react-icons/hi';
+import { motion, useReducedMotion } from 'framer-motion';
+import { HiOutlineCheck, HiOutlineMail } from 'react-icons/hi';
+
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
 
 export default function Newsletter() {
     const [email, setEmail] = useState('');
     const [subscribed, setSubscribed] = useState(false);
+    const reduce = useReducedMotion();
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -14,44 +18,88 @@ export default function Newsletter() {
     };
 
     return (
-        <section className="bg-gradient-to-r from-amber-500 to-amber-600 rounded-2xl p-8 sm:p-12 text-slate-950">
-            <div className="max-w-2xl mx-auto text-center space-y-6">
-                <div className="w-12 h-12 rounded-2xl bg-slate-950/10 flex items-center justify-center mx-auto text-slate-950">
-                    <HiOutlineMail size={24} />
-                </div>
+        <motion.section
+            {...(reduce ? {} : revealGroup(0, 0.1))}
+            aria-labelledby="newsletter-titre"
+            className="relative overflow-hidden rounded-[var(--st-radius)] bg-[var(--st-forest)] px-6 py-10 text-[var(--st-on-forest)] sm:px-10 sm:py-12"
+        >
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full border border-white/10"
+            />
+            <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-4 -top-8 size-40 rounded-full border border-white/10"
+            />
 
-                <div className="space-y-2">
-                    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                        Restez informé des tendances ICC
-                    </h2>
-                    <p className="text-xs sm:text-sm font-bold opacity-90">
-                        Abonnez-vous à la newsletter TALENTA pour recevoir chaque semaine nos analyses, appels à projets et actualités.
+            <div className="relative grid gap-9 lg:grid-cols-12 lg:items-end">
+                <motion.div variants={riseSoft} className="lg:col-span-6">
+                    <p className="st-kicker flex items-center gap-2.5 text-[var(--st-sun)]">
+                        <span aria-hidden="true" className="size-1.5 rotate-45 bg-[var(--st-sun)]" />
+                        Infolettre
                     </p>
-                </div>
 
-                {subscribed ? (
-                    <div className="bg-slate-950 text-emerald-400 font-bold text-xs py-3.5 px-6 rounded-2xl">
-                        Merci pour votre inscription !
-                    </div>
-                ) : (
-                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
-                        <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="Entrez votre adresse e-mail"
-                            className="flex-1 bg-slate-950/10 border border-slate-950/20 rounded-2xl px-4 py-3.5 text-xs text-slate-950 placeholder-slate-800 font-bold outline-none focus:border-slate-950"
-                            required
-                        />
-                        <button
-                            type="submit"
-                            className="bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs px-8 py-3.5 rounded-2xl transition-all whitespace-nowrap"
+                    <h2
+                        id="newsletter-titre"
+                        className="mt-4 font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-semibold leading-[0.98] tracking-[-0.03em]"
+                    >
+                        Les tendances ICC,{' '}
+                        <span className="italic text-[var(--st-sun)]">chaque semaine</span>.
+                    </h2>
+
+                    <p className="mt-4 max-w-md text-[14px] leading-relaxed text-[#fbf6e9]/70">
+                        Analyses, appels à projets et actualités du secteur, directement
+                        dans votre boîte. Désinscription en un clic.
+                    </p>
+                </motion.div>
+
+                <motion.div variants={riseSoft} className="lg:col-span-6">
+                    {subscribed ? (
+                        <div
+                            role="status"
+                            className="flex items-center gap-3 rounded-[1.25rem] border border-[var(--st-sun)]/40 bg-white/5 px-5 py-4"
                         >
-                            S'abonner
-                        </button>
-                    </form>
-                )}
+                            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--st-sun)] text-[#14231c]">
+                                <HiOutlineCheck size={18} aria-hidden="true" />
+                            </span>
+                            <p className="text-[13px] leading-relaxed text-[#fbf6e9]/85">
+                                Inscription enregistrée. La prochaine édition arrive
+                                lundi.
+                            </p>
+                        </div>
+                    ) : (
+                        <form onSubmit={handleSubmit} className="space-y-3">
+                            <label htmlFor="newsletter-email" className="sr-only">
+                                Votre adresse e-mail
+                            </label>
+                            <div className="flex flex-col gap-2 sm:flex-row">
+                                <div className="relative flex-1">
+                                    <HiOutlineMail
+                                        size={16}
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-muted)]"
+                                    />
+                                    <input
+                                        id="newsletter-email"
+                                        type="email"
+                                        required
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        placeholder="vous@exemple.com"
+                                        className="st-field !pl-10"
+                                    />
+                                </div>
+                                <button type="submit" className="st-btn st-btn--sun shrink-0">
+                                    S’abonner
+                                </button>
+                            </div>
+                            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#fbf6e9]/45">
+                                Aucun partage de données · 1 envoi par semaine
+                            </p>
+                        </form>
+                    )}
+                </motion.div>
             </div>
-        </section>
+        </motion.section>
     );
 }

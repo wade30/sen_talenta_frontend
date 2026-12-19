@@ -1,28 +1,52 @@
-import { Link, Outlet } from 'react-router-dom';
-import { HiOutlineArrowLeft, HiOutlineLockClosed } from 'react-icons/hi';
+import { Link, Outlet, useMatch } from 'react-router-dom';
+import { HiOutlineArrowLeft } from 'react-icons/hi';
+
 import Logo from '../components/ui/Logo.jsx';
 import ScrollToTop from '../components/layouts/ScrollToTop.jsx';
-import { BRAND } from '../config/brand.js';
 
-/** Écran partagé : un panneau wax à gauche (identité), le formulaire à droite. */
 export default function AuthLayout() {
+    const inscription = Boolean(useMatch('/auth/register'));
+
     return (
-        <div className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+        <div className={`st-page st-interior st-auth min-h-dvh ${inscription
+            ? 'talenta-auth--register'
+            : 'lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]'
+        }`}>
             <ScrollToTop />
-            <aside className="motif-wax relative hidden flex-col justify-between p-10 text-white lg:flex" aria-hidden="false">
-                <div className="absolute inset-0 bg-slate-900/80" />
-                <div className="relative"><Logo clair /></div>
-                <div className="relative max-w-md space-y-4">
-                    <p className="font-display text-4xl font-extrabold leading-tight">{BRAND.promise}</p>
-                    <p className="flex items-start gap-2 text-slate-200"><HiOutlineLockClosed className="mt-1 shrink-0" aria-hidden="true" />Connexion chiffrée, double vérification pour les opérations sensibles, aucune donnée bancaire conservée.</p>
+
+            {inscription ? (
+                <aside className="st-auth-wax bande-wax" aria-hidden="true">
+                    <div className="motif-wax st-auth-wax__pagne" />
+                </aside>
+            ) : (
+                <aside className="hidden overflow-hidden bg-[var(--st-forest)] lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start" aria-hidden="true">
+                    <img
+                        src="/img/editorial/couture-medina.webp"
+                        alt=""
+                        width="1440"
+                        height="960"
+                        className="size-full object-cover object-[50%_43%]"
+                        decoding="async"
+                    />
+                </aside>
+            )}
+
+            <main className="talenta-auth__main talenta-tisse mx-auto flex min-h-dvh w-full min-w-0 max-w-2xl flex-col">
+                <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-[var(--st-line)] pb-5">
+                    <Logo />
+                    <Link
+                        to="/"
+                        className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-[var(--st-muted)] underline-offset-4 hover:text-[var(--st-ink)] hover:underline"
+                    >
+                        <HiOutlineArrowLeft size={15} aria-hidden="true" />
+                        Accueil
+                    </Link>
+                </header>
+
+                <div className="talenta-auth__form mx-auto my-auto w-full min-w-0 max-w-md">
+                    <Outlet />
                 </div>
-                <p className="relative text-sm text-slate-300">{BRAND.porteurs.join(' · ')}</p>
-            </aside>
-            <div className="flex flex-col items-center justify-center px-4 py-10 sm:px-8">
-                <div className="mb-8 lg:hidden"><Logo /></div>
-                <div className="w-full max-w-lg"><Outlet /></div>
-                <Link to="/" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-700 dark:text-slate-300"><HiOutlineArrowLeft aria-hidden="true" />Retour à l’accueil</Link>
-            </div>
+            </main>
         </div>
     );
 }

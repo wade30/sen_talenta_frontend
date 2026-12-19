@@ -7,4 +7,5 @@ export const LIENS_PRINCIPAUX = [
     { label: 'Opportunités', href: '/opportunities' },
     { label: 'Accompagnement', href: '/programs' },
     { label: 'Offres', href: '/pricing' },
+    { label: 'À propos', href: '/about' },
 ];

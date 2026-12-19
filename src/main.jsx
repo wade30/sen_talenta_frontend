@@ -9,6 +9,8 @@ import { Toaster } from "react-hot-toast";
 import App from "./App.jsx";
 import { AuthProvider } from "./services/context/AuthContext.jsx";
 import "./index.css";
+import "./styles/v3.css";
+import "./styles/talenta.css";
 
 // Cache serveur : 60 secondes de fraîcheur.
 const queryClient = new QueryClient({

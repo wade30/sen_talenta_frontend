@@ -1,28 +1,34 @@
 
-export default function Filters({ activeFilter, onFilterChange }) {
-    const filters = [
-        { id: 'all', label: 'Tous les résultats' },
-        { id: 'course', label: 'Formations' },
-        { id: 'event', label: 'Événements' },
-        { id: 'news', label: 'Articles' },
-        { id: 'member', label: 'Membres' }
-    ];
+const FILTRES = [
+    { id: 'all', label: 'Tous les résultats' },
+    { id: 'course', label: 'Formations' },
+    { id: 'event', label: 'Événements' },
+    { id: 'news', label: 'Articles' },
+    { id: 'member', label: 'Membres' },
+];
 
+export default function Filters({ activeFilter, onFilterChange, counts = {} }) {
     return (
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none border-b border-slate-900">
-            {filters.map((f) => {
-                const isActive = activeFilter === f.id;
+        <div className="st-rail -mx-5 flex snap-x items-center gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+            {FILTRES.map((f) => {
+                const actif = activeFilter === f.id;
+                const total = counts[f.id];
+
                 return (
                     <button
                         key={f.id}
+                        type="button"
                         onClick={() => onFilterChange(f.id)}
-                        className={`px-4 py-2 rounded-xl text-xs font-bold  whitespace-nowrap transition-all ${
-                            isActive
-                                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-                                : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
-                        }`}
+                        aria-pressed={actif}
+                        className="st-chip snap-start"
                     >
+                        {actif && (
+                            <span aria-hidden="true" className="size-1.5 rotate-45 bg-[var(--st-sun)]" />
+                        )}
                         {f.label}
+                        {typeof total === 'number' && (
+                            <span className="ml-1 tabular-nums opacity-60">{total}</span>
+                        )}
                     </button>
                 );
             })}

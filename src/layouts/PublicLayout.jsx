@@ -1,19 +1,27 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+
 import Navbar from '../components/layouts/Navbar';
 import Footer from '../components/layouts/Footer';
+import ScrollToTop from '../components/layouts/ScrollToTop.jsx';
 
 export default function PublicLayout() {
+    const { pathname } = useLocation();
+
     return (
-        <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950 transition-colors duration-300">
-            {/* Navbar modulaire issue de components/layout/Navbar */}
+        <div className="talenta-site st-page flex min-h-dvh flex-col font-sans antialiased">
+            <ScrollToTop />
+
+            {/* Navbar modulaire issue de components/layouts/Navbar */}
             <Navbar />
 
             {/* Zone de contenu dynamique */}
-            <main className="flex-1">
-                <Outlet />
+            <main id="contenu" tabIndex={-1} className="flex-1">
+                <div key={pathname} className={pathname === '/' ? 'talenta-route' : 'talenta-route talenta-fond-page st-interior'}>
+                    <Outlet />
+                </div>
             </main>
 
-            {/* Footer modulaire issu de components/layout/Footer */}
+            {/* Footer modulaire issu de components/layouts/Footer */}
             <Footer />
         </div>
     );

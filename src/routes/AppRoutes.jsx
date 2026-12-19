@@ -292,6 +292,9 @@ export default function AppRoutes({
                                   }) {
     const userRole = normalizeRole(currentUser);
 
+    console.log("[SEN TALENTA] Utilisateur :", currentUser);
+    console.log("[SEN TALENTA] Rôle normalisé :", userRole);
+    console.log("[SEN TALENTA] URL attendue :", ROLES[userRole]?.base);
     return (
         <Suspense fallback={<PageLoader />}>
             <Routes>

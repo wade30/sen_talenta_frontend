@@ -1,48 +1,119 @@
 import { Link } from 'react-router-dom';
-import { HiOutlineClock, HiOutlineUser } from 'react-icons/hi';
+import { HiOutlineArrowRight, HiOutlineClock, HiOutlineUser } from 'react-icons/hi';
 
-export default function ArticleGrid({ articles = [] }) {
-    if (!articles.length) {
+import { paginer } from '../../hooks/useFiltresUrl.js';
+import Pagination from './Pagination.jsx';
+
+const FILTRES = {
+    music: ['Musique & Droit'],
+    cinema: ['Cinéma', 'Cinéma & Vidéo'],
+    tech: ['Digital & Tech'],
+    gaming: ['Gaming', 'Gaming & VR'],
+    ecosystem: ['Écosystème'],
+};
+
+const VISUELS = {
+    'Musique & Droit': '/img/photos/cours-musique.jpg',
+    Cinéma: '/img/photos/cours-cinema.jpg',
+    'Digital & Tech': '/img/photos/cours-marketing.jpg',
+    Gaming: '/img/photos/projet-afrogame.jpg',
+    Écosystème: '/img/photos/banniere-accompagnement.jpg',
+};
+const VISUEL_DEFAUT = '/img/photos/portfolio-1.jpg';
+
+export default function ArticleGrid({ articles = [], selectedCategory = 'all', requestedPage = 1, onPageChange }) {
+    const filtre = FILTRES[selectedCategory];
+    const liste = filtre ? articles.filter((a) => filtre.includes(a.category)) : articles;
+    const { total, pages, page, resultats } = paginer(liste, requestedPage, 6);
+
+    if (!liste.length) {
         return (
-            <div className="text-center py-12 text-slate-500 text-xs font-bold ">
-                Aucun article trouvé pour cette catégorie.
-            </div>
+            <section className="rounded-[var(--st-radius)] border border-dashed border-[var(--st-line)] bg-[var(--st-card)] px-6 py-16 text-center">
+                <p className="font-display text-[1.6rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--st-ink)]">
+                    Aucun article dans cette rubrique pour l’instant.
+                </p>
+                <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-[var(--st-muted)]">
+                    La rédaction prépare les prochains dossiers. Explorez les autres
+                    rubriques en attendant.
+                </p>
+            </section>
         );
     }
 
     return (
-        <section className="space-y-6">
-            <h2 className="text-xs font-bold text-slate-500 tracking-wide">Récent</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {articles.map((article) => (
-                    <div
-                        key={article.id}
-                        className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4 hover:border-amber-500/40 transition-all"
+        <section aria-labelledby="articles-recents" className="space-y-7">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-t border-[var(--st-line)] pt-6">
+                <div className="flex items-center gap-3">
+                    <h2
+                        id="articles-recents"
+                        className="st-kicker text-[var(--st-terra)]"
                     >
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between text-[11px] font-bold ">
-                                <span className="text-amber-500 bg-amber-500/10 px-2.5 py-0.5 rounded-md border border-amber-500/20">
-                                    {article.category}
-                                </span>
-                                <span className="text-slate-500">{article.date}</span>
+                        {filtre ? 'Dans cette rubrique' : 'Publié récemment'}
+                    </h2>
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(total).padStart(2, '0')}
+                    </span>
+                </div>
+                <span className="st-kicker text-[var(--st-muted)]">
+                    Édition 2026
+                </span>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {resultats.map((article) => (
+                    <article key={article.id} className="talenta-result">
+                        <Link
+                            to={`/news/${article.id}`}
+                            className="group st-lift flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[var(--st-line)] bg-[var(--st-card)]"
+                        >
+                            <div className="st-zoom aspect-[16/10] overflow-hidden bg-[var(--st-clay)]">
+                                <img
+                                    src={VISUELS[article.category] ?? VISUEL_DEFAUT}
+                                    alt=""
+                                    loading="lazy"
+                                    className="size-full object-cover"
+                                />
                             </div>
 
-                            <h3 className="text-sm font-bold text-white leading-snug hover:text-amber-500 transition-colors">
-                                <Link to={`/news/${article.id}`}>{article.title}</Link>
-                            </h3>
+                            <div className="flex flex-1 flex-col p-5">
+                                <div className="flex items-center justify-between gap-3">
+                                    <span className="st-kicker text-[var(--st-terra)]">
+                                        {article.category}
+                                    </span>
+                                    <span className="st-num shrink-0 text-[var(--st-muted)]">
+                                        {article.date}
+                                    </span>
+                                </div>
 
-                            <p className="text-xs text-slate-400 line-clamp-2 font-medium">
-                                {article.excerpt}
-                            </p>
-                        </div>
+                                <h3 className="mt-3 font-display text-[1.22rem] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--st-ink)]">
+                                    {article.title}
+                                </h3>
 
-                        <div className="flex items-center justify-between pt-3 border-t border-slate-800/80 text-[11px] text-slate-400 font-bold">
-                            <span className="flex items-center gap-1"><HiOutlineUser size={12} className="text-amber-500" /> {article.author}</span>
-                            <span className="flex items-center gap-1"><HiOutlineClock size={12} className="text-amber-500" /> {article.readTime}</span>
-                        </div>
-                    </div>
+                                <p className="mt-2.5 line-clamp-3 text-[13px] leading-relaxed text-[var(--st-muted)]">
+                                    {article.excerpt}
+                                </p>
+
+                                <div className="mt-auto flex items-center justify-between gap-3 border-t border-[var(--st-line)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--st-muted)]">
+                                    <span className="flex min-w-0 items-center gap-1.5">
+                                        <HiOutlineUser size={12} aria-hidden="true" className="shrink-0 text-[var(--st-terra)]" />
+                                        <span className="truncate">{article.author}</span>
+                                    </span>
+                                    <span className="flex shrink-0 items-center gap-1.5">
+                                        <HiOutlineClock size={12} aria-hidden="true" className="text-[var(--st-terra)]" />
+                                        {article.readTime}
+                                    </span>
+                                    <HiOutlineArrowRight
+                                        size={14}
+                                        aria-hidden="true"
+                                        className="st-arrow shrink-0 text-[var(--st-forest)] dark:text-[var(--st-sun)]"
+                                    />
+                                </div>
+                            </div>
+                        </Link>
+                    </article>
                 ))}
             </div>
+            {pages > 1 && <Pagination currentPage={page} totalPages={pages} onPageChange={onPageChange} />}
         </section>
     );
 }
