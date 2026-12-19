@@ -1,26 +1,34 @@
-// Documents.jsx
 import { HiOutlineDocumentDownload } from 'react-icons/hi';
 
-function Documents({ docs = [] }) {
-    return (
-        <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white">Documents à consulter</h2>
-            <div className="space-y-2">
-                {docs.map((doc, idx) => (
-                    <a
-                        key={idx}
-                        href={doc.url}
-                        className="flex items-center justify-between bg-slate-900 border border-slate-800 p-4 rounded-2xl hover:border-amber-500/50 transition-all text-xs font-bold text-slate-200"
-                    >
-                        <span className="flex items-center gap-2">
-                            <HiOutlineDocumentDownload size={18} className="text-amber-500" /> {doc.name}
-                        </span>
-                        <span className="text-[11px] text-slate-500 font-mono">{doc.size}</span>
-                    </a>
-                ))}
-            </div>
-        </section>
-    );
+import SectionNumero from './Section.jsx';
+
+function Documents({ docs = [], numero = '04' }) {
+ return (
+ <SectionNumero numero={numero} id="documents" titre="Documents à consulter">
+ <ul className="mt-6 border-t border-[var(--st-line)]">
+ {docs.map((doc) => (
+ <li key={doc.name}>
+ <a
+ href={doc.url}
+ className="group flex items-center justify-between gap-4 border-b border-[var(--st-line)] py-4"
+ >
+ <span className="flex min-w-0 items-center gap-3">
+ <span className="grid size-9 shrink-0 place-items-center rounded-full border border-[var(--st-line)] text-[var(--st-terra)]">
+ <HiOutlineDocumentDownload size={16} aria-hidden="true" />
+ </span>
+ <span className="truncate text-[14px] font-semibold text-[var(--st-ink)] st-underline">
+ {doc.name}
+ </span>
+ </span>
+ <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)]">
+ {doc.size}
+ </span>
+ </a>
+ </li>
+ ))}
+ </ul>
+ </SectionNumero>
+ );
 }
 
 export default Documents;

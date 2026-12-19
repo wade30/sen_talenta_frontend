@@ -7,10 +7,10 @@ export function Marque({ taille = 40 }) {
 
 export default function Logo({ to = '/', clair = false, compact = false }) {
     return (
-        <Link to={to} className="inline-flex items-center gap-2.5" aria-label="SEN TALENTA — accueil">
+        <Link to={to} className="inline-flex items-center gap-2.5" aria-label="SEN TALENTA - accueil">
             <Marque />
             {!compact && (
-                <span className={`font-display text-xl font-extrabold uppercase leading-[0.9] tracking-tight ${clair ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
+                <span className={`logo-wordmark text-xl font-extrabold uppercase leading-[0.9] tracking-tight ${clair ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
                     SEN<br />TALENTA
                 </span>
             )}

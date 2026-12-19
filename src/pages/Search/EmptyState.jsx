@@ -2,24 +2,21 @@ import { HiOutlineSearch } from 'react-icons/hi';
 
 export default function EmptyState({ query, onReset }) {
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-12 text-center space-y-4 max-w-xl mx-auto">
-            <div className="w-14 h-14 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-slate-500 mx-auto">
-                <HiOutlineSearch size={28} />
-            </div>
+        <div className="mx-auto max-w-xl rounded-[var(--st-radius)] border border-dashed border-[var(--st-line)] bg-[var(--st-card)] px-6 py-14 text-center">
+            <span className="mx-auto grid size-14 place-items-center rounded-full bg-[var(--st-clay)] text-[var(--st-terra)]">
+                <HiOutlineSearch size={26} aria-hidden="true" />
+            </span>
 
-            <div className="space-y-1">
-                <h3 className="text-base font-bold text-white">Aucun résultat trouvé</h3>
-                <p className="text-xs text-slate-400 font-medium">
-                    {query
-                        ? `Aucun contenu ne correspond à votre recherche "${query}".`
-                        : "Aucun élément ne correspond aux filtres actuellement sélectionnés."}
-                </p>
-            </div>
+            <h2 className="mt-5 font-display text-[1.6rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--st-ink)]">
+                Aucun résultat
+            </h2>
+            <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--st-muted)]">
+                {query
+                    ? `Aucun contenu ne correspond à « ${query} ». Essayez un terme plus large.`
+                    : 'Aucun élément ne correspond aux filtres sélectionnés.'}
+            </p>
 
-            <button
-                onClick={onReset}
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-6 py-2.5 rounded-xl transition-all"
-            >
+            <button type="button" onClick={onReset} className="st-btn st-btn--forest st-btn--sm mt-6">
                 Réinitialiser la recherche
             </button>
         </div>

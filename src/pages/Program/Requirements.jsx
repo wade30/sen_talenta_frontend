@@ -1,21 +1,49 @@
-import { HiOutlineClipboardCheck } from 'react-icons/hi';
+import { motion, useReducedMotion } from 'framer-motion';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
 
 export default function Requirements({ list = [] }) {
+    const reduce = useReducedMotion();
+
     return (
-        <section className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <HiOutlineClipboardCheck className="text-amber-500" size={20} /> Critères d'Éligibilité
-            </h2>
-            <ul className="space-y-3">
+        <section aria-labelledby="programme-eligibilite" className="space-y-8">
+            <SectionIntro
+                kicker="Éligibilité"
+                titreId="programme-eligibilite"
+                titre={
+                    <>
+                        Qui peut{' '}
+                        <span className="italic text-[var(--st-terra)]">postuler</span>.
+                    </>
+                }
+                texte="Trois conditions à remplir pour que le dossier passe en comité de sélection."
+                action={
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(list.length).padStart(2, '0')}
+                    </span>
+                }
+            />
+
+            <motion.ul
+                {...(reduce ? {} : revealGroup(0, 0.09))}
+                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            >
                 {list.map((req, index) => (
-                    <li key={index} className="text-xs text-slate-300 font-medium flex items-start gap-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800/60">
-                        <span className="w-5 h-5 rounded-full bg-amber-500/10 text-amber-500 text-[11px] font-bold flex items-center justify-center shrink-0">
-                            {index + 1}
+                    <motion.li
+                        key={index}
+                        variants={riseSoft}
+                        className="flex items-start gap-4 rounded-[1.5rem] border border-[var(--st-line)] bg-[var(--st-card)] p-5"
+                    >
+                        <span className="st-num shrink-0 text-[var(--st-terra)]">
+                            {String(index + 1).padStart(2, '0')}
                         </span>
-                        {req}
-                    </li>
+                        <span className="text-[13px] leading-relaxed text-[var(--st-ink)]">
+                            {req}
+                        </span>
+                    </motion.li>
                 ))}
-            </ul>
+            </motion.ul>
         </section>
     );
 }

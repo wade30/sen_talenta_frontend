@@ -1,0 +1,176 @@
+.talenta-webinaires {
+    --talenta-motif-largeur: min(72%, 45rem);
+    --talenta-motif-echelle: 9.5rem;
+    margin-block-start: clamp(2.75rem, 6vw, 5.25rem);
+    scroll-margin-block-start: 6rem;
+    padding: clamp(1rem, 3.5vw, 3rem);
+    border: 1px solid var(--st-line);
+    border-radius: var(--talenta-panel-radius);
+    background-color: var(--talenta-paper);
+    color: var(--st-ink);
+}
+
+.talenta-webinaires__entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 0.875rem 1.5rem;
+    margin-block-end: clamp(1.25rem, 3vw, 2rem);
+}
+
+.talenta-webinaires h2,
+.talenta-webinaires__fiche h3 {
+    font-family: var(--talenta-display);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 620;
+    text-wrap: balance;
+}
+
+.talenta-webinaires h2 {
+    font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+}
+
+.talenta-webinaires__entete p {
+    margin-block-start: 0.4rem;
+    color: var(--st-muted);
+    font-size: 0.9375rem;
+}
+
+.talenta-webinaires__agenda {
+    flex-shrink: 0;
+    min-block-size: 2.75rem;
+    gap: 0.5rem;
+    border-radius: var(--talenta-control-radius);
+}
+
+.talenta-webinaires__programme {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.talenta-webinaires__vedette {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--talenta-panel-radius);
+    background-color: var(--st-forest);
+    color: var(--st-on-forest);
+}
+
+.talenta-webinaires__photo {
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(8.25rem, 20vw, 12rem);
+    object-fit: cover;
+    object-position: center 41%;
+}
+
+.talenta-webinaires__fiche {
+    flex: 1;
+    padding: clamp(1rem, 2.65vw, 2rem);
+    border-block-start: 3px solid var(--st-sun);
+}
+
+.talenta-webinaires__fiche time,
+.talenta-webinaires__horaire span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.talenta-webinaires__fiche time {
+    color: var(--st-sun);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.talenta-webinaires__fiche h3 {
+    max-inline-size: 28ch;
+    margin-block-start: 0.6rem;
+    font-size: clamp(1.55rem, 2.5vw, 2.6rem);
+}
+
+.talenta-webinaires__horaire {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.125rem;
+    margin-block-start: 0.65rem;
+    color: var(--st-muted);
+    font-size: 0.9375rem;
+}
+
+.talenta-webinaires__fiche .talenta-webinaires__horaire {
+    color: #e3ede4;
+}
+
+.talenta-webinaires__suite {
+    display: flex;
+    min-inline-size: 0;
+    flex-direction: column;
+    padding-inline: clamp(0.8rem, 2.5vw, 1.6rem);
+    border: 1px solid var(--st-line);
+    border-radius: var(--talenta-panel-radius);
+    background-color: var(--st-card);
+}
+
+.talenta-webinaires__suite > h3 {
+    padding-block: 0.95rem;
+    color: var(--st-muted);
+    font-size: 0.9375rem;
+    font-weight: 650;
+}
+
+.talenta-webinaires__suite ul {
+    display: grid;
+    flex: 1;
+}
+
+.talenta-webinaires__suite li {
+    display: grid;
+    grid-template-columns: clamp(3.4rem, 6vw, 5rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    min-block-size: 7.25rem;
+    padding-block: 1.1rem;
+    border-block-start: 1px solid var(--st-line);
+}
+
+.talenta-webinaires__suite time {
+    display: flex;
+    align-self: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    color: var(--talenta-focus);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.talenta-webinaires__suite time span:first-child {
+    font-family: var(--talenta-display);
+    font-size: clamp(1.85rem, 3.6vw, 3rem);
+    line-height: 0.9;
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.04em;
+}
+
+.talenta-webinaires__suite h4 {
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    line-height: 1.25;
+    font-weight: 720;
+    text-wrap: pretty;
+}
+
+.talenta-webinaires__suite .talenta-webinaires__horaire {
+    margin-block-start: 0.35rem;
+}
+
+@media (min-width: 56rem) {
+    .talenta-webinaires__programme {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+}

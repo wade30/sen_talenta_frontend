@@ -1,6 +1,7 @@
-import { useCallback, useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { HiOutlineMenu, HiOutlineUserCircle, HiOutlineLogout, HiOutlineUser } from 'react-icons/hi';
+import { useCallback, useEffect, useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { HiOutlineUserCircle, HiOutlineLogout, HiOutlineUser } from 'react-icons/hi';
+import { Menu } from 'lucide-react';
 
 import Logo from '../../ui/Logo.jsx';
 import Button from '../../ui/Button.jsx';
@@ -8,17 +9,60 @@ import MobileNavbar from './MobileNavbar.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import { LIENS_PRINCIPAUX } from './liens.js';
 import { useAuth } from '@/services/hooks/useAuth.js';
-import {profilePathFor} from "@/config/roles.js";
+import { profilePathFor } from '@/config/roles.js';
 
 export default function Navbar() {
     const [menuOuvert, setMenuOuvert] = useState(false);
     const [profilOuvert, setProfilOuvert] = useState(false);
+    const [masque, setMasque] = useState(false);
 
-    const {user, isAuthenticated, logout,} = useAuth();
+    const { user, isAuthenticated, logout } = useAuth();
 
     const navigate = useNavigate();
+    const { pathname } = useLocation();
 
     const fermerMenu = useCallback(() => setMenuOuvert(false), []);
+
+    // Changement de page : la navbar revient, même si l'ancienne page était défilée.
+    useEffect(() => {
+        setMasque(false);
+    }, [pathname]);
+
+    // La navbar se retire quand on descend, revient dès qu'on remonte.
+    // Un menu ouvert la fige en place pour ne pas couper l'interaction.
+    useEffect(() => {
+        let dernier = window.scrollY;
+        let frame = 0;
+
+        const mesurer = () => {
+            frame = 0;
+            const y = window.scrollY;
+            const delta = y - dernier;
+
+            if (y < 96 || menuOuvert || profilOuvert) {
+                setMasque(false);
+            } else if (delta > 8) {
+                setMasque(true);
+            } else if (delta < -8) {
+                setMasque(false);
+            }
+
+            dernier = y;
+        };
+
+        const surDefilement = () => {
+            if (frame) return;
+            frame = window.requestAnimationFrame(mesurer);
+        };
+
+        surDefilement();
+        window.addEventListener('scroll', surDefilement, { passive: true });
+
+        return () => {
+            window.removeEventListener('scroll', surDefilement);
+            if (frame) window.cancelAnimationFrame(frame);
+        };
+    }, [menuOuvert, profilOuvert]);
 
     const quitter = async () => {
         try {
@@ -61,23 +105,27 @@ export default function Navbar() {
                 Aller au contenu
             </a>
 
-            <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <header
+                className={`st-nav sticky top-0 z-50 border-b pt-[env(safe-area-inset-top,0px)] will-change-transform transition-transform duration-300 motion-reduce:transition-none ${
+                    masque ? '-translate-y-full' : 'translate-y-0'
+                }`}
+            >
+                <div className="talenta-nav__inner mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 xl:gap-4">
                     <Logo />
 
                     <nav
                         aria-label="Navigation principale"
-                        className="hidden items-center gap-1 lg:flex"
+                        className="hidden items-center gap-0.5 lg:flex xl:gap-1"
                     >
                         {LIENS_PRINCIPAUX.map((l) => (
                             <NavLink
                                 key={l.href}
                                 to={l.href}
                                 className={({ isActive }) =>
-                                    `rounded-lg px-3 py-2 text-[15px] font-semibold transition-colors ${
+                                        `nav-link inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2 text-[0.8125rem] font-semibold transition-colors xl:px-3 xl:text-sm ${
                                         isActive
-                                            ? 'bg-blue-50 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200'
-                                            : 'text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'
+                                            ? 'text-[var(--st-ink)]'
+                                            : 'text-[var(--st-muted)] hover:text-[var(--st-ink)]'
                                     }`
                                 }
                             >
@@ -86,19 +134,19 @@ export default function Navbar() {
                         ))}
                     </nav>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex shrink-0 items-center gap-1.5">
                         <ThemeToggle />
 
                         {/* Actions du compte sur ordinateur */}
                         <div className="ml-1 hidden items-center gap-2 sm:flex">
-                            {isAuthenticated  ? (
+                            {isAuthenticated ? (
                                 <div className="relative">
                                     <button
                                         type="button"
                                         onClick={() => setProfilOuvert((ouvert) => !ouvert)}
                                         aria-label="Ouvrir le menu du profil"
                                         aria-expanded={profilOuvert}
-                                        className="flex items-center gap-2 rounded-full border border-slate-200 bg-white py-1 pl-1 pr-3 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                                        className="flex items-center gap-2 rounded-full border border-[var(--st-line)] bg-[var(--st-card)] py-1 pl-1 pr-3 transition hover:border-[var(--st-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--st-terra)]"
                                     >
                                         {avatarUrl ? (
                                             <img
@@ -107,29 +155,28 @@ export default function Navbar() {
                                                 className="size-9 rounded-full object-cover"
                                             />
                                         ) : (
-                                            <span className="grid size-9 place-items-center rounded-full bg-blue-100 text-sm font-bold text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                            <span className="grid size-9 place-items-center rounded-full bg-[var(--st-clay)] text-sm font-bold text-[var(--st-forest)]">
                                                 {initiales || <HiOutlineUserCircle size={24} />}
                                             </span>
                                         )}
 
-                                        <span className="max-w-36 truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                        <span className="max-w-36 truncate text-sm font-semibold text-[var(--st-ink)]">
                                             {nomComplet}
                                         </span>
                                     </button>
 
                                     {profilOuvert && (
                                         <div
-                                            className="absolute right-0 top-full z-[60] mt-2 w-60 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                                            className="popover absolute right-0 top-full z-[60] mt-2 w-60 overflow-hidden rounded-2xl border border-[var(--st-line)] bg-[var(--st-card)] p-2 shadow-xl"
                                         >
-                                            <div className="border-b border-slate-100 px-3 py-2 dark:border-slate-800">
-                                                <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+                                            <div className="border-b border-[var(--st-line)] px-3 py-2">
+                                                <p className="truncate text-sm font-semibold text-[var(--st-ink)]">
                                                     {nomComplet}
                                                 </p>
-                                                <p className="truncate text-xs text-slate-500">
+                                                <p className="truncate text-xs text-[var(--st-muted)]">
                                                     {user?.email}
                                                 </p>
                                             </div>
-
 
                                             <button
                                                 type="button"
@@ -140,12 +187,11 @@ export default function Navbar() {
                                                     setMenuOuvert(false);
                                                     navigate(path);
                                                 }}
-                                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                                                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[var(--st-ink)] hover:bg-[var(--st-clay)]"
                                             >
                                                 <HiOutlineUser size={18} />
                                                 Mon profil
                                             </button>
-
 
                                             <button
                                                 type="button"
@@ -162,7 +208,7 @@ export default function Navbar() {
                                 <>
                                     <Button
                                         to="/auth/login"
-                                        variante="discret"
+                                        variante="lien"
                                         taille="sm"
                                     >
                                         Se connecter
@@ -185,28 +231,21 @@ export default function Navbar() {
                             onClick={() => setMenuOuvert(true)}
                             aria-label="Ouvrir le menu"
                             aria-expanded={menuOuvert}
-                            className="grid size-10 place-items-center rounded-xl text-slate-700 hover:bg-slate-100 lg:hidden dark:text-slate-200 dark:hover:bg-slate-800"
+                            aria-controls="talenta-menu-mobile"
+                            className="grid size-11 place-items-center rounded-lg text-[var(--st-ink)] hover:bg-[var(--st-clay)] lg:hidden"
                         >
-                            <HiOutlineMenu size={22} />
+                            <Menu size={22} strokeWidth={1.85} aria-hidden="true" />
                         </button>
                     </div>
                 </div>
-
-                <div className="bande-wax" aria-hidden="true" />
             </header>
 
             <MobileNavbar
                 ouvert={menuOuvert}
                 onClose={fermerMenu}
                 onLogout={quitter}
-                user={user}
-                isAuthenticated={isAuthenticated}
-                onProfile={() => {
-                    setProfilOuvert(false);
-                    setMenuOuvert(false);
-                    navigate(profilePathFor(user));
-                }}
             />
         </>
     );
 }
+

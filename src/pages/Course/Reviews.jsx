@@ -1,26 +1,54 @@
+import { motion, useReducedMotion } from 'framer-motion';
+
+import { VIEWPORT, rise } from '../../components/v3/motion.js';
+
 // Reviews.jsx
-import { HiStar } from 'react-icons/hi';
+function Reviews({ reviews = [], rating, count }) {
+ const reduce = useReducedMotion();
 
-function Reviews({ reviews = [], rating }) {
-    return (
-        <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <HiStar className="text-amber-500" size={20} /> Avis des Apprenants ({rating})
-            </h2>
-            <div className="space-y-3">
-                {reviews.map((rev) => (
-                    <div key={rev.id} className="bg-slate-900/60 border border-slate-800 p-4 rounded-2xl space-y-1">
-                        <div className="flex justify-between items-center text-xs font-bold text-white">
-                            <span>{rev.user}</span>
-                            <span className="text-amber-500 font-bold flex items-center gap-1">★ {rev.rating}</span>
-                        </div>
-                        <p className="text-xs text-slate-400">{rev.comment}</p>
-                    </div>
-                ))}
-            </div>
-        </section>
-    );
+ return (
+ <motion.section
+ id="avis"
+ aria-labelledby="avis-titre"
+ className="scroll-mt-28"
+ {...(reduce ? {} : { initial: 'hidden', whileInView: 'show', viewport: VIEWPORT, variants: rise })}
+ >
+ <header className="flex flex-wrap items-end justify-between gap-3 border-t border-[var(--st-line)] pt-6">
+ <div>
+ <p className="st-kicker text-[var(--st-terra)]">05 — Avis</p>
+ <h2
+ id="avis-titre"
+ className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.15rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[var(--st-ink)]"
+ >
+ Avis des apprenants
+ </h2>
+ </div>
+
+ <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--st-muted)]">
+ {rating} / 5
+ {count ? ` · ${count} avis` : ''}
+ </p>
+ </header>
+
+ <ul className="mt-6 space-y-3">
+ {reviews.map((rev) => (
+ <li key={rev.id} className="st-panel p-5">
+ <div className="flex items-center justify-between gap-3">
+ <p className="text-[13px] font-semibold text-[var(--st-ink)]">
+ {rev.user}
+ </p>
+ <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-terra)]">
+ {rev.rating} / 5
+ </p>
+ </div>
+ <p className="mt-2 text-[13px] leading-relaxed text-[var(--st-muted)]">
+ {rev.comment}
+ </p>
+ </li>
+ ))}
+ </ul>
+ </motion.section>
+ );
 }
-
 
 export default Reviews;

@@ -1,23 +1,36 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
+import { useSearchParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { HiOutlineSearch, HiOutlineViewGrid, HiOutlineViewList, HiOutlineAdjustments } from 'react-icons/hi';
+import {
+    HiOutlineSearch,
+    HiOutlineViewGrid,
+    HiOutlineViewList,
+    HiOutlineAdjustments,
+    HiOutlineArrowRight,
+} from 'react-icons/hi';
 import ProjetCard from '../../components/layouts/ProjetCard.jsx';
-import Squelette from '../../components/ui/Squelette.jsx';
-import EtatVide from '../../components/ui/EtatVide.jsx';
 import BandeauPilote from '../../components/ui/BandeauPilote.jsx';
-import Button from '../../components/ui/Button.jsx';
+import PageHeader from '../../components/v3/PageHeader.jsx';
 import { SECTEURS } from '@/config/brand.js';
-import {etapeProjet, ETAPES, REGIONS} from '@/lib/etape.js';
+import { etapeProjet, ETAPES, REGIONS } from '@/lib/etape.js';
 import { getApiError } from '@/services/api/api.js';
 import { getPublicProjects } from '@/services/publicProjects.js';
-import BandeauPage from '../../components/ui/BandeauPage.jsx';
-import { OPPORTUNITES, COURS } from '@/data/offres.js';
+import { paginer } from '@/hooks/useFiltresUrl.js';
 import ProjetLigne from "@/pages/Projects/ProjetLigne.jsx";
 import Choix from "@/pages/Projects/Choix.jsx";
 
-const TRIS = [['populaire', 'Les plus soutenus'], ['avancement', 'Les plus avancés'], ['fin', 'Bientôt terminés'], ['recent', 'Les plus récents']];
-const CHAMP = 'h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base dark:border-slate-600 dark:bg-slate-900';
+const TRIS = [
+    ['populaire', 'Les plus soutenus'],
+    ['avancement', 'Les plus avancés'],
+    ['fin', 'Bientôt terminés'],
+    ['recent', 'Les plus récents'],
+];
+const CHAMP = 'st-field';
+const TAILLE = 6;
+
+const LEGENDE =
+    'mb-2.5 text-sm font-semibold text-[var(--st-muted)]';
 
 /** Filtres, tri, vue et page vivent dans l'URL : la recherche se partage et le bouton retour fonctionne. */
 export default function Projects() {
@@ -26,6 +39,7 @@ export default function Projects() {
     const projetsQuery = useQuery({
         queryKey: ['projets-publics'],
         queryFn: getPublicProjects,
+        retry: 1,
     });
     const projets = projetsQuery.data ?? [];
     const isLoading = projetsQuery.isLoading;
@@ -34,10 +48,9 @@ export default function Projects() {
     const refetch = projetsQuery.refetch;
     const f = {
         q: params.get('q') ?? '', secteur: params.get('secteur') ?? 'all', etape: params.get('etape') ?? 'all',
-        region: params.get('region') ?? 'all', tri: params.get('tri') ?? 'populaire', page: Number(params.get('page') ?? 1), taille: 6,
+        region: params.get('region') ?? 'all', tri: params.get('tri') ?? 'populaire', page: Number(params.get('page') ?? 1),
     };
     const vue = params.get('vue') === 'liste' ? 'liste' : 'grille';
-    const tous = projets.length;
 
     const resultatsFiltres = projets.filter((projet) => {
         const recherche = f.q.trim().toLowerCase();
@@ -102,105 +115,254 @@ export default function Projects() {
             break;
     }
 
-    const taille = f.taille;
-    const total = resultatsFiltres.length;
-    const pages = Math.ceil(total / taille);
-    const page = Math.min(f.page, Math.max(pages, 1));
-
-    const data = {
-        resultats: resultatsFiltres.slice((page - 1) * taille, page * taille),
-        total,
-        pages,
-        page,
-    };
-
+    const data = paginer(resultatsFiltres, f.page, TAILLE);
     const actifs = ['secteur', 'etape', 'region'].filter((k) => f[k] !== 'all').length + (f.q ? 1 : 0);
 
     const maj = (patch) => {
         const suivant = new URLSearchParams(params);
         Object.entries({ page: 1, ...patch }).forEach(([k, v]) => (v === '' || v === 'all' || (k === 'page' && v === 1) || (k === 'vue' && v === 'grille') ? suivant.delete(k) : suivant.set(k, v)));
-        setParams(suivant, { replace: true });
+        if (suivant.toString() !== params.toString()) {
+            setParams(suivant, { replace: 'q' in patch && params.has('q') });
+        }
     };
-    const reinitialiser = () => setParams(new URLSearchParams(vue === 'liste' ? { vue } : {}), { replace: true });
+    const reinitialiser = () => {
+        const suivant = new URLSearchParams(vue === 'liste' ? { vue } : {});
+        if (suivant.toString() !== params.toString()) setParams(suivant);
+    };
 
     return (
-        <>
-            <BandeauPage image="/img/photos/banniere-projets.jpg" titre="Tous les projets" texte="Découvrez et soutenez les projets portés par des talents africains.">
-                <dl className="mt-6 flex flex-wrap gap-3">
-                    {[[tous, 'Projets publiés'], [OPPORTUNITES.length, 'Opportunités'], [COURS.length, 'Formations']].map(([n, l]) => (
-                        <div key={l} className="rounded-xl bg-white/10 px-4 py-2"><dt className="sr-only">{l}</dt><dd className="chiffre text-xl font-bold">{n}<span className="ml-2 text-sm font-normal text-slate-200">{l}</span></dd></div>
-                    ))}
-                </dl>
-            </BandeauPage>
-        <div className="mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-            <BandeauPilote />
+        <div className="st-page pb-20">
+            <PageHeader
+                titre="Projets créatifs à soutenir"
+                texte="Découvrez des projets de musique, de mode, de cinéma et d’arts visuels, au Sénégal et dans la diaspora."
+                fil={[{ label: 'Projets' }]}
+                image="/img/photos/banniere-projets.jpg"
+                imageAlt="Un artisan du Village des Arts de Dakar au travail."
+                actions={
+                    <>
+                        <Link to="/projets/deposer" className="st-btn st-btn--terra">
+                            Déposer un projet
+                            <HiOutlineArrowRight size={16} aria-hidden="true" />
+                        </Link>
+                        <Link to="/ecosystem" className="st-btn st-btn--cream">
+                            Comprendre le parcours
+                        </Link>
+                    </>
+                }
+            />
 
-            <div className="mt-8 grid gap-8 lg:grid-cols-[17rem_1fr]">
-                <aside aria-label="Filtres">
-                    <button type="button" aria-expanded={filtresOuverts} onClick={() => setFiltresOuverts((o) => !o)} className="flex h-11 w-full items-center justify-between rounded-xl border border-slate-300 px-4 font-semibold text-slate-800 lg:hidden dark:border-slate-600 dark:text-slate-100">
-                        <span className="inline-flex items-center gap-2"><HiOutlineAdjustments size={20} aria-hidden="true" />Filtres{actifs > 0 && ` (${actifs})`}</span>
-                    </button>
-                    <div className={`${filtresOuverts ? 'mt-3 block' : 'hidden'} space-y-6 lg:mt-0 lg:block`}>
-                        <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">
-                            <HiOutlineSearch className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={20} aria-hidden="true" />
-                            <input type="search" aria-label="Rechercher un projet, un artiste ou une ville" placeholder="Un projet, un artiste…" defaultValue={f.q} onChange={(e) => maj({ q: e.target.value })} className={`${CHAMP} pl-11`} />
-                        </form>
-                        <fieldset>
-                            <legend className="mb-1 font-bold text-slate-900 dark:text-white">Domaine créatif</legend>
-                            <Choix nom="secteur" valeur="all" courant={f.secteur} onChange={(v) => maj({ secteur: v })}>Tous les domaines</Choix>
-                            {SECTEURS.map((s) => <Choix key={s.id} nom="secteur" valeur={s.id} courant={f.secteur} onChange={(v) => maj({ secteur: v })}>{s.label}</Choix>)}
-                        </fieldset>
-                        <fieldset>
-                            <legend className="mb-1 font-bold text-slate-900 dark:text-white">Étape du projet</legend>
-                            <Choix nom="etape" valeur="all" courant={f.etape} onChange={(v) => maj({ etape: v })}>Toutes les étapes</Choix>
-                            {ETAPES.map((e) => <Choix key={e.id} nom="etape" valeur={e.id} courant={f.etape} onChange={(v) => maj({ etape: v })}>{e.label}</Choix>)}
-                        </fieldset>
-                        <div>
-                            <label htmlFor="region" className="mb-1 block font-bold text-slate-900 dark:text-white">Région</label>
-                            <select id="region" value={f.region} onChange={(e) => maj({ region: e.target.value })} className={CHAMP}>
-                                <option value="all">Toutes les régions</option>
-                                {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-                            </select>
-                        </div>
-                        <Button variante="contour" taille="sm" onClick={reinitialiser} disabled={actifs === 0}>Réinitialiser les filtres</Button>
-                    </div>
-                </aside>
+            <div className="st-shell pt-3">
+                <BandeauPilote />
 
-                <section aria-label="Résultats">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-sm text-slate-500" aria-live="polite">{data ? `${data.total} projet${data.total > 1 ? 's' : ''} trouvé${data.total > 1 ? 's' : ''}` : '\u00a0'}</p>
-                        <div className="flex items-center gap-2">
-                            <label htmlFor="tri" className="sr-only">Trier par</label>
-                            <select id="tri" value={f.tri} onChange={(e) => maj({ tri: e.target.value })} className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-slate-600 dark:bg-slate-900">
-                                {TRIS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                            </select>
-                            <div className="inline-flex overflow-hidden rounded-xl border border-slate-300 dark:border-slate-600" role="group" aria-label="Affichage">
-                                {[['grille', 'Grille', HiOutlineViewGrid], ['liste', 'Liste', HiOutlineViewList]].map(([id, nom, Icone]) => (
-                                    <button key={id} type="button" aria-pressed={vue === id} onClick={() => maj({ vue: id })} className={`inline-flex h-10 items-center gap-1.5 px-3 text-sm font-semibold ${vue === id ? 'bg-amber-400 text-slate-950' : 'bg-white text-slate-700 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
-                                        <Icone size={18} aria-hidden="true" />{nom}
-                                    </button>
-                                ))}
+                <div className="mt-4 grid gap-6 lg:grid-cols-[16.5rem_1fr] lg:gap-10">
+                    <aside aria-label="Filtres" className="lg:sticky lg:top-24 lg:self-start">
+                        <button
+                            type="button"
+                            aria-expanded={filtresOuverts}
+                            aria-controls="filtres-projets"
+                            onClick={() => setFiltresOuverts((o) => !o)}
+                            className="talenta-filter-toggle lg:hidden"
+                        >
+                            <span className="inline-flex items-center gap-2">
+                                <HiOutlineAdjustments size={18} aria-hidden="true" />
+                                Filtres
+                                {actifs > 0 && (
+                                    <span className="grid size-5 place-items-center rounded-full bg-[var(--st-terra)] text-[10px] text-white">
+                                        {actifs}
+                                    </span>
+                                )}
+                            </span>
+                            <ChevronDown size={18} aria-hidden="true" className="talenta-disclosure__icon" />
+                        </button>
+
+                        <div id="filtres-projets" className={`${filtresOuverts ? 'mt-3 block' : 'hidden'} lg:mt-0 lg:block`}>
+                            <div className="talenta-filter-panel">
+                                <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">
+                                    <label htmlFor="recherche-projets" className="sr-only">
+                                        Rechercher un projet, un artiste ou une ville
+                                    </label>
+                                    <HiOutlineSearch
+                                        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--st-muted)]"
+                                        size={17}
+                                        aria-hidden="true"
+                                    />
+                                    <input
+                                        id="recherche-projets"
+                                        name="q"
+                                        type="search"
+                                        placeholder="Un projet, un artiste…"
+                                        value={f.q}
+                                        onChange={(e) => maj({ q: e.target.value })}
+                                        className={`${CHAMP} st-field--search`}
+                                    />
+                                </form>
+
+                                <fieldset className="mt-6">
+                                    <legend className={LEGENDE}>Domaine créatif</legend>
+                                    <div className="flex flex-col items-start gap-0.5">
+                                        <Choix nom="secteur" valeur="all" courant={f.secteur} onChange={(v) => maj({ secteur: v })}>
+                                            Tous les domaines
+                                        </Choix>
+                                        {SECTEURS.map((s) => (
+                                            <Choix key={s.id} nom="secteur" valeur={s.id} courant={f.secteur} onChange={(v) => maj({ secteur: v })}>
+                                                {s.label}
+                                            </Choix>
+                                        ))}
+                                    </div>
+                                </fieldset>
+
+                                <fieldset className="mt-6">
+                                    <legend className={LEGENDE}>Étape du projet</legend>
+                                    <div className="flex flex-col items-start gap-0.5">
+                                        <Choix nom="etape" valeur="all" courant={f.etape} onChange={(v) => maj({ etape: v })}>
+                                            Toutes les étapes
+                                        </Choix>
+                                        {ETAPES.map((e) => (
+                                            <Choix key={e.id} nom="etape" valeur={e.id} courant={f.etape} onChange={(v) => maj({ etape: v })}>
+                                                {e.label}
+                                            </Choix>
+                                        ))}
+                                    </div>
+                                </fieldset>
+
+                                <div className="mt-6">
+                                    <label htmlFor="region" className={`block ${LEGENDE}`}>
+                                        Région
+                                    </label>
+                                    <select id="region" value={f.region} onChange={(e) => maj({ region: e.target.value })} className={CHAMP}>
+                                        <option value="all">Toutes les régions</option>
+                                        {REGIONS.map((r) => (
+                                            <option key={r} value={r}>{r}</option>
+                                        ))}
+                                    </select>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onClick={reinitialiser}
+                                    disabled={actifs === 0 && f.tri === 'populaire'}
+                                    className="mt-6 inline-flex h-10 w-full items-center justify-center rounded-full border border-[var(--st-line)] text-[12px] font-semibold text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)] disabled:opacity-40"
+                                >
+                                    Réinitialiser les filtres
+                                </button>
                             </div>
                         </div>
-                    </div>
+                    </aside>
 
-                    <div className={`mt-4 ${vue === 'grille' ? 'grid gap-6 md:grid-cols-2 xl:grid-cols-3' : 'space-y-4'} ${isFetching && !isLoading ? 'opacity-70' : ''}`}>
-                        {isLoading && Array.from({ length: 6 }, (_, i) => <Squelette key={i} className={vue === 'grille' ? 'h-96' : 'h-44'} />)}
-                        {data?.resultats.map((p) => (vue === 'grille' ? <ProjetCard key={p.id} projet={p} /> : <ProjetLigne key={p.id} projet={p} />))}
-                    </div>
-                    {isError && <div role="alert" className="mt-6 rounded-2xl border border-rose-200 p-6 text-rose-900 dark:border-rose-900 dark:text-rose-100">{getApiError(projetsQuery.error)} <button className="font-semibold underline" onClick={() => refetch()}>Réessayer</button></div>}
-                    {!isLoading && !isError && data.total === 0 && <div className="mt-6"><EtatVide titre="Aucun projet ne correspond" texte="Essayez un autre mot-clé ou retirez un filtre." action="Voir tous les projets" to="/projects" /></div>}
+                    <section aria-label="Résultats">
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--st-line)] pb-4">
+                            <p className="text-[13px] text-[var(--st-muted)]" aria-live="polite">
+                                {isLoading
+                                    ? 'Chargement des projets…'
+                                    : `${data.total} projet${data.total > 1 ? 's' : ''} trouvé${data.total > 1 ? 's' : ''}`}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-2">
+                                <label htmlFor="tri" className="sr-only">Trier par</label>
+                                <select
+                                    id="tri"
+                                    value={f.tri}
+                                    onChange={(e) => maj({ tri: e.target.value })}
+                                    className="h-9 rounded-full border border-[var(--st-line)] bg-[var(--st-card)] px-3.5 text-[12px] font-semibold text-[var(--st-ink)]"
+                                >
+                                    {TRIS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                                </select>
+                                <div className="inline-flex gap-1 rounded-full border border-[var(--st-line)] p-1" role="group" aria-label="Affichage">
+                                    {[['grille', 'Grille', HiOutlineViewGrid], ['liste', 'Liste', HiOutlineViewList]].map(([id, nom, Icone]) => (
+                                        <button
+                                            key={id}
+                                            type="button"
+                                            aria-pressed={vue === id}
+                                            onClick={() => maj({ vue: id })}
+                                            className={`inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold transition-colors ${
+                                                vue === id
+                                                    ? 'bg-[var(--st-forest)] text-[var(--st-on-forest)]'
+                                                    : 'text-[var(--st-muted)] hover:text-[var(--st-ink)]'
+                                            }`}
+                                        >
+                                            <Icone size={15} aria-hidden="true" />
+                                            {nom}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
 
-                    {data && data.pages > 1 && (
-                        <nav className="mt-10 flex items-center justify-center gap-3" aria-label="Pagination">
-                            <Button variante="contour" taille="sm" disabled={f.page <= 1} onClick={() => maj({ page: f.page - 1 })}>Précédent</Button>
-                            <span className="chiffre text-sm text-slate-600 dark:text-slate-300">Page {data.page} sur {data.pages}</span>
-                            <Button variante="contour" taille="sm" disabled={f.page >= data.pages} onClick={() => maj({ page: f.page + 1 })}>Suivant</Button>
-                        </nav>
-                    )}
-                </section>
+                        <div
+                            className={`mt-6 ${vue === 'grille' ? 'grid gap-5 md:grid-cols-2 xl:grid-cols-3' : 'space-y-4'} ${isFetching && !isLoading ? 'opacity-70' : ''}`}
+                        >
+                            {isLoading && Array.from({ length: 6 }, (_, i) => (
+                                <div key={i} className={`animate-pulse rounded-[1.6rem] bg-[var(--st-clay)] ${vue === 'grille' ? 'h-[28rem]' : 'h-44'}`} />
+                            ))}
+                            {data?.resultats.map((p) => (
+                                <div key={p.id} className="talenta-result">
+                                    {vue === 'grille' ? <ProjetCard projet={p} /> : <ProjetLigne projet={p} />}
+                                </div>
+                            ))}
+                        </div>
+
+                        {isError && (
+                            <div role="alert" className="mt-6 rounded-[1.5rem] border border-[var(--st-line)] bg-[var(--st-card)] p-6">
+                                <p className="font-display text-xl font-semibold text-[var(--st-ink)]">
+                                    Les projets n’ont pas pu être chargés.
+                                </p>
+                                <p className="mt-2 text-sm text-[var(--st-muted)]">{getApiError(projetsQuery.error)}</p>
+                                <button
+                                    type="button"
+                                    onClick={() => refetch()}
+                                    className="st-btn st-btn--cream st-btn--sm mt-4"
+                                >
+                                    Réessayer
+                                </button>
+                            </div>
+                        )}
+
+                        {!isLoading && !isError && data.total === 0 && (
+                            <div className="mt-6 rounded-[1.6rem] bg-[var(--st-sun)] px-6 py-12 text-center">
+                                <p className="st-kicker text-[#14231c]/70">Aucun résultat</p>
+                                <p className="mx-auto mt-4 max-w-md font-display text-[1.7rem] font-semibold leading-tight text-[#14231c]">
+                                    {projets.length
+                                        ? 'Aucun projet ne correspond à ces filtres.'
+                                        : 'Aucun projet publié pour le moment.'}
+                                </p>
+                                <p className="mx-auto mt-3 max-w-sm text-sm text-[#14231c]/75">
+                                    {projets.length
+                                        ? 'Essayez un autre mot-clé, un autre domaine, ou repartez de la liste complète.'
+                                        : 'Les projets à soutenir apparaîtront ici dès leur publication.'}
+                                </p>
+                                {actifs > 0 && (
+                                    <button type="button" onClick={reinitialiser} className="st-btn st-btn--ink st-btn--sm mt-6">
+                                        {projets.length ? 'Voir tous les projets' : 'Effacer les filtres'}
+                                    </button>
+                                )}
+                            </div>
+                        )}
+
+                        {data && data.pages > 1 && (
+                            <nav className="mt-10 flex items-center justify-center gap-3" aria-label="Pagination">
+                                <button
+                                    type="button"
+                                    disabled={data.page <= 1}
+                                    onClick={() => maj({ page: data.page - 1 })}
+                                    className="st-btn st-btn--cream st-btn--sm"
+                                >
+                                    Précédent
+                                </button>
+                                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--st-muted)]">
+                                    Page {data.page} / {data.pages}
+                                </span>
+                                <button
+                                    type="button"
+                                    disabled={data.page >= data.pages}
+                                    onClick={() => maj({ page: data.page + 1 })}
+                                    className="st-btn st-btn--cream st-btn--sm"
+                                >
+                                    Suivant
+                                </button>
+                            </nav>
+                        )}
+                    </section>
+                </div>
             </div>
         </div>
-        </>
     );
 }

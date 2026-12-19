@@ -15,14 +15,6 @@ Tant que l'API Django REST Framework n'est pas livrée, `VITE_USE_MOCK=true` fai
 sur des données de démonstration (mot de passe commun `Talenta2026!`, code OTP `123456`).
 Pour brancher le back-end : `VITE_USE_MOCK=false` et `VITE_DEV_API_TARGET=http://localhost:8000`.
 
-## Déploiement Docker
-
-L'image Docker utilise `/api` comme URL d'API et Nginx relaie ces requêtes vers
-`https://api-sentalenta.naatangue-impact.com`, ce qui évite les appels directs
-du navigateur entre origines et leurs erreurs CORS. Pour utiliser un autre
-backend, modifier l'hôte cible du proxy dans `nginx.conf` et conserver `/api`
-comme URL d'API côté frontend.
-
 ## Ce que le projet reflète
 
 | Source | Exigence | Où dans le code |

@@ -1,12 +1,33 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import {
-    HiOutlineUser,
-    HiOutlineHeart,
-    HiOutlineSparkles,
-} from 'react-icons/hi';
+import { FolderOpen, HandHeart, UserRound } from 'lucide-react';
+
 import { useAuth } from '@/services/hooks/useAuth.js';
 import { getApiError } from '@/services/api/api.js';
+
+const LABEL =
+    'mb-1.5 block text-sm font-semibold text-[var(--st-muted)]';
+
+const ROLES = [
+    {
+        id: 'user',
+        label: 'Membre / Visiteur',
+        desc: 'Explorez la plateforme, découvrez et suivez des projets.',
+        icon: UserRound,
+    },
+    {
+        id: 'backer',
+        label: 'Contributeur / Mécène',
+        desc: 'Financez les créateurs et recevez des contreparties.',
+        icon: HandHeart,
+    },
+    {
+        id: 'project_holder',
+        label: 'Porteur de projet',
+        desc: 'Soumettez vos initiatives et levez des fonds en FCFA.',
+        icon: FolderOpen,
+    },
+];
 
 export default function Register() {
     const navigate = useNavigate();
@@ -26,39 +47,20 @@ export default function Register() {
         birthDate: '',
         address: '',
         newsletter: false,
-        cgu: false
+        cgu: false,
     });
 
     const [isLoading, setIsLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
-
-    const roles = [
-        {
-            id: 'user',
-            label: 'Membre / Visiteur',
-            desc: 'Explorez la plateforme, découvrez et suivez des projets.',
-            icon: HiOutlineUser
-        },
-        {
-            id: 'backer',
-            label: 'Contributeur / Mécène',
-            desc: 'Financez directement les créateurs et recevez des contreparties.',
-            icon: HiOutlineHeart
-        },
-        {
-            id: 'project_holder',
-            label: 'Porteur de Projet',
-            desc: 'Soumettez vos initiatives créatives et levez des fonds en FCFA.',
-            icon: HiOutlineSparkles
-        }
-    ];
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setErrorMessage('');
 
         if (!formData.cgu) {
-            setErrorMessage("Vous devez obligatoirement accepter la politique de confidentialité et les CGU.");
+            setErrorMessage(
+                'Vous devez obligatoirement accepter la politique de confidentialité et les CGU.'
+            );
             return;
         }
 
@@ -81,7 +83,7 @@ export default function Register() {
             birth_date: formData.birthDate || null,
             address: formData.address || '',
             newsletter: formData.newsletter,
-            cgu: formData.cgu
+            cgu: formData.cgu,
         };
 
         try {
@@ -96,224 +98,295 @@ export default function Register() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 py-12 font-sans antialiased">
-            <div className="w-full max-w-3xl bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 space-y-8 shadow-2xl">
+        <div>
+            <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--st-ink)]">
+                Créer un compte
+            </h1>
 
-                {/* En-tête */}
-                <div className="text-center space-y-2">
-                    <span className="bg-violet-500/10 text-violet-400 border border-violet-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider inline-block">
-                        Création de Compte
-                    </span>
-                    <h1 className="text-2xl sm:text-3xl font-black uppercase text-white">Rejoignez SunuTalent</h1>
-                </div>
+            <p className="mt-2 text-base leading-relaxed text-[var(--st-muted)]">
+                Choisissez le profil qui correspond à votre usage de TALENTA.
+            </p>
 
-                {/* Choix des 3 profils */}
-                <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-wider text-slate-300 block">
-                        Choisissez votre statut (Par défaut : Membre)
-                    </label>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        {roles.map((role) => {
-                            const Icon = role.icon;
-                            const isSelected = selectedRole === role.id;
-                            return (
-                                <button
-                                    key={role.id}
-                                    type="button"
-                                    onClick={() => setSelectedRole(role.id)}
-                                    className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between space-y-3 cursor-pointer ${
-                                        isSelected
-                                            ? 'bg-violet-600/20 border-violet-500 text-white shadow-lg'
-                                            : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                                    }`}
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <Icon size={20} className={isSelected ? 'text-violet-400' : 'text-slate-500'} />
-                                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                                            isSelected ? 'border-violet-500 bg-violet-600' : 'border-slate-700'
-                                        }`}>
-                                            {isSelected && <div className="w-1.5 h-1.5 bg-white rounded-full"></div>}
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <p className="text-xs font-black uppercase">{role.label}</p>
-                                        <p className="text-[10px] text-slate-500 mt-1 leading-snug">{role.desc}</p>
-                                    </div>
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
+            {/* Choix du profil */}
+            <fieldset className="mt-7">
+                <legend className={LABEL}>Votre statut</legend>
 
-                {/* Formulaire complet */}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    {/* Prénom, Nom & Genre */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Prénom *</label>
-                            <input
-                                type="text"
-                                required
-                                value={formData.firstName}
-                                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                                placeholder="Modou"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Nom *</label>
-                            <input
-                                type="text"
-                                required
-                                value={formData.lastName}
-                                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                                placeholder="Fall"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Genre</label>
-                            <select
-                                value={formData.genre}
-                                onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
+                <div className="grid gap-2">
+                    {ROLES.map((role) => {
+                        const Icon = role.icon;
+                        const isSelected = selectedRole === role.id;
+
+                        return (
+                            <button
+                                key={role.id}
+                                type="button"
+                                onClick={() => setSelectedRole(role.id)}
+                                aria-pressed={isSelected}
+                                className={`flex items-start gap-3 rounded-lg border p-3.5 text-left transition-colors ${
+                                    isSelected
+                                        ? 'border-[var(--st-forest)] bg-[var(--st-forest)] text-[var(--st-on-forest)]'
+                                        : 'border-[var(--st-line)] bg-[var(--st-card)] text-[var(--st-ink)] hover:border-[var(--st-ink)]'
+                                }`}
                             >
-                                <option value="Homme">Homme</option>
-                                <option value="Femme">Femme</option>
-                                <option value="Autre">Autre</option>
-                            </select>
-                        </div>
+                                <Icon
+                                    size={18}
+                                    strokeWidth={1.8}
+                                    aria-hidden="true"
+                                    className={`mt-0.5 shrink-0 ${
+                                        isSelected
+                                            ? 'text-[var(--st-sun)]'
+                                            : 'text-[var(--st-terra)]'
+                                    }`}
+                                />
+
+                                <span className="min-w-0">
+                                    <span className="block text-base font-semibold leading-snug">
+                                        {role.label}
+                                    </span>
+                                    <span
+                                        className={`mt-0.5 block text-sm leading-snug ${
+                                            isSelected
+                                                ? 'text-[#fbf6e9]/65'
+                                                : 'text-[var(--st-muted)]'
+                                        }`}
+                                    >
+                                        {role.desc}
+                                    </span>
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+            </fieldset>
+
+            <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label htmlFor="reg-prenom" className={LABEL}>
+                            Prénom *
+                        </label>
+                        <input
+                            id="reg-prenom"
+                            type="text"
+                            required
+                            autoComplete="given-name"
+                            value={formData.firstName}
+                            onChange={(e) =>
+                                setFormData({ ...formData, firstName: e.target.value })
+                            }
+                            placeholder="Modou"
+                            className="st-field"
+                        />
                     </div>
 
-                    {/* Email & Téléphone */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">E-mail *</label>
-                            <input
-                                type="email"
-                                required
-                                value={formData.email}
-                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                placeholder="modou@sentalenta.sn"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Téléphone (Wave / OM) *</label>
-                            <input
-                                type="tel"
-                                required
-                                value={formData.phone}
-                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                placeholder="+221778901234"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
+                    <div>
+                        <label htmlFor="reg-nom" className={LABEL}>
+                            Nom *
+                        </label>
+                        <input
+                            id="reg-nom"
+                            type="text"
+                            required
+                            autoComplete="family-name"
+                            value={formData.lastName}
+                            onChange={(e) =>
+                                setFormData({ ...formData, lastName: e.target.value })
+                            }
+                            placeholder="Fall"
+                            className="st-field"
+                        />
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(6.5rem,8rem)]">
+                    <div>
+                        <label htmlFor="reg-email" className={LABEL}>
+                            E-mail *
+                        </label>
+                        <input
+                            id="reg-email"
+                            type="email"
+                            required
+                            autoComplete="email"
+                            value={formData.email}
+                            onChange={(e) =>
+                                setFormData({ ...formData, email: e.target.value })
+                            }
+                            placeholder="modou@exemple.sn"
+                            className="st-field"
+                        />
                     </div>
 
-                    {/* Date de Naissance & Adresse */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Date de Naissance</label>
-                            <input
-                                type="date"
-                                value={formData.birthDate}
-                                onChange={(e) => setFormData({ ...formData, birthDate: e.target.value })}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Adresse / Quartier</label>
-                            <input
-                                type="text"
-                                value={formData.address}
-                                onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                                placeholder="sampathe 2"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
+                    <div>
+                        <label htmlFor="reg-genre" className={LABEL}>
+                            Genre
+                        </label>
+                        <select
+                            id="reg-genre"
+                            value={formData.genre}
+                            onChange={(e) =>
+                                setFormData({ ...formData, genre: e.target.value })
+                            }
+                            className="st-field cursor-pointer"
+                        >
+                            <option value="Homme">Homme</option>
+                            <option value="Femme">Femme</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label htmlFor="reg-tel" className={LABEL}>
+                        Téléphone (Wave / OM) *
+                    </label>
+                    <input
+                        id="reg-tel"
+                        type="tel"
+                        required
+                        autoComplete="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+221 77 890 12 34"
+                        className="st-field"
+                    />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label htmlFor="reg-naissance" className={LABEL}>
+                            Date de naissance
+                        </label>
+                        <input
+                            id="reg-naissance"
+                            type="date"
+                            value={formData.birthDate}
+                            onChange={(e) =>
+                                setFormData({ ...formData, birthDate: e.target.value })
+                            }
+                            className="st-field"
+                        />
                     </div>
 
-                    {/* Mots de Passe */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Mot de passe *</label>
-                            <input
-                                type="password"
-                                required
-                                minLength={8}
-                                value={formData.password}
-                                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                                placeholder="••••••••"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
-                        <div className="space-y-1">
-                            <label className="text-[10px] font-black uppercase tracking-wider text-slate-300">Confirmer mot de passe *</label>
-                            <input
-                                type="password"
-                                required
-                                value={formData.confirmPassword}
-                                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                                placeholder="••••••••"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-xs text-white outline-none focus:border-violet-600"
-                            />
-                        </div>
+                    <div>
+                        <label htmlFor="reg-adresse" className={LABEL}>
+                            Adresse / quartier
+                        </label>
+                        <input
+                            id="reg-adresse"
+                            type="text"
+                            autoComplete="street-address"
+                            value={formData.address}
+                            onChange={(e) =>
+                                setFormData({ ...formData, address: e.target.value })
+                            }
+                            placeholder="Sampathé 2"
+                            className="st-field"
+                        />
+                    </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label htmlFor="reg-mdp" className={LABEL}>
+                            Mot de passe *
+                        </label>
+                        <input
+                            id="reg-mdp"
+                            type="password"
+                            required
+                            minLength={8}
+                            autoComplete="new-password"
+                            value={formData.password}
+                            onChange={(e) =>
+                                setFormData({ ...formData, password: e.target.value })
+                            }
+                            placeholder="••••••••"
+                            className="st-field"
+                        />
                     </div>
 
-                    {/* Case à cocher Newsletter */}
-                    <div className="pt-2 flex items-start gap-3">
+                    <div>
+                        <label htmlFor="reg-mdp-confirme" className={LABEL}>
+                            Confirmer *
+                        </label>
+                        <input
+                            id="reg-mdp-confirme"
+                            type="password"
+                            required
+                            minLength={8}
+                            autoComplete="new-password"
+                            value={formData.confirmPassword}
+                            onChange={(e) =>
+                                setFormData({ ...formData, confirmPassword: e.target.value })
+                            }
+                            placeholder="••••••••"
+                            className="st-field"
+                        />
+                    </div>
+                </div>
+
+                <div className="space-y-3 border-t border-[var(--st-line)] pt-4">
+                    <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
                         <input
                             type="checkbox"
-                            id="newsletter"
                             checked={formData.newsletter}
-                            onChange={(e) => setFormData({ ...formData, newsletter: e.target.checked })}
-                            className="mt-0.5 w-4 h-4 rounded border-slate-800 bg-slate-950 text-violet-600 cursor-pointer"
+                            onChange={(e) =>
+                                setFormData({ ...formData, newsletter: e.target.checked })
+                            }
+                            className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[var(--st-forest)]"
                         />
-                        <label htmlFor="newsletter" className="text-xs text-slate-400 cursor-pointer">
-                            Je souhaite recevoir la newsletter, les opportunités et les actualités de la communauté.
-                        </label>
-                    </div>
+                        <span className="text-sm leading-relaxed text-[var(--st-muted)]">
+                            Je souhaite recevoir la newsletter, les opportunités et les
+                            actualités de la communauté.
+                        </span>
+                    </label>
 
-                    {/* Case à cocher CGU (Obligatoire) */}
-                    <div className="flex items-start gap-3">
+                    <label className="flex min-h-11 cursor-pointer items-start gap-3 py-1">
                         <input
                             type="checkbox"
                             id="cgu"
                             required
                             checked={formData.cgu}
-                            onChange={(e) => setFormData({ ...formData, cgu: e.target.checked })}
-                            className="mt-0.5 w-4 h-4 rounded border-slate-800 bg-slate-950 text-violet-600 cursor-pointer"
+                            onChange={(e) =>
+                                setFormData({ ...formData, cgu: e.target.checked })
+                            }
+                            className="mt-0.5 size-4 shrink-0 cursor-pointer accent-[var(--st-forest)]"
                         />
-                        <label htmlFor="cgu" className="text-xs text-slate-400 cursor-pointer">
-                            J'accepte la politique de confidentialité et les conditions générales d'utilisation (CGU). *
-                        </label>
-                    </div>
-
-                    {errorMessage && (
-                        <p className="text-xs font-semibold text-red-500 bg-red-500/10 border border-red-500/20 rounded-xl px-3 py-2.5">
-                            {errorMessage}
-                        </p>
-                    )}
-
-                    <button
-                        type="submit"
-                        disabled={isLoading || !formData.cgu}
-                        className="w-full bg-violet-600 hover:bg-violet-500 text-white font-black text-xs uppercase tracking-wider px-6 py-4 rounded-2xl transition-all disabled:opacity-50 cursor-pointer"
-                    >
-                        {isLoading ? 'Création en cours...' : 'Créer mon compte SunuTalent'}
-                    </button>
-                </form>
-
-                <div className="text-center pt-2">
-                    <p className="text-xs text-slate-500">
-                        Déjà inscrit ?{' '}
-                        <Link to="/auth/login" className="text-violet-400 font-bold hover:underline">
-                            Se connecter
-                        </Link>
-                    </p>
+                        <span className="text-sm leading-relaxed text-[var(--st-muted)]">
+                            J’accepte la politique de confidentialité et les conditions
+                            générales d’utilisation (CGU). *
+                        </span>
+                    </label>
                 </div>
-            </div>
+
+                {errorMessage && (
+                    <p
+                        role="alert"
+                        className="rounded-[1rem] border border-[var(--st-terra)]/35 bg-[var(--st-clay)] px-4 py-3 text-[12.5px] font-medium leading-relaxed text-[var(--st-terra-deep)]"
+                    >
+                        {errorMessage}
+                    </p>
+                )}
+
+                <button
+                    type="submit"
+                    disabled={isLoading || !formData.cgu}
+                    className="st-btn st-btn--forest w-full"
+                >
+                    {isLoading ? 'Création en cours…' : 'Créer mon compte'}
+                </button>
+            </form>
+
+            <p className="mt-7 border-t border-[var(--st-line)] pt-5 text-center text-[13px] text-[var(--st-muted)]">
+                Déjà inscrit ?{' '}
+                <Link
+                    to="/auth/login"
+                    className="font-semibold text-[var(--st-ink)] underline decoration-[var(--st-terra)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--st-terra)]"
+                >
+                    Se connecter
+                </Link>
+            </p>
         </div>
     );
 }

@@ -1,17 +1,48 @@
-import { HiOutlineCheckCircle } from 'react-icons/hi';
+import { motion, useReducedMotion } from 'framer-motion';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
 
 export default function Objectives({ items = [] }) {
+    const reduce = useReducedMotion();
+
     return (
-        <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white">Objectifs Clés</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <section aria-labelledby="programme-objectifs" className="space-y-8">
+            <SectionIntro
+                kicker="Résultats attendus"
+                titreId="programme-objectifs"
+                titre={
+                    <>
+                        Objectifs <span className="italic text-[var(--st-terra)]">clés</span>.
+                    </>
+                }
+                texte="Ce que chaque participant doit maîtriser à la sortie de la promotion."
+                action={
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(items.length).padStart(2, '0')}
+                    </span>
+                }
+            />
+
+            <motion.ol
+                {...(reduce ? {} : revealGroup(0, 0.08))}
+                className="border-t border-[var(--st-line)]"
+            >
                 {items.map((item, index) => (
-                    <div key={index} className="bg-slate-900/60 border border-slate-800/80 p-4 rounded-2xl flex items-start gap-3">
-                        <HiOutlineCheckCircle className="text-amber-500 shrink-0 mt-0.5" size={18} />
-                        <span className="text-xs text-slate-300 font-bold">{item}</span>
-                    </div>
+                    <motion.li
+                        key={index}
+                        variants={riseSoft}
+                        className="flex items-start gap-4 border-b border-[var(--st-line)] py-4"
+                    >
+                        <span className="st-num shrink-0 pt-0.5 text-[var(--st-terra)]">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-[14px] leading-relaxed text-[var(--st-ink)]">
+                            {item}
+                        </span>
+                    </motion.li>
                 ))}
-            </div>
+            </motion.ol>
         </section>
     );
 }

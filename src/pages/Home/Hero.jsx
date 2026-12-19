@@ -1,38 +1,89 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { HiOutlinePlay, HiOutlineSearch } from 'react-icons/hi';
-import Button from '../../components/ui/Button.jsx';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, Search } from 'lucide-react';
 
-/** Hero de la présentation V1 : promesse, recherche globale, deux actions, photo africaine. */
+import { projets } from './projets.js';
+
 export default function Hero() {
-    const [q, setQ] = useState('');
-    const aller = useNavigate();
-    const chercher = (e) => { e.preventDefault(); aller(q.trim() ? `/projects?q=${encodeURIComponent(q.trim())}` : '/projects'); };
+    const [recherche, setRecherche] = useState('');
+    const naviguer = useNavigate();
+    const projet = projets[0];
+    const titreProjet = projet.titre.split(' — ')[0];
+    const progression = Math.max(0, Math.min(100, Number(projet.progression) || 0));
+
+    const chercher = (event) => {
+        event.preventDefault();
+        const motCle = recherche.trim();
+        naviguer(motCle ? `/projects?${new URLSearchParams({ q: motCle })}` : '/projects');
+    };
 
     return (
-        <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-            <img src="/img/photos/hero-accueil.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover opacity-45 lg:hidden" />
-            <img src="/img/photos/hero-accueil.jpg" alt="" className="photo-fondu absolute inset-y-0 right-0 -z-10 hidden h-full w-3/5 object-cover lg:block" />
-            <div className="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 lg:px-8 lg:pb-32 lg:pt-24">
-                <h1 className="max-w-2xl text-4xl font-extrabold leading-[1.05] sm:text-6xl">
-                    Les talents africains d’aujourd’hui,
-                    <span className="block text-orange-500">les opportunités de demain.</span>
+        <section className="talenta-opening" aria-labelledby="accueil-titre">
+            <div className="st-shell talenta-opening__grid">
+            <div className="talenta-opening__texte min-w-0">
+                <h1 id="accueil-titre" className="talenta-opening__title">
+                    <span className="block">Les talents africains</span>{' '}
+                    <em className="block">d’aujourd’hui,</em>{' '}
+                    <span className="block max-w-[13ch]">les opportunités de demain.</span>
                 </h1>
-                <p className="mt-6 max-w-xl text-lg text-slate-200">
-                    SEN TALENTA connecte les talents des industries culturelles et créatives (ICC) en Afrique aux formations, opportunités, accompagnements et financements.
+
+                <p className="talenta-opening__lead">
+                    SEN TALENTA accompagne les créateurs d’Afrique et de la diaspora dans la formation, le mentorat et le financement de leurs projets.
                 </p>
-                <form onSubmit={chercher} role="search" className="mt-8 flex max-w-xl overflow-hidden rounded-full bg-white p-1.5 shadow-lg">
-                    <label htmlFor="recherche-accueil" className="sr-only">Rechercher un projet, une formation, une opportunité</label>
-                    <HiOutlineSearch className="ml-3 mt-3 shrink-0 text-slate-400" size={20} aria-hidden="true" />
-                    <input id="recherche-accueil" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher un projet, une formation, une opportunité…" className="min-w-0 flex-1 bg-transparent px-3 text-base text-slate-900 outline-none placeholder:text-slate-500" />
-                    <Button type="submit" variante="soleil" taille="sm">Rechercher</Button>
+
+                <div className="talenta-opening__actions st-hero-actions">
+                    <Link to="/projets/deposer" className="st-btn st-btn--sun">
+                        Je porte un projet
+                        <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
+                    </Link>
+                    <Link to="/projects" className="talenta-opening__explore">
+                        Explorer les projets
+                    </Link>
+                </div>
+
+                <form onSubmit={chercher} role="search" className="talenta-opening__search">
+                    <Search size={18} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+                    <label htmlFor="recherche-accueil" className="sr-only">Rechercher un projet</label>
+                    <input
+                        id="recherche-accueil"
+                        name="q"
+                        type="search"
+                        value={recherche}
+                        onChange={(event) => setRecherche(event.target.value)}
+                        placeholder="Rechercher un projet…"
+                        className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none"
+                    />
+                    <button type="submit" aria-label="Rechercher" className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-white/15">
+                        <ArrowRight size={17} strokeWidth={1.8} aria-hidden="true" />
+                    </button>
                 </form>
-                <div className="mt-6 flex flex-wrap gap-3">
-                    <Button to="/projets/deposer" variante="soleil" taille="lg">Je porte un projet</Button>
-                    <Button to="/about" taille="lg" className="border border-white/50 !bg-transparent text-white hover:!bg-white/10"><HiOutlinePlay aria-hidden="true" /> Découvrir la plateforme</Button>
+            </div>
+
+            <div className="talenta-opening__picture">
+                <div className="talenta-opening__sun" aria-hidden="true" />
+                <div className="talenta-opening__portrait st-arch">
+                    <img
+                        src="/img/photos/img1.jpeg"
+                        alt="Portrait d’une femme en tenue de cérémonie, avec un éventail."
+                        width="1195"
+                        height="1600"
+                        fetchPriority="high"
+                        className="size-full object-cover object-[center_28%]"
+                    />
+                </div>
+
+                <div className="talenta-opening__project">
+                    <p className="text-sm text-[var(--st-muted)]">Projet à la une</p>
+                    <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3">
+                        <Link to="/projects" className="font-display text-xl font-semibold text-[var(--st-ink)] underline-offset-4 hover:underline">{titreProjet}</Link>
+                        <p className="text-sm font-semibold tabular-nums text-[var(--st-muted)]">{Math.round(progression)} % financé</p>
+                    </div>
+                    <div className="st-meter mt-2" aria-hidden="true">
+                        <span style={{ width: `${progression}%` }} />
+                    </div>
                 </div>
             </div>
-            <div className="bande-wax" aria-hidden="true" />
+            </div>
         </section>
     );
 }

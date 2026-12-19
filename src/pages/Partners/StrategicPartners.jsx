@@ -1,49 +1,68 @@
-import { HiOutlineSparkles } from 'react-icons/hi';
+import { motion, useReducedMotion } from 'framer-motion';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
 
 export function StrategicPartners({ list = [] }) {
+    const reduce = useReducedMotion();
+
     return (
-        <section className="space-y-6 font-sans antialiased transition-colors duration-300">
-            {/* En-tête de section */}
-            <div className="space-y-1">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5 tracking-tight">
-                    <HiOutlineSparkles className="text-blue-600 dark:text-blue-400" size={24} />
-                    <span>Partenaires Stratégiques</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">
-                    Structures majeures co-développant les programmes de la plateforme
-                </p>
-            </div>
+        <section aria-labelledby="partenaires-strategiques" className="space-y-9">
+            <SectionIntro
+                kicker="Co-développement"
+                titreId="partenaires-strategiques"
+                titre={
+                    <>
+                        Partenaires{' '}
+                        <span className="italic text-[var(--st-terra)]">stratégiques</span>.
+                    </>
+                }
+                texte="Structures majeures co-développant les programmes et la diffusion des œuvres de la plateforme."
+                action={
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(list.length).padStart(2, '0')}
+                    </span>
+                }
+            />
 
-            {/* Grille de cartes */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {list.length > 0 ? (
-                    list.map((item) => (
-                        <div
+            {list.length > 0 ? (
+                <motion.div
+                    {...(reduce ? {} : revealGroup(0, 0.1))}
+                    className="grid gap-4 md:grid-cols-2"
+                >
+                    {list.map((item, i) => (
+                        <motion.article
                             key={item.id}
-                            className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4 shadow-xs hover:border-blue-500/50 dark:hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 group"
+                            variants={riseSoft}
+                            className="group st-lift relative flex flex-col overflow-hidden rounded-[var(--st-radius)] border border-[var(--st-line)] bg-[var(--st-card)] p-6 sm:p-8"
                         >
-                            <div className="flex items-center justify-between">
-                                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full tracking-wide">
-                                    {item.role}
-                                </span>
-                            </div>
+                            <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute -right-10 -top-10 font-display text-[8rem] font-bold leading-none text-[var(--st-clay)]"
+                            >
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
 
-                            <div className="space-y-2">
-                                <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 tracking-tight">
-                                    {item.name}
-                                </h3>
-                                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
-                                    {item.description}
-                                </p>
-                            </div>
-                        </div>
-                    ))
-                ) : (
-                    <div className="col-span-full bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-500 dark:text-slate-400 font-medium">
-                        Aucun partenaire stratégique répertorié pour le moment.
-                    </div>
-                )}
-            </div>
+                            <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-[var(--st-clay)] px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--st-forest)] dark:text-[var(--st-sun)]">
+                                <span aria-hidden="true" className="size-1.5 rotate-45 bg-[var(--st-terra)]" />
+                                {item.role}
+                            </span>
+
+                            <h3 className="relative mt-5 font-display text-[clamp(1.35rem,2.4vw,1.75rem)] font-semibold leading-[1.08] tracking-[-0.025em] text-[var(--st-ink)]">
+                                {item.name}
+                            </h3>
+
+                            <p className="relative mt-3 max-w-[46ch] text-[13px] leading-relaxed text-[var(--st-muted)]">
+                                {item.description}
+                            </p>
+                        </motion.article>
+                    ))}
+                </motion.div>
+            ) : (
+                <p className="rounded-[var(--st-radius)] border border-dashed border-[var(--st-line)] px-6 py-12 text-center text-[13px] text-[var(--st-muted)]">
+                    Aucun partenaire stratégique répertorié pour le moment.
+                </p>
+            )}
         </section>
     );
 }

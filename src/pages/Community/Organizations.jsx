@@ -1,29 +1,54 @@
 // Organizations.jsx
-import {  } from 'react-icons/hi2';
+import { HiOutlineOfficeBuilding } from 'react-icons/hi';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
 
 function Organizations({ list = [] }) {
     return (
-        <section className="space-y-6">
-            <div>
-                <h2 className="text-xl font-bold text-white">Organisations & Incubateurs</h2>
-                <p className="text-xs text-slate-400 font-medium">Les structures qui accompagnent le développement des projets</p>
-            </div>
+        <section aria-labelledby="communaute-organisations" className="space-y-8">
+            <SectionIntro
+                kicker="Structures"
+                titreId="communaute-organisations"
+                titre={
+                    <>
+                        Organisations &amp;{' '}
+                        <span className="italic text-[var(--st-terra)]">incubateurs</span>.
+                    </>
+                }
+                texte="Les structures qui accompagnent le développement des projets du réseau."
+                action={
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(list.length).padStart(2, '0')}
+                    </span>
+                }
+            />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid gap-4 sm:grid-cols-2">
                 {list.map((org) => (
-                    <div key={org.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex items-center justify-between">
-                        <div className="space-y-1">
-                            <span className="text-[11px] font-bold text-amber-500 bg-amber-500/10 px-2.5 py-0.5 rounded-md">
-                                {org.type}
+                    <article
+                        key={org.id}
+                        className="flex items-start justify-between gap-6 rounded-[1.5rem] border border-[var(--st-line)] bg-[var(--st-card)] p-6"
+                    >
+                        <div className="min-w-0">
+                            <span className="st-kicker text-[var(--st-terra)]">{org.type}</span>
+                            <h3 className="mt-2 font-display text-[1.3rem] font-semibold leading-tight tracking-[-0.025em] text-[var(--st-ink)]">
+                                {org.name}
+                            </h3>
+                            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--st-muted)]">
+                                {org.location}
+                            </p>
+                        </div>
+
+                        <div className="shrink-0 border-l border-[var(--st-line)] pl-5 text-right">
+                            <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--st-muted)]">
+                                <HiOutlineOfficeBuilding size={12} aria-hidden="true" />
+                                Projets
                             </span>
-                            <h3 className="text-sm font-bold text-white pt-1">{org.name}</h3>
-                            <p className="text-xs text-slate-400">{org.location}</p>
+                            <span className="mt-1 block font-display text-[1.9rem] font-bold leading-none tracking-[-0.03em] text-[var(--st-terra)]">
+                                {org.projects}
+                            </span>
                         </div>
-                        <div className="text-right">
-                            <span className="text-lg font-bold text-white">{org.projects}</span>
-                            <p className="text-[11px] text-slate-500 font-bold ">Projets soutenu(s)</p>
-                        </div>
-                    </div>
+                    </article>
                 ))}
             </div>
         </section>

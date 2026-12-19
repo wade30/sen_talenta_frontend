@@ -1,4 +1,4 @@
-import { HiOutlineSearch, HiX } from 'react-icons/hi';
+import { HiOutlineSearch, HiOutlineX } from 'react-icons/hi';
 
 /**
  * Champ de recherche textuel universel
@@ -7,10 +7,10 @@ import { HiOutlineSearch, HiX } from 'react-icons/hi';
  * @param {string} placeholder - Placeholder personnalisable
  */
 export default function SearchBar({
-                                      value = '',
-                                      onChange,
-                                      placeholder = "Rechercher un programme, un mot-clé..."
-                                  }) {
+    value = '',
+    onChange,
+    placeholder = 'Rechercher un programme, un mot-clé…',
+}) {
     const handleChange = (newValue) => {
         if (onChange) {
             onChange(newValue);
@@ -18,31 +18,34 @@ export default function SearchBar({
     };
 
     return (
-        <div className="relative flex-1 w-full group">
-            {/* Icône Loupe */}
+        <div className="relative w-full">
+            <label htmlFor="recherche-programmes" className="sr-only">
+                Rechercher un programme
+            </label>
+
             <HiOutlineSearch
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 dark:group-focus-within:text-blue-400 pointer-events-none transition-colors"
+                size={17}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--st-terra)]"
             />
 
-            {/* Input Texte */}
             <input
-                type="text"
+                id="recherche-programmes"
+                type="search"
                 value={value}
                 onChange={(e) => handleChange(e.target.value)}
                 placeholder={placeholder}
-                className="w-full pl-11 pr-10 py-3.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl text-xs font-bold text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 outline-hidden focus:border-blue-600 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-600/20 dark:focus:ring-blue-500/20 transition-all duration-200 shadow-xs"
+                className="st-field h-12 !pl-11 !pr-11"
             />
 
-            {/* Bouton de suppression rapide */}
             {value && (
                 <button
                     type="button"
                     onClick={() => handleChange('')}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg transition-colors cursor-pointer"
                     aria-label="Effacer la recherche"
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-[var(--st-muted)] transition-colors hover:text-[var(--st-terra)]"
                 >
-                    <HiX size={14} />
+                    <HiOutlineX size={16} aria-hidden="true" />
                 </button>
             )}
         </div>

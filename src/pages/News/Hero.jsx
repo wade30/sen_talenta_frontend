@@ -1,19 +1,31 @@
-import { HiOutlineNewspaper } from 'react-icons/hi';
+import { Link } from 'react-router-dom';
+import { HiOutlineArrowRight } from 'react-icons/hi';
 
+import PageHeader from '../../components/v3/PageHeader.jsx';
+
+/**
+ * Chapô de la rédaction. Le h1 et le fil d'Ariane passent par `PageHeader`
+ * pour rester alignés sur le reste du site.
+ */
 export default function Hero() {
     return (
-        <section className="bg-slate-900 border-b border-slate-800 py-16 text-center">
-            <div className="max-w-4xl mx-auto px-4 space-y-4">
-                <span className="inline-flex items-center gap-2 bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide">
-                    <HiOutlineNewspaper size={16} /> Pressemitteilung & Magazine
-                </span>
-                <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                    Actualités & Analyses ICC
-                </h1>
-                <p className="text-slate-400 text-xs sm:text-sm font-medium max-w-2xl mx-auto">
-                    Décryptages, tendances du marché, guides pratiques et opportunités au cœur des industries culturelles, créatives et technologiques.
-                </p>
-            </div>
-        </section>
+        <PageHeader
+            titre="Actualités et ressources"
+            texte="Lisez les articles et guides sur les métiers de la création, l’entrepreneuriat culturel et le financement de projets."
+            fil={[{ label: 'Actualités' }]}
+            image="/img/photos/portfolio-3.jpg"
+            imageAlt="Atelier de création dans les industries culturelles"
+            actions={
+                <>
+                    <Link to="/news/streaming-afrique-droits-auteur-2026" className="st-btn st-btn--forest">
+                        Lire le dossier du moment
+                        <HiOutlineArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                    <Link to="/search" className="st-btn st-btn--outline">
+                        Explorer les archives
+                    </Link>
+                </>
+            }
+        />
     );
 }

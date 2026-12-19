@@ -1,4 +1,8 @@
 import { useState } from 'react';
+import { HiOutlineCheckCircle } from 'react-icons/hi';
+
+const LABEL =
+    'mb-1.5 block text-sm font-semibold text-[var(--st-ink)]';
 
 export default function ContactForm() {
     const [submitted, setSubmitted] = useState(false);
@@ -9,78 +13,119 @@ export default function ContactForm() {
     };
 
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 space-y-6">
-            <div className="space-y-1">
-                <span className="text-[11px] font-bold text-amber-500 tracking-wide">Formulaire de contact</span>
-                <h2 className="text-xl font-bold text-white">Envoyez-nous un message</h2>
-            </div>
+        <section
+            id="formulaire-contact"
+            aria-labelledby="contact-formulaire-titre"
+            className="scroll-mt-24 rounded-[var(--st-radius)] border border-[var(--st-line)] bg-[var(--st-card)] p-6 sm:p-9"
+        >
+            <h2
+                id="contact-formulaire-titre"
+                className="talenta-contact-heading"
+            >
+                Écrire un message
+            </h2>
+            <p className="mt-2 text-base text-[var(--st-muted)]">
+                Vous pouvez essayer ce formulaire de démonstration. Pour joindre l’équipe, utilisez l’adresse de contact indiquée sur cette page.
+            </p>
 
             {submitted ? (
-                <div className="bg-emerald-500/10 border border-emerald-500/30 p-6 rounded-2xl text-center space-y-2">
-                    <h3 className="text-sm font-bold text-emerald-400">Message envoyé avec succès !</h3>
-                    <p className="text-xs text-slate-300 font-medium">Notre équipe vous recontactera dans les plus brefs délais.</p>
+                <div
+                    role="status"
+                    className="mt-7 flex items-start gap-4 rounded-[1.25rem] border border-[var(--st-line)] bg-[var(--st-bg)] p-5"
+                >
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[var(--st-forest)] text-[var(--st-on-forest)]">
+                        <HiOutlineCheckCircle size={20} aria-hidden="true" />
+                    </span>
+                    <div>
+                        <h3 className="text-[14px] font-semibold text-[var(--st-ink)]">
+                            Formulaire testé
+                        </h3>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[var(--st-muted)]">
+                            Votre message n’a pas été envoyé.
+                        </p>
+                    </div>
                 </div>
             ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label className="text-[11px] font-bold text-slate-400 block mb-1">Nom complet</label>
+                            <label htmlFor="contact-nom" className={LABEL}>
+                                Nom complet
+                            </label>
                             <input
+                                id="contact-nom"
+                                name="name"
                                 type="text"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-amber-500 transition-colors"
-                                placeholder="Ex: Awa Ndiaye"
+                                autoComplete="name"
+                                placeholder="Ex. Awa Ndiaye"
+                                className="st-field"
                                 required
                             />
                         </div>
                         <div>
-                            <label className="text-[11px] font-bold text-slate-400 block mb-1">Adresse E-mail</label>
+                            <label htmlFor="contact-email" className={LABEL}>
+                                Adresse e-mail
+                            </label>
                             <input
+                                id="contact-email"
+                                name="email"
                                 type="email"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-amber-500 transition-colors"
+                                autoComplete="email"
                                 placeholder="awa@exemple.com"
+                                className="st-field"
                                 required
                             />
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label className="text-[11px] font-bold text-slate-400 block mb-1">Téléphone (Optionnel)</label>
+                            <label htmlFor="contact-tel" className={LABEL}>
+                                Téléphone (optionnel)
+                            </label>
                             <input
+                                id="contact-tel"
+                                name="phone"
                                 type="tel"
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-amber-500 transition-colors"
+                                autoComplete="tel"
                                 placeholder="+221 77 000 00 00"
+                                className="st-field"
                             />
                         </div>
                         <div>
-                            <label className="text-[11px] font-bold text-slate-400 block mb-1">Sujet de la demande</label>
-                            <select className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white outline-none focus:border-amber-500 transition-colors cursor-pointer">
-                                <option value="general">Information Générale</option>
-                                <option value="courses">Formations & Cours</option>
-                                <option value="partnership">Partenariat & Mécénat</option>
-                                <option value="support">Support Technique</option>
+                            <label htmlFor="contact-sujet" className={LABEL}>
+                                Sujet de la demande
+                            </label>
+                            <select id="contact-sujet" name="subject" className="st-field cursor-pointer">
+                                <option value="general">Information générale</option>
+                                <option value="courses">Formations &amp; cours</option>
+                                <option value="partnership">Partenariat &amp; mécénat</option>
+                                <option value="support">Support technique</option>
                             </select>
                         </div>
                     </div>
 
                     <div>
-                        <label className="text-[11px] font-bold text-slate-400 block mb-1">Votre Message</label>
+                        <label htmlFor="contact-message" className={LABEL}>
+                            Votre message
+                        </label>
                         <textarea
+                            id="contact-message"
+                            name="message"
                             rows={5}
-                            className="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-white outline-none focus:border-amber-500 transition-colors resize-none"
-                            placeholder="Détaillez votre demande ici..."
+                            placeholder="Détaillez votre demande…"
+                            className="st-field min-h-32 resize-none py-3 leading-relaxed"
                             required
                         />
                     </div>
 
-                    <button
-                        type="submit"
-                        className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-3.5 rounded-xl text-xs transition-all shadow-lg shadow-amber-500/10"
-                    >
-                        Envoyer le message
-                    </button>
+                    <div className="pt-1">
+                        <button type="submit" className="st-btn st-btn--forest">
+                            Tester le formulaire
+                        </button>
+                    </div>
                 </form>
             )}
-        </div>
+        </section>
     );
 }

@@ -15,15 +15,15 @@ export default function ArticleDetail() {
     const articleData = {
         id: id || 'streaming-afrique-droits-auteur-2026',
         title: "L'essor du streaming en Afrique : nouveaux défis pour la protection des droits d'auteur",
-        category: "Musique & Droit",
-        date: "28 Juillet 2026",
-        readTime: "6 min",
+        category: 'Musique & Droit',
+        date: '28 Juillet 2026',
+        readTime: '6 min',
         viewsCount: 1420,
         author: {
-            name: "Ousmane Sow",
-            role: "Expert IP & Droits d'Auteur",
-            bio: "Consultant auprès des sociétés de gestion collective et formateur spécialisé en propriété intellectuelle pour les industries créatives.",
-            avatar: "O"
+            name: 'Ousmane Sow',
+            role: 'Expert IP & Droits d\'Auteur',
+            bio: 'Consultant auprès des sociétés de gestion collective et formateur spécialisé en propriété intellectuelle pour les industries créatives.',
+            avatar: 'O',
         },
         content: `
             <p>L'expansion fulgurante des plateformes de streaming en Afrique de l'Ouest a profondément reconfiguré la chaîne de valeur musicale. Alors que l'accès aux œuvres est désormais instantané, les artistes indépendants font face à un défi majeur : la juste répartition des redevances numériques.</p>
@@ -45,39 +45,39 @@ export default function ArticleDetail() {
                 title: 'Cinéma & Coproduction : comment mobiliser les fonds régionaux en 2026',
                 category: 'Cinéma',
                 date: '22 Juillet 2026',
-                readTime: '8 min'
+                readTime: '8 min',
             },
             {
                 id: 'ia-creativite-arts-visuels',
                 title: 'Intelligence Artificielle et Arts Visuels : menace ou levier d\'innovation ?',
                 category: 'Digital & Tech',
                 date: '18 Juillet 2026',
-                readTime: '5 min'
-            }
+                readTime: '5 min',
+            },
         ],
         comments: [
             { id: 1, author: 'Kharim Fall', date: '29 Juillet 2026', text: 'Article très éclairant, particulièrement sur la nuance entre master et droits d\'auteur.' },
-            { id: 2, author: 'Awa Ndiaye', date: '30 Juillet 2026', text: 'Les SGC doivent accélérer la digitalisation de leurs registres pour suivre le rythme des streams.' }
-        ]
+            { id: 2, author: 'Awa Ndiaye', date: '30 Juillet 2026', text: 'Les SGC doivent accélérer la digitalisation de leurs registres pour suivre le rythme des streams.' },
+        ],
     };
 
     return (
-        <div className="bg-slate-950 text-slate-100 min-h-screen space-y-16 pb-20">
-            {/* 1. Hero / En-tête */}
+        <div className="st-page min-h-screen pb-20">
+            {/* 1. En-tête éditorial */}
             <Hero article={articleData} />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    {/* Colonne Principale */}
-                    <main className="lg:col-span-2 space-y-12">
+            <div className="st-shell mt-12 sm:mt-14">
+                <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+                    {/* Colonne principale */}
+                    <main className="space-y-12 lg:col-span-8">
                         <Content htmlContent={articleData.content} />
                         <Gallery photos={articleData.gallery} />
                         <Author author={articleData.author} />
                         <Comments comments={articleData.comments} />
                     </main>
 
-                    {/* Sidebar / Partage & Articles Similaires */}
-                    <aside className="space-y-8 lg:sticky lg:top-8 h-fit">
+                    {/* Colonne latérale */}
+                    <aside className="h-fit space-y-4 lg:col-span-4 lg:sticky lg:top-24">
                         <Share title={articleData.title} url={window.location.href} />
                         <RelatedArticles list={articleData.related} />
                     </aside>

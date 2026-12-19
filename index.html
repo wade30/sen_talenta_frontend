@@ -3,22 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#232536" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf8f5" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content="SEN TALENTA révèle, structure et finance les talents des industries culturelles et créatives africaines, avec la communauté et la diaspora." />
     <meta property="og:title" content="SEN TALENTA — Financer les talents créatifs africains" />
     <meta property="og:description" content="Structurer son projet, le financer avec la communauté, le développer avec des mentors." />
     <meta property="og:type" content="website" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" />
+    <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>SEN TALENTA — Financer les talents créatifs africains</title>
     <script>
-      // Applique le thème avant le premier rendu (évite le flash blanc)
+      // Seul un choix explicite active le thème sombre avant le premier rendu.
       try {
-        var t = localStorage.getItem('talenta.theme');
-        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        if (localStorage.getItem('talenta.theme.preference') === 'dark') {
           document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f0d0b');
+          document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
         }
       } catch (e) {}
     </script>

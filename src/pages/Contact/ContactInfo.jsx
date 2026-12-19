@@ -1,41 +1,74 @@
 // ContactInfo.jsx
-import { HiOutlineMail, HiOutlinePhone, HiOutlineClock } from 'react-icons/hi';
+import { HiOutlineClock, HiOutlineMail, HiOutlinePhone } from 'react-icons/hi';
 
 export function ContactInfo({ info }) {
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-            <h3 className="text-xs font-bold text-amber-500 tracking-wide">Coordonnées Directes</h3>
+        <section id="coordonnees-contact" className="talenta-tisse talenta-tisse--foret scroll-mt-24 rounded-[var(--st-radius)] bg-[var(--st-forest)] p-6 text-[var(--st-on-forest)] sm:p-7">
+            <h2 className="font-display text-xl font-semibold">Coordonnées de l’équipe</h2>
 
-            <div className="space-y-4 text-xs">
-                <div className="flex items-start gap-3">
-                    <HiOutlineMail className="text-amber-500 shrink-0 mt-0.5" size={18} />
-                    <div>
-                        <p className="font-bold text-white ">E-mail Principal</p>
-                        <p className="text-slate-400 font-medium">{info.email}</p>
-                        <p className="text-slate-500 text-[11px]">{info.supportEmail}</p>
+            <ul className="mt-5 space-y-5">
+                <li className="flex items-start gap-3.5">
+                    <HiOutlineMail
+                        size={17}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-[var(--st-sun)]"
+                    />
+                    <div className="min-w-0">
+                        <p className="text-sm text-[#fbf6e9]/80">
+                            E-mail principal
+                        </p>
+                        <a
+                            href={`mailto:${info.email}`}
+                            className="mt-1 block break-words font-semibold text-[var(--st-on-forest)] underline underline-offset-4 hover:text-[var(--st-sun)]"
+                        >
+                            {info.email}
+                        </a>
+                        <a
+                            href={`mailto:${info.supportEmail}`}
+                            className="mt-0.5 block break-words text-sm text-[#fbf6e9]/80 underline underline-offset-4 hover:text-[var(--st-sun)]"
+                        >
+                            {info.supportEmail}
+                        </a>
                     </div>
-                </div>
+                </li>
 
-                <div className="flex items-start gap-3">
-                    <HiOutlinePhone className="text-amber-500 shrink-0 mt-0.5" size={18} />
+                <li className="flex items-start gap-3.5">
+                    <HiOutlinePhone
+                        size={17}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-[var(--st-sun)]"
+                    />
                     <div>
-                        <p className="font-bold text-white ">Téléphone</p>
-                        <p className="text-slate-400 font-medium">{info.phone}</p>
+                        <p className="text-sm text-[#fbf6e9]/80">
+                            Téléphone
+                        </p>
+                        <a
+                            href={`tel:${info.phone.replace(/\s/g, '')}`}
+                            className="mt-1 block text-[13px] font-semibold text-[var(--st-on-forest)] transition-colors hover:text-[var(--st-sun)]"
+                        >
+                            {info.phone}
+                        </a>
                     </div>
-                </div>
+                </li>
 
-                <div className="flex items-start gap-3">
-                    <HiOutlineClock className="text-amber-500 shrink-0 mt-0.5" size={18} />
+                <li className="flex items-start gap-3.5">
+                    <HiOutlineClock
+                        size={17}
+                        aria-hidden="true"
+                        className="mt-0.5 shrink-0 text-[var(--st-sun)]"
+                    />
                     <div>
-                        <p className="font-bold text-white ">Horaires d'ouverture</p>
-                        <p className="text-slate-400 font-medium">{info.hours}</p>
+                        <p className="text-sm text-[#fbf6e9]/80">
+                            Horaires d’ouverture
+                        </p>
+                        <p className="mt-1 text-[13px] font-semibold leading-relaxed text-[var(--st-on-forest)]">
+                            {info.hours}
+                        </p>
                     </div>
-                </div>
-            </div>
-        </div>
+                </li>
+            </ul>
+        </section>
     );
 }
-
-
 
 export default ContactInfo;
