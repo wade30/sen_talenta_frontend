@@ -19,7 +19,7 @@ export default function Partners() {
                         key={nom}
                         className="font-display text-[1.15rem] font-semibold tracking-[-0.02em] text-[var(--st-ink)] opacity-60 transition-opacity hover:opacity-100"
                     >
-                        {nom}
+                        {nom} sidy
                     </li>
                 ))}
             </ul>
