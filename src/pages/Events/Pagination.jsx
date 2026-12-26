@@ -4,26 +4,50 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
     if (totalPages <= 1) return null;
 
     return (
-        <div className="flex items-center justify-between pt-8 border-t border-slate-800/80">
-            <div className="text-[11px] font-bold text-slate-400 hidden sm:block">
-                Page <span className="text-white font-bold">{currentPage}</span> sur <span className="text-white font-bold">{totalPages}</span>
-            </div>
-            <div className="flex items-center gap-2 mx-auto sm:mx-0">
+        <nav
+            aria-label="Pagination de l’agenda"
+            className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--st-line)] pt-6"
+        >
+            <p className="st-kicker hidden text-[var(--st-muted)] sm:block">
+                Page {String(currentPage).padStart(2, '0')} /{' '}
+                {String(totalPages).padStart(2, '0')}
+            </p>
+
+            <div className="mx-auto flex items-center gap-2 sm:mx-0">
                 <button
+                    type="button"
                     onClick={() => onPageChange(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white disabled:opacity-40"
+                    aria-label="Page précédente"
+                    className="st-btn st-btn--outline st-btn--sm size-10 px-0"
                 >
-                    <HiChevronLeft size={18} />
+                    <HiChevronLeft size={18} aria-hidden="true" />
                 </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                    <button
+                        key={page}
+                        type="button"
+                        onClick={() => onPageChange(page)}
+                        aria-current={page === currentPage ? 'page' : undefined}
+                        aria-label={`Page ${page}`}
+                        data-actif={page === currentPage}
+                        className="st-chip size-10 justify-center px-0 tabular-nums"
+                    >
+                        {page}
+                    </button>
+                ))}
+
                 <button
+                    type="button"
                     onClick={() => onPageChange(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white disabled:opacity-40"
+                    aria-label="Page suivante"
+                    className="st-btn st-btn--outline st-btn--sm size-10 px-0"
                 >
-                    <HiChevronRight size={18} />
+                    <HiChevronRight size={18} aria-hidden="true" />
                 </button>
             </div>
-        </div>
+        </nav>
     );
 }

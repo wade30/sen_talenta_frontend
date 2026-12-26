@@ -3,15 +3,19 @@ import { HiOutlineInformationCircle } from 'react-icons/hi';
 
 function Description({ text }) {
     return (
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <HiOutlineInformationCircle className="text-amber-500" size={20} /> À Propos de l'Événement
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-medium">{text}</p>
+        <section aria-labelledby="event-apropos" className="space-y-5">
+            <div className="flex items-center gap-3 border-t border-[var(--st-line)] pt-6">
+                <h2 id="event-apropos" className="st-kicker flex items-center gap-2 text-[var(--st-terra)]">
+                    <HiOutlineInformationCircle size={16} aria-hidden="true" />
+                    À propos de l’événement
+                </h2>
+            </div>
+
+            <p className="max-w-[62ch] text-[15px] leading-[1.8] text-[var(--st-muted)]">
+                {text}
+            </p>
         </section>
     );
 }
-
-
 
 export default Description;

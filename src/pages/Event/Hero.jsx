@@ -1,29 +1,36 @@
-import { HiOutlineCalendar, HiOutlineClock, HiOutlineLocationMarker,  } from 'react-icons/hi';
+import { HiOutlineArrowRight } from 'react-icons/hi';
 
+import PageHeader from '../../components/v3/PageHeader.jsx';
+
+/**
+ * Chapô d'un événement : rubrique, titre, résumé et repères pratiques.
+ * Le bouton d'inscription pointe vers le panneau latéral.
+ */
 function Hero({ event }) {
     return (
-        <section className="bg-slate-900 border-b border-slate-800 py-14">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-3 py-1 rounded-full text-[11px] font-bold ">
-                        {event.category}
-                    </span>
-                    <span className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full text-[11px] font-bold ">
-                        {event.price}
-                    </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl font-bold text-white tracking-tight">
-                    {event.title}
-                </h1>
-
-                <div className="flex flex-wrap items-center gap-6 pt-2 text-xs font-bold text-slate-300">
-                    <span className="flex items-center gap-1.5"><HiOutlineCalendar size={16} className="text-amber-500" /> {event.date}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineClock size={16} className="text-amber-500" /> {event.time}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineLocationMarker size={16} className="text-amber-500" /> {event.locationName}</span>
-                </div>
-            </div>
-        </section>
+        <PageHeader
+            titre={event.title}
+            texte={undefined}
+            fil={[
+                { label: 'Événements', to: '/events' },
+                { label: 'Édition 2026' },
+            ]}
+            meta={[event.category, event.type, event.format].filter(Boolean).join(' / ')}
+            image="/img/photos/banniere-accompagnement.jpg"
+            imageAlt="Rencontre professionnelle au Musée des Civilisations Noires"
+            stats={[
+                { valeur: '15', label: 'Août 2026' },
+                { valeur: '09 h', label: 'Ouverture' },
+                { valeur: 'Dakar', label: 'Ville' },
+                { valeur: 'Gratuit', label: 'Sur inscription' },
+            ]}
+            actions={
+                <a href="#inscription" className="st-btn st-btn--forest">
+                    Réserver mon pass
+                    <HiOutlineArrowRight size={16} aria-hidden="true" />
+                </a>
+            }
+        />
     );
 }
 

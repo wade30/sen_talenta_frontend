@@ -1,84 +1,105 @@
-import { HiOutlineCalendar, HiOutlineBadgeCheck, HiOutlineArrowSmRight } from 'react-icons/hi';
+import { HiOutlineArrowRight, HiOutlineCalendar } from 'react-icons/hi';
+
+const VISUELS = {
+    'Musique & Audio': '/img/photos/cours-musique.jpg',
+    'Cinéma & Vidéo': '/img/photos/cours-cinema.jpg',
+    'Mode & Design': '/img/photos/cours-mode.jpg',
+    'Jeux Vidéo & Tech': '/img/photos/projet-afrogame.jpg',
+    'Arts Visuels': '/img/photos/portfolio-3.jpg',
+};
+const VISUEL_DEFAUT = '/img/photos/banniere-accompagnement.jpg';
+
+const STATUTS = {
+    Ouvert: 'bg-[var(--st-forest)] text-[var(--st-on-forest)]',
+    'En cours': 'bg-[var(--st-sun)] text-[#14231c]',
+    Clôturé: 'bg-[var(--st-clay)] text-[var(--st-muted)]',
+};
 
 export default function ProgramCard({ program, onSelect, isSelected }) {
     if (!program) return null;
 
-    // Métadonnées sécurisées
     const durationText = program.duration || '6 Mois';
     const intensityText = program.type || program.intensity || 'Accompagnement';
-    const deadlineText = program.deadline || '31 Oct. 2026';
-    const cohortText = program.cohortSize || '15 Entreprises';
+    const deadlineText = program.deadline || '31 oct. 2026';
+    const cohortText = program.cohortSize || '15 entreprises';
     const taglineText = program.tagline || program.description || '';
     const statusText = program.status || 'Ouvert';
 
-    // Style dynamique du statut
-    const getStatusStyle = (status) => {
-        switch (status.toLowerCase()) {
-            case 'ouvert':
-                return 'text-emerald-600 dark:text-emerald-400';
-            case 'en cours':
-                return 'text-amber-600 dark:text-amber-400';
-            case 'clôturé':
-            case 'cloture':
-                return 'text-slate-400 dark:text-slate-500';
-            default:
-                return 'text-emerald-600 dark:text-emerald-400';
-        }
-    };
-
     return (
-        <div className={`bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between space-y-5 ${
-            isSelected
-                ? 'border-blue-600 ring-2 ring-blue-600/20 shadow-blue-600/10'
-                : 'border-slate-200/80 dark:border-slate-800 hover:border-blue-500/40'
-        }`}>
+        <article
+            className={`group st-lift flex h-full flex-col overflow-hidden rounded-[var(--st-radius)] border bg-[var(--st-card)] ${
+                isSelected
+                    ? 'border-[var(--st-terra)] ring-1 ring-[var(--st-terra)]'
+                    : 'border-[var(--st-line)]'
+            }`}
+        >
+            <div className="relative">
+                <div className="st-zoom aspect-[16/9] overflow-hidden bg-[var(--st-clay)]">
+                    <img
+                        src={VISUELS[program.category] ?? VISUEL_DEFAUT}
+                        alt=""
+                        loading="lazy"
+                        className="size-full object-cover"
+                    />
+                </div>
 
-            {/* En-tête : Badge & Date limite */}
-            <div className="space-y-3">
+                <span
+                    className={`absolute left-4 top-4 rounded-full px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] ${
+                        STATUTS[statusText] ?? STATUTS.Ouvert
+                    }`}
+                >
+                    {statusText}
+                </span>
+            </div>
+
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="bg-slate-100 dark:bg-slate-800 text-blue-600 dark:text-blue-400 border border-slate-200/60 dark:border-slate-700/50 text-[11px] font-bold tracking-wide px-2.5 py-1 rounded-md">
-                        {durationText} • {intensityText}
-                    </span>
-                    <span className="text-slate-500 dark:text-slate-400 text-[11px] font-bold tracking-wide flex items-center gap-1">
-                        <HiOutlineCalendar size={12} className="text-blue-600 dark:text-blue-400" /> Limite : {deadlineText}
+                    <span className="st-kicker text-[var(--st-terra)]">{program.category}</span>
+                    <span className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--st-muted)]">
+                        <HiOutlineCalendar size={12} aria-hidden="true" className="text-[var(--st-terra)]" />
+                        Limite {deadlineText}
                     </span>
                 </div>
 
-                <h3 className="text-slate-900 dark:text-white font-extrabold text-sm tracking-tight pt-1 group-hover:text-blue-600 transition-colors">
+                <h3 className="mt-3 font-display text-[1.28rem] font-semibold leading-[1.14] tracking-[-0.02em] text-[var(--st-ink)]">
                     {program.title}
                 </h3>
 
                 {taglineText && (
-                    <p className="text-slate-500 dark:text-slate-400 text-xs font-medium leading-relaxed line-clamp-2">
+                    <p className="mt-2.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--st-muted)]">
                         {taglineText}
                     </p>
                 )}
+
+                <dl className="mb-4 mt-4 grid grid-cols-2 gap-3 rounded-[1rem] bg-[var(--st-bg)] p-3.5">
+                    <div>
+                        <dt className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--st-muted)]">
+                            Format
+                        </dt>
+                        <dd className="mt-1 text-[12px] font-semibold leading-snug text-[var(--st-ink)]">
+                            {durationText} · {intensityText}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[var(--st-muted)]">
+                            Cohorte
+                        </dt>
+                        <dd className="mt-1 text-[12px] font-semibold leading-snug text-[var(--st-ink)]">
+                            {cohortText}
+                        </dd>
+                    </div>
+                </dl>
+
+                <button
+                    type="button"
+                    onClick={onSelect}
+                    aria-expanded={Boolean(isSelected)}
+                    className="st-btn st-btn--outline st-btn--sm mt-auto w-full"
+                >
+                    {isSelected ? 'Masquer les modalités' : 'Critères & modalités'}
+                    <HiOutlineArrowRight size={13} aria-hidden="true" className="st-arrow" />
+                </button>
             </div>
-
-            {/* Caractéristiques rapides */}
-            <div className="grid grid-cols-2 gap-4 bg-slate-50/50 dark:bg-slate-950/50 border border-slate-200/60 dark:border-slate-800/80 p-3.5 rounded-xl text-[11px] font-bold tracking-wide">
-                <div>
-                    <span className="block text-[11px] font-bold text-slate-400 dark:text-slate-500 mb-0.5">Format Cohorte</span>
-                    <span className="text-slate-800 dark:text-slate-200">{cohortText}</span>
-                </div>
-                <div className="text-right">
-                    <span className="block text-[11px] font-bold text-slate-400 dark:text-slate-500 mb-0.5">Statut Appel</span>
-                    <span className={`inline-flex items-center gap-1 font-bold ${getStatusStyle(statusText)}`}>
-                        <HiOutlineBadgeCheck size={12} /> {statusText}
-                    </span>
-                </div>
-            </div>
-
-            {/* Bouton d'action */}
-            <button
-                type="button"
-                onClick={onSelect}
-                className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold tracking-wide text-[11px] py-3 rounded-xl transition-colors cursor-pointer shadow-xs group"
-            >
-                <span>Critères & Modalités</span>
-                <HiOutlineArrowSmRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-
-        </div>
+        </article>
     );
 }

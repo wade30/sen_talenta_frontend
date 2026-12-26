@@ -1,24 +1,57 @@
-import { HiOutlineBookOpen } from 'react-icons/hi';
+import { motion, useReducedMotion } from 'framer-motion';
+
+import SectionIntro from '../../components/v3/SectionIntro.jsx';
+import { revealGroup, riseSoft } from '../../components/v3/motion.js';
 
 export default function Curriculum({ modules = [] }) {
+    const reduce = useReducedMotion();
+
     return (
-        <section className="space-y-6">
-            <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                <HiOutlineBookOpen className="text-amber-500" size={20} /> Programme Pédagogique
-            </h2>
-            <div className="space-y-4">
+        <section id="pedagogie" aria-labelledby="programme-curriculum" className="scroll-mt-24 space-y-8">
+            <SectionIntro
+                kicker="Parcours pédagogique"
+                titreId="programme-curriculum"
+                titre={
+                    <>
+                        Trois modules, six{' '}
+                        <span className="italic text-[var(--st-terra)]">mois</span>.
+                    </>
+                }
+                texte="Chaque module se termine par un livrable évalué par le comité pédagogique."
+                action={
+                    <span className="st-num text-[var(--st-muted)]">
+                        {String(modules.length).padStart(2, '0')}
+                    </span>
+                }
+            />
+
+            <motion.ol
+                {...(reduce ? {} : revealGroup(0, 0.09))}
+                className="space-y-3"
+            >
                 {modules.map((m, index) => (
-                    <div key={index} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex items-center justify-between">
-                        <div>
-                            <span className="text-[11px] font-bold text-amber-500">{m.module}</span>
-                            <h3 className="text-sm font-bold text-white ">{m.title}</h3>
+                    <motion.li
+                        key={index}
+                        variants={riseSoft}
+                        className="group st-lift grid gap-3 rounded-[1.5rem] border border-[var(--st-line)] bg-[var(--st-card)] p-5 sm:grid-cols-[4rem_1fr_auto] sm:items-center sm:gap-6 sm:p-6"
+                    >
+                        <span className="font-display text-[1.9rem] font-bold leading-none tracking-[-0.04em] text-[var(--st-clay)] dark:text-white/15">
+                            {String(index + 1).padStart(2, '0')}
+                        </span>
+
+                        <div className="min-w-0">
+                            <span className="st-kicker text-[var(--st-terra)]">{m.module}</span>
+                            <h3 className="mt-1.5 font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--st-ink)]">
+                                {m.title}
+                            </h3>
                         </div>
-                        <span className="text-xs font-bold text-slate-400 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
+
+                        <span className="w-fit rounded-full border border-[var(--st-line)] px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--st-muted)] sm:justify-self-end">
                             {m.duration}
                         </span>
-                    </div>
+                    </motion.li>
                 ))}
-            </div>
+            </motion.ol>
         </section>
     );
 }

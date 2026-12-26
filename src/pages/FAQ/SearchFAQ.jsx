@@ -2,25 +2,35 @@ import { HiOutlineSearch, HiOutlineX } from 'react-icons/hi';
 
 export default function SearchFAQ({ searchQuery, onSearchChange }) {
     return (
-        <div className="relative max-w-xl mx-auto">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-amber-500">
-                <HiOutlineSearch size={20} />
+        <div>
+            <label htmlFor="recherche-faq" className="sr-only">
+                Rechercher dans la FAQ
+            </label>
+            <div className="relative">
+                <HiOutlineSearch
+                    size={17}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--st-terra)]"
+                />
+                <input
+                    id="recherche-faq"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => onSearchChange(e.target.value)}
+                    placeholder="Financement, attestation…"
+                    className="st-field h-12 !pl-11 !pr-11"
+                />
+                {searchQuery && (
+                    <button
+                        type="button"
+                        onClick={() => onSearchChange('')}
+                        aria-label="Effacer la recherche"
+                        className="absolute inset-y-0 right-0 flex items-center pr-4 text-[var(--st-muted)] transition-colors hover:text-[var(--st-terra)]"
+                    >
+                        <HiOutlineX size={17} aria-hidden="true" />
+                    </button>
+                )}
             </div>
-            <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Rechercher un sujet (ex: financement, attestation, masterclass...)"
-                className="w-full bg-slate-900 border border-slate-800 rounded-2xl pl-11 pr-11 py-3.5 text-xs sm:text-sm text-white placeholder-slate-500 font-medium outline-none focus:border-amber-500 transition-all shadow-lg shadow-black/30"
-            />
-            {searchQuery && (
-                <button
-                    onClick={() => onSearchChange('')}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-500 hover:text-white transition-colors"
-                >
-                    <HiOutlineX size={18} />
-                </button>
-            )}
         </div>
     );
 }

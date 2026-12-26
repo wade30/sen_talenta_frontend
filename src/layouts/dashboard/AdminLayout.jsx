@@ -313,7 +313,7 @@ export default function AdminLayout() {
                         </Link>
                     </header>
 
-                    <main className="flex-1 p-4 sm:p-6 lg:p-8">
+                    <main className="talenta-admin__content talenta-tisse flex-1 p-4 sm:p-6 lg:p-8">
                         <Outlet />
                     </main>
 

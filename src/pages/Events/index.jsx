@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import Hero from './Hero';
 import Calendar from './Calendar';
 import Filters from './Filters';
@@ -24,7 +25,7 @@ export default function Events() {
             format: 'Présentiel',
             price: 'Entrée Libre',
             organizer: 'Talenta Music Group',
-            description: 'Le rendez-vous incontournable des acteurs majeurs de l\'industrie musicale africaine : tables rondes, showcases et opportunités d\'investissement.'
+            description: 'Le rendez-vous incontournable des acteurs majeurs de l\'industrie musicale africaine : tables rondes, showcases et opportunités d\'investissement.',
         },
         {
             id: 'masterclass-financement-cinema-2026',
@@ -37,8 +38,8 @@ export default function Events() {
             format: 'Distanciel',
             price: 'Gratuit pour les membres',
             organizer: 'Naatangue EdTech',
-            description: 'Apprenez à structurer votre dossier artistique et à convaincre les coproducteurs lors des marchés du film.'
-        }
+            description: 'Apprenez à structurer votre dossier artistique et à convaincre les coproducteurs lors des marchés du film.',
+        },
     ];
 
     const handleDateSelect = (date) => {
@@ -53,25 +54,24 @@ export default function Events() {
     };
 
     return (
-        <div className="bg-slate-950 text-slate-100 min-h-screen space-y-12 pb-16">
-            {/* 1. Hero Section */}
-            <Hero />
+        <div className="st-page min-h-screen pb-16 sm:pb-20">
+            <Hero total={mockEvents.length} />
 
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-                {/* 2. Calendrier & Vue par date */}
+            <div className="st-shell mt-10 space-y-10 sm:mt-12">
+                {/* 1. Semaine de l'agenda */}
                 <Calendar
                     selectedDate={selectedDate}
                     onSelectDate={handleDateSelect}
                 />
 
-                {/* 3. Filtres par catégorie et format */}
+                {/* 2. Filtres catégorie et format */}
                 <Filters
                     selectedCategory={selectedCategory}
                     selectedType={selectedType}
                     onFilterChange={handleFilterChange}
                 />
 
-                {/* 4. Grille des Événements */}
+                {/* 3. Grille filtrée */}
                 <EventGrid
                     events={mockEvents}
                     selectedDate={selectedDate}
@@ -79,7 +79,7 @@ export default function Events() {
                     type={selectedType}
                 />
 
-                {/* 5. Pagination */}
+                {/* 4. Pagination */}
                 <Pagination
                     currentPage={currentPage}
                     totalPages={3}

@@ -1,7 +1,28 @@
-import  { useState } from 'react';
-import { HiOutlineShare, HiOutlineCheck, HiOutlineDocumentDuplicate } from 'react-icons/hi';
+import { useState } from 'react';
+import {
+    HiOutlineCheck,
+    HiOutlineDocumentDuplicate,
+    HiOutlineShare,
+} from 'react-icons/hi';
 
-export default function Share({ url }) {
+const RESEAUX = [
+    {
+        label: 'WhatsApp',
+        href: (url, titre) => `https://wa.me/?text=${encodeURIComponent(`${titre} — ${url}`)}`,
+    },
+    {
+        label: 'LinkedIn',
+        href: (url) =>
+            `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+    },
+    {
+        label: 'X',
+        href: (url, titre) =>
+            `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(titre)}`,
+    },
+];
+
+export default function Share({ title, url }) {
     const [copied, setCopied] = useState(false);
 
     const shareUrl = url || (typeof window !== 'undefined' ? window.location.href : '');
@@ -15,31 +36,50 @@ export default function Share({ url }) {
     };
 
     return (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-            <h3 className="text-xs font-bold text-amber-500 tracking-wide flex items-center gap-2">
-                <HiOutlineShare size={18} /> Partager cet article
+        <div className="rounded-[1.5rem] bg-[var(--st-forest)] p-6 text-[var(--st-on-forest)]">
+            <h3 className="st-kicker flex items-center gap-2 text-[var(--st-sun)]">
+                <HiOutlineShare size={16} aria-hidden="true" />
+                Partager
             </h3>
 
-            <p className="text-xs text-slate-400 font-medium leading-relaxed">
-                Faites circuler cette analyse auprès de votre réseau professionnel et de vos collaborateurs.
+            <p className="mt-3 text-[13px] leading-relaxed text-[#fbf6e9]/70">
+                Faites circuler cette analyse auprès de votre réseau professionnel.
             </p>
 
             <button
+                type="button"
                 onClick={handleCopy}
-                className="w-full bg-slate-950 border border-slate-800 hover:border-amber-500/50 text-white font-bold text-xs py-3.5 px-4 rounded-xl transition-all flex items-center justify-center gap-2 group"
+                aria-live="polite"
+                className="st-btn st-btn--sun st-btn--sm mt-5 w-full"
             >
                 {copied ? (
                     <>
-                        <HiOutlineCheck size={16} className="text-emerald-400" />
-                        <span className="text-emerald-400">Lien copié dans le presse-papier !</span>
+                        <HiOutlineCheck size={15} aria-hidden="true" />
+                        Lien copié
                     </>
                 ) : (
                     <>
-                        <HiOutlineDocumentDuplicate size={16} className="text-amber-500 group-hover:scale-110 transition-transform" />
-                        <span>Copier le lien de l'article</span>
+                        <HiOutlineDocumentDuplicate size={15} aria-hidden="true" />
+                        Copier le lien
                     </>
                 )}
             </button>
+
+            <ul className="mt-4 space-y-2 border-t border-white/15 pt-4">
+                {RESEAUX.map((reseau) => (
+                    <li key={reseau.label}>
+                        <a
+                            href={reseau.href(shareUrl, title)}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="flex items-center justify-between gap-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#fbf6e9]/70 transition-colors hover:text-[var(--st-sun)]"
+                        >
+                            {reseau.label}
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }

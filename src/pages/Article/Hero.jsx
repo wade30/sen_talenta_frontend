@@ -1,26 +1,107 @@
-import { HiOutlineCalendar, HiOutlineClock, HiOutlineEye, HiOutlineUser } from 'react-icons/hi';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+    HiOutlineCalendar,
+    HiOutlineClock,
+    HiOutlineEye,
+    HiOutlineUser,
+} from 'react-icons/hi';
 
+import { rise, riseSoft } from '../../components/v3/motion.js';
+
+/**
+ * Ouverture d'article : rubrique, titre éditorial, signature, puis la
+ * photographie pleine largeur. Pas de hero centré : on reste dans la maison.
+ */
 export default function Hero({ article }) {
+    const reduce = useReducedMotion();
+
     return (
-        <section className="bg-slate-900 border-b border-slate-800 py-14">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                    <span className="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-3 py-1 rounded-full text-[11px] font-bold ">
-                        {article.category}
-                    </span>
-                </div>
+        <header className="st-shell pt-7">
+            <nav aria-label="Fil d’Ariane">
+                <ol className="flex flex-wrap items-center gap-2 border-b border-[var(--st-line)] pb-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--st-muted)]">
+                    <li>
+                        <Link to="/" className="transition-colors hover:text-[var(--st-terra)]">
+                            Accueil
+                        </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span aria-hidden="true" className="opacity-40">/</span>
+                        <Link to="/news" className="transition-colors hover:text-[var(--st-terra)]">
+                            Actualités
+                        </Link>
+                    </li>
+                    <li className="flex items-center gap-2">
+                        <span aria-hidden="true" className="opacity-40">/</span>
+                        <span aria-current="page">{article.category}</span>
+                    </li>
+                </ol>
+            </nav>
 
-                <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+            <motion.div
+                initial={reduce ? false : 'hidden'}
+                animate="show"
+                variants={{ show: { transition: { staggerChildren: 0.09 } } }}
+                className="max-w-4xl pt-9 sm:pt-11"
+            >
+                <motion.p
+                    variants={riseSoft}
+                    className="st-kicker flex items-center gap-2.5 text-[var(--st-terra)]"
+                >
+                    <span aria-hidden="true" className="size-1.5 rotate-45 bg-[var(--st-terra)]" />
+                    {article.category}
+                </motion.p>
+
+                <motion.h1
+                    variants={rise}
+                    className="mt-5 font-display text-[clamp(2.3rem,4.6vw,4rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-[var(--st-ink)]"
+                >
                     {article.title}
-                </h1>
+                </motion.h1>
 
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 pt-2 text-xs font-bold text-slate-400 border-t border-slate-800/80">
-                    <span className="flex items-center gap-1.5 text-white"><HiOutlineUser size={16} className="text-amber-500" /> {article.author.name}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineCalendar size={16} className="text-amber-500" /> {article.date}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineClock size={16} className="text-amber-500" /> {article.readTime}</span>
-                    <span className="flex items-center gap-1.5"><HiOutlineEye size={16} className="text-amber-500" /> {article.viewsCount} vues</span>
+                <motion.div
+                    variants={riseSoft}
+                    className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[var(--st-line)] pt-5"
+                >
+                    <span className="flex items-center gap-2 text-[13px] font-semibold text-[var(--st-ink)]">
+                        <span className="grid size-8 place-items-center rounded-full bg-[var(--st-clay)] font-display text-[13px] font-bold text-[var(--st-terra)]">
+                            {article.author.avatar}
+                        </span>
+                        {article.author.name}
+                    </span>
+                    <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)]">
+                        <HiOutlineCalendar size={14} aria-hidden="true" className="text-[var(--st-terra)]" />
+                        {article.date}
+                    </span>
+                    <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)]">
+                        <HiOutlineClock size={14} aria-hidden="true" className="text-[var(--st-terra)]" />
+                        {article.readTime}
+                    </span>
+                    <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)]">
+                        <HiOutlineEye size={14} aria-hidden="true" className="text-[var(--st-terra)]" />
+                        {article.viewsCount} vues
+                    </span>
+                    <span className="ml-auto hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)] sm:flex">
+                        <HiOutlineUser size={14} aria-hidden="true" />
+                        {article.author.role}
+                    </span>
+                </motion.div>
+            </motion.div>
+
+            <motion.figure
+                initial={reduce ? false : { opacity: 0, y: 28 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-9 overflow-hidden rounded-[var(--st-radius)] bg-[var(--st-clay)]"
+            >
+                <div className="aspect-[16/10] sm:aspect-[16/7]">
+                    <img
+                        src="/img/photos/portfolio-5.jpg"
+                        alt="Atelier de création — illustration de la rédaction"
+                        className="size-full object-cover"
+                    />
                 </div>
-            </div>
-        </section>
+            </motion.figure>
+        </header>
     );
 }

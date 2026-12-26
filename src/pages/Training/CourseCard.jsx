@@ -1,102 +1,143 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUser, HiOutlineAcademicCap } from 'react-icons/hi';
+import { HiOutlineArrowRight, HiOutlineClock, HiOutlineUser } from 'react-icons/hi';
 
+import { avatarDe } from '../../lib/avatar.js';
+import { fcfa } from '../../lib/format.js';
+import { FORMATS } from '../../data/offres.js';
+
+const libelleFormat = (id) => FORMATS.find((f) => f[0] === id)?.[1] ?? id;
+
+/**
+ * Carte formation V3 : photo 16/9, catégorie en mono, titre Fraunces,
+ * durée et format en pied, flèche d'action.
+ * Accepte les deux formes de données utilisées dans le projet
+ * (`titre/domaine/duree` du catalogue et `title/category/duration`).
+ */
 export default function CourseCard({ course, onSelect, isSelected = false }) {
-    if (!course) return null;
+ if (!course) return null;
 
-    return (
-        <div
-            className={`bg-white dark:bg-slate-900 border rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 space-y-5 group font-sans antialiased ${
-                isSelected
-                    ? 'border-blue-600 ring-2 ring-blue-600/20 dark:border-blue-500'
-                    : 'border-slate-200/80 dark:border-slate-800 hover:border-blue-500/50 dark:hover:border-blue-500/50'
-            }`}
-        >
-            <div className="space-y-4">
-                {/* Image de couverture optionnelle */}
-                {course.image && (
-                    <div className="relative h-40 w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
-                        <img
-                            src={course.image}
-                            alt={course.title}
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                        {course.level && (
-                            <span className="absolute top-3 left-3 bg-slate-950/80 backdrop-blur-md text-white text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg border border-white/10">
-                                {course.level}
-                            </span>
-                        )}
-                    </div>
-                )}
+ const titre = course.titre ?? course.title ?? 'Formation';
+ const categorie = course.domaine ?? course.category ?? 'Academy';
+ const duree = course.duree ?? course.duration ?? '';
+ const niveau = course.niveau ?? course.level ?? '';
+ const format = course.format ? libelleFormat(course.format) : '';
+ const formateur = course.formateur ?? course.instructor ?? '';
+ const image = course.image || '/img/photos/cours-musique.jpg';
 
-                {/* Badge Catégorie & Prix */}
-                <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider gap-2">
-                    <span className="text-blue-600 dark:text-blue-400 bg-blue-500/10 dark:bg-blue-950/60 px-3 py-1 rounded-full border border-blue-500/20 truncate">
-                        {course.category}
-                    </span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-black bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20 shrink-0">
-                        {course.price}
-                    </span>
-                </div>
+ const prix = course.prix;
+ const libellePrix =
+ typeof prix === 'number'
+ ? prix === 0
+ ? 'Gratuit'
+ : fcfa(prix)
+ : course.price || '';
+ const gratuit = typeof prix === 'number' ? prix === 0 : /gratuit/i.test(libellePrix);
 
-                {/* Titre & Description */}
-                <div className="space-y-1">
-                    <h3 className="text-base sm:text-lg font-black uppercase text-slate-900 dark:text-white leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 line-clamp-2">
-                        {course.title}
-                    </h3>
-                    {course.format && (
-                        <p className="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">
-                            Format : {course.format}
-                        </p>
-                    )}
-                </div>
+ return (
+ <article
+ className={`st-card st-lift group flex h-full flex-col overflow-hidden rounded-[1.6rem] ${
+ isSelected
+ ? 'ring-2 ring-[var(--st-forest)]'
+ : 'ring-1 ring-[var(--st-line)]'
+ }`}
+ >
+ <div className="st-zoom relative aspect-[16/9] overflow-hidden bg-[var(--st-clay)]">
+ <img
+ src={image}
+ alt=""
+ loading="lazy"
+ className="size-full object-cover"
+ onError={(event) => {
+ event.currentTarget.onerror = null;
+ event.currentTarget.src = '/img/photos/cours-musique.jpg';
+ }}
+ />
 
-                <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                    {course.description}
-                </p>
-            </div>
+ {niveau && (
+ <span className="absolute left-4 top-4 rounded-full bg-white/92 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#14231c] backdrop-blur">
+ {niveau}
+ </span>
+ )}
 
-            {/* Informations & Bouton d'action */}
-            <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800/80">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                    <span className="flex items-center gap-1">
-                        <HiOutlineClock size={14} className="text-blue-600 dark:text-blue-400" />
-                        <span>{course.duration}</span>
-                    </span>
-                    <span className="flex items-center gap-1">
-                        <HiOutlineBookOpen size={14} className="text-blue-600 dark:text-blue-400" />
-                        <span>{course.lessonsCount} leçons</span>
-                    </span>
-                    <span className="flex items-center gap-1">
-                        <HiOutlineUser size={14} className="text-blue-600 dark:text-blue-400" />
-                        <span className="truncate max-w-[90px]">{course.instructor}</span>
-                    </span>
-                </div>
+ {libellePrix && (
+ <span
+ className={`absolute right-4 top-4 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] ${
+ gratuit
+ ? 'bg-[var(--st-sun)] text-[#14231c]'
+ : 'bg-[#14231c]/85 text-[#fbf6e9] backdrop-blur'
+ }`}
+ >
+ {libellePrix}
+ </span>
+ )}
+ </div>
 
-                <div className="flex items-center gap-2">
-                    {onSelect ? (
-                        <button
-                            type="button"
-                            onClick={onSelect}
-                            className={`flex-1 py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-xs active:scale-95 cursor-pointer text-center ${
-                                isSelected
-                                    ? 'bg-blue-600 text-white border border-blue-600'
-                                    : 'bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-600/20'
-                            }`}
-                        >
-                            {isSelected ? 'Masquer les détails' : 'S\'inscrire / Suivre'}
-                        </button>
-                    ) : (
-                        <Link
-                            to={`/training/${course.id}`}
-                            className="block text-center flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs uppercase tracking-wider rounded-2xl transition-all duration-200 shadow-md shadow-blue-600/20 active:scale-95 cursor-pointer"
-                        >
-                            S'inscrire / Suivre
-                        </Link>
-                    )}
-                </div>
-            </div>
-        </div>
-    );
+ <div className="flex flex-1 flex-col p-5">
+ <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--st-terra)]">
+ {categorie}
+ </p>
+
+ <h3 className="mt-2 font-display text-[1.25rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[var(--st-ink)]">
+ <Link to={`/training/${course.id}`} className="st-underline">
+ {titre}
+ </Link>
+ </h3>
+
+ {formateur && (
+ <p className="mt-3 flex items-center gap-2 text-[12px] text-[var(--st-muted)]">
+ <img
+ src={avatarDe(formateur)}
+ alt=""
+ loading="lazy"
+ className="size-6 shrink-0 rounded-full object-cover ring-1 ring-[var(--st-line)]"
+ />
+ <span className="min-w-0 truncate">{formateur}</span>
+ </p>
+ )}
+
+ <div className="mt-auto border-t border-[var(--st-line)] pt-4">
+ <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--st-muted)]">
+ <span className="inline-flex items-center gap-1.5">
+ <HiOutlineClock size={13} aria-hidden="true" />
+ {duree}
+ </span>
+ {format && (
+ <>
+ <span aria-hidden="true" className="opacity-40">
+ /
+ </span>
+ <span className="inline-flex items-center gap-1.5">
+ <HiOutlineUser size={13} aria-hidden="true" />
+ {format}
+ </span>
+ </>
+ )}
+ </p>
+
+ <div className="mt-3">
+ {onSelect ? (
+ <button
+ type="button"
+ onClick={onSelect}
+ aria-pressed={isSelected}
+ className={`st-btn st-btn--sm w-full ${
+ isSelected ? 'st-btn--forest' : 'st-btn--cream'
+ }`}
+ >
+ {isSelected ? 'Masquer les détails' : "S'inscrire / Suivre"}
+ </button>
+ ) : (
+ <Link
+ to={`/training/${course.id}`}
+ className="st-btn st-btn--cream st-btn--sm w-full"
+ >
+ Voir la formation
+ <HiOutlineArrowRight size={15} aria-hidden="true" />
+ </Link>
+ )}
+ </div>
+ </div>
+ </div>
+ </article>
+ );
 }

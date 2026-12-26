@@ -1,56 +1,40 @@
 import { Link } from 'react-router-dom';
+
 import LoginForm from './LoginForm';
 import SocialLogin from './SocialLogin';
 
 export default function Login() {
     return (
-        <main className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 font-sans antialiased">
-            <section className="w-full max-w-md bg-slate-900/80 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-10">
-                <div className="w-full max-w-sm mx-auto space-y-6">
+        <div>
+            <h1 className="font-display text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.03em] text-[var(--st-ink)]">
+                Se connecter
+            </h1>
 
-                    {/* En-tête */}
-                    <header className="space-y-2 text-left">
-                        <span className="bg-violet-500/10 text-violet-400 border border-violet-500/20 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider inline-block">
-                            Espace membre
-                        </span>
+            <p className="mt-2 text-base leading-relaxed text-[var(--st-muted)]">
+                Retrouvez vos projets et vos candidatures.
+            </p>
 
-                        <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
-                            Connexion
-                        </h1>
+            <SocialLogin />
 
-                        <p className="text-xs text-slate-400 font-medium leading-relaxed">
-                            Accédez à vos projets, vos opportunités et votre espace SEN TALENTA.
-                        </p>
-                    </header>
+            <div className="my-7 flex items-center gap-4">
+                <span aria-hidden="true" className="h-px flex-1 bg-[var(--st-line)]" />
+                <span className="text-sm text-[var(--st-muted)]">
+                    Ou avec votre adresse e-mail
+                </span>
+                <span aria-hidden="true" className="h-px flex-1 bg-[var(--st-line)]" />
+            </div>
 
-                    {/* Connexion sociale */}
-                    <SocialLogin />
+            <LoginForm />
 
-                    {/* Séparateur */}
-                    <div className="relative flex items-center justify-center my-3">
-                        <div className="border-t border-slate-800 w-full" />
-
-                        <span className="bg-slate-900 px-3 text-[10px] font-black uppercase text-slate-500 absolute whitespace-nowrap">
-                            Ou avec e-mail
-                        </span>
-                    </div>
-
-                    {/* Formulaire de connexion */}
-                    <LoginForm />
-
-                    {/* Inscription */}
-                    <p className="text-center text-xs text-slate-400 font-medium pt-2">
-                        Vous n'avez pas encore de compte ?{' '}
-
-                        <Link
-                            to="/auth/register"
-                            className="font-bold text-violet-400 hover:text-violet-300 underline underline-offset-4 transition-colors block sm:inline mt-1 sm:mt-0"
-                        >
-                            S'inscrire gratuitement
-                        </Link>
-                    </p>
-                </div>
-            </section>
-        </main>
+            <p className="mt-7 border-t border-[var(--st-line)] pt-5 text-center text-[13px] text-[var(--st-muted)]">
+                Pas encore de compte ?{' '}
+                <Link
+                    to="/auth/register"
+                    className="font-semibold text-[var(--st-ink)] underline decoration-[var(--st-terra)] decoration-2 underline-offset-4 transition-colors hover:text-[var(--st-terra)]"
+                >
+                    S’inscrire gratuitement
+                </Link>
+            </p>
+        </div>
     );
 }

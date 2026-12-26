@@ -1,27 +1,30 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
     HiOutlineMail,
     HiOutlineLockClosed,
     HiOutlineEye,
     HiOutlineEyeOff,
-} from "react-icons/hi";
+} from 'react-icons/hi';
 
-import { useAuth } from "@/services/hooks/useAuth.js";
-import { getApiError } from "@/services/api/api.js";
+import { useAuth } from '@/services/hooks/useAuth.js';
+import { getApiError } from '@/services/api/api.js';
+
+const LABEL =
+    'mb-1.5 block text-sm font-semibold text-[var(--st-ink)]';
 
 export default function LoginForm() {
     const navigate = useNavigate();
     const { login } = useAuth();
 
     const [formData, setFormData] = useState({
-        email: "",
-        password: "",
+        email: '',
+        password: '',
     });
 
     const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [errorMessage, setErrorMessage] = useState("");
+    const [errorMessage, setErrorMessage] = useState('');
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -32,7 +35,7 @@ export default function LoginForm() {
         }));
 
         if (errorMessage) {
-            setErrorMessage("");
+            setErrorMessage('');
         }
     };
 
@@ -41,7 +44,7 @@ export default function LoginForm() {
 
         if (isLoading) return;
 
-        setErrorMessage("");
+        setErrorMessage('');
         setIsLoading(true);
 
         try {
@@ -50,11 +53,10 @@ export default function LoginForm() {
                 password: formData.password,
             });
 
-            navigate("/", { replace: true });
+            navigate('/', { replace: true });
         } catch (error) {
             setErrorMessage(
-                getApiError(error) ||
-                "Connexion impossible. Vérifiez vos identifiants."
+                getApiError(error) || 'Connexion impossible. Vérifiez vos identifiants.'
             );
         } finally {
             setIsLoading(false);
@@ -62,33 +64,26 @@ export default function LoginForm() {
     };
 
     return (
-        <form
-            onSubmit={handleSubmit}
-            className="space-y-5 font-sans antialiased"
-            aria-busy={isLoading}
-        >
+        <form onSubmit={handleSubmit} className="space-y-4" aria-busy={isLoading}>
             {errorMessage && (
                 <div
                     role="alert"
                     aria-live="polite"
-                    className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm font-medium text-red-700"
+                    className="rounded-[1rem] border border-[var(--st-terra)]/35 bg-[var(--st-clay)] px-4 py-3 text-[12.5px] font-medium leading-relaxed text-[var(--st-terra-deep)]"
                 >
                     {errorMessage}
                 </div>
             )}
 
             {/* Adresse e-mail */}
-            <div className="space-y-1.5">
-                <label
-                    htmlFor="login-email"
-                    className="text-xs font-bold uppercase tracking-wider text-slate-700"
-                >
+            <div>
+                <label htmlFor="login-email" className={LABEL}>
                     Adresse e-mail
                 </label>
 
                 <div className="relative">
-                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                        <HiOutlineMail size={18} aria-hidden="true" />
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[var(--st-muted)]">
+                        <HiOutlineMail size={16} aria-hidden="true" />
                     </span>
 
                     <input
@@ -104,68 +99,60 @@ export default function LoginForm() {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="nom@exemple.com"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="st-field !pl-10"
                     />
                 </div>
             </div>
 
             {/* Mot de passe */}
-            <div className="space-y-1.5">
+            <div>
                 <div className="flex items-center justify-between gap-3">
-                    <label
-                        htmlFor="login-password"
-                        className="text-xs font-bold uppercase tracking-wider text-slate-700"
-                    >
+                    <label htmlFor="login-password" className={LABEL}>
                         Mot de passe
                     </label>
 
                     <Link
                         to="/auth/forgot-password"
-                        className="text-xs font-semibold text-blue-700 hover:underline"
+                        className="mb-1.5 text-sm text-[var(--st-muted)] underline underline-offset-4 transition-colors hover:text-[var(--st-ink)]"
                     >
                         Mot de passe oublié ?
                     </Link>
                 </div>
 
                 <div className="relative">
-                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-                        <HiOutlineLockClosed
-                            size={18}
-                            aria-hidden="true"
-                        />
+                    <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[var(--st-muted)]">
+                        <HiOutlineLockClosed size={16} aria-hidden="true" />
                     </span>
 
                     <input
                         id="login-password"
                         name="password"
-                        type={showPassword ? "text" : "password"}
+                        type={showPassword ? 'text' : 'password'}
                         autoComplete="current-password"
                         required
                         disabled={isLoading}
                         value={formData.password}
                         onChange={handleChange}
                         placeholder="Votre mot de passe"
-                        className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-10 pr-12 text-sm text-slate-900 shadow-sm outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="st-field !pl-10 !pr-11"
                     />
 
                     <button
                         type="button"
-                        onClick={() =>
-                            setShowPassword((previous) => !previous)
-                        }
+                        onClick={() => setShowPassword((previous) => !previous)}
                         disabled={isLoading}
                         aria-label={
                             showPassword
-                                ? "Masquer le mot de passe"
-                                : "Afficher le mot de passe"
+                                ? 'Masquer le mot de passe'
+                                : 'Afficher le mot de passe'
                         }
                         aria-pressed={showPassword}
-                        className="absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400 transition hover:text-blue-700 disabled:cursor-not-allowed"
+                        className="absolute inset-y-0 right-0 flex items-center px-3.5 text-[var(--st-muted)] transition hover:text-[var(--st-terra)] disabled:cursor-not-allowed"
                     >
                         {showPassword ? (
-                            <HiOutlineEyeOff size={18} aria-hidden="true" />
+                            <HiOutlineEyeOff size={16} aria-hidden="true" />
                         ) : (
-                            <HiOutlineEye size={18} aria-hidden="true" />
+                            <HiOutlineEye size={16} aria-hidden="true" />
                         )}
                     </button>
                 </div>
@@ -175,18 +162,18 @@ export default function LoginForm() {
             <button
                 type="submit"
                 disabled={isLoading}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                className="st-btn st-btn--forest mt-2 w-full"
             >
                 {isLoading ? (
                     <>
                         <span
                             aria-hidden="true"
-                            className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+                            className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
                         />
-                        <span>Connexion en cours...</span>
+                        Connexion en cours…
                     </>
                 ) : (
-                    "Se connecter"
+                    'Se connecter'
                 )}
             </button>
         </form>

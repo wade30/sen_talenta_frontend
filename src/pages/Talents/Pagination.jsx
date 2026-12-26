@@ -5,34 +5,36 @@ export default function Pagination({ current = 1, totalPages = 1, onPageChange }
     const isLastPage = current >= totalPages;
 
     return (
-        <div className="w-full flex items-center justify-between pt-6 border-t border-slate-200 dark:border-slate-800">
-            {/* Précédent */}
+        <nav
+            aria-label="Pagination"
+            className="flex w-full items-center justify-between border-t border-[var(--st-line)] pt-6"
+        >
             <button
+                type="button"
                 disabled={isFirstPage}
                 onClick={() => onPageChange(current - 1)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:hover:text-slate-500 transition-colors cursor-pointer disabled:cursor-not-allowed group"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--st-line)] bg-[var(--st-card)] px-4 text-[12px] font-semibold text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)] disabled:cursor-not-allowed disabled:opacity-35"
                 aria-label="Page précédente"
             >
-                <HiOutlineArrowNarrowLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
-                <span>Précédent</span>
+                <HiOutlineArrowNarrowLeft size={15} aria-hidden="true" />
+                Précédent
             </button>
 
-            {/* Compteur Central */}
-            <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500 tracking-wide select-none">
-                Page <span className="text-slate-950 dark:text-white font-bold">{current}</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--st-muted)]">
+                Page <span className="font-bold text-[var(--st-ink)]">{current}</span>
                 {totalPages > 1 && ` / ${totalPages}`}
             </span>
 
-            {/* Suivant */}
             <button
+                type="button"
                 disabled={isLastPage}
                 onClick={() => onPageChange(current + 1)}
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wide text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white disabled:opacity-30 disabled:hover:text-slate-500 transition-colors cursor-pointer disabled:cursor-not-allowed group"
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-[var(--st-line)] bg-[var(--st-card)] px-4 text-[12px] font-semibold text-[var(--st-ink)] transition-colors hover:border-[var(--st-ink)] disabled:cursor-not-allowed disabled:opacity-35"
                 aria-label="Page suivante"
             >
-                <span>Suivant</span>
-                <HiOutlineArrowNarrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                Suivant
+                <HiOutlineArrowNarrowRight size={15} aria-hidden="true" />
             </button>
-        </div>
+        </nav>
     );
 }

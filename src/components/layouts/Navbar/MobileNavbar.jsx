@@ -1,6 +1,6 @@
 
 import { useEffect, useRef } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
     HiOutlineX,
     HiOutlineUser,
@@ -21,6 +21,7 @@ export default function MobileNavbar({
 
     const { pathname } = useLocation();
     const navigate = useNavigate();
+    const dialogueRef = useRef(null);
     const fermerRef = useRef(null);
 
     // Fermer le menu après un changement de page.
@@ -28,30 +29,31 @@ export default function MobileNavbar({
         onClose();
     }, [pathname, onClose]);
 
-    // Gestion du clavier et du défilement.
     useEffect(() => {
         if (!ouvert) return undefined;
 
-        const surTouche = (event) => {
-            if (event.key === "Escape") {
-                onClose();
-            }
+        const dialogue = dialogueRef.current;
+        const grandEcran = window.matchMedia("(min-width: 64rem)");
+        if (grandEcran.matches) {
+            onClose();
+            return undefined;
+        }
+        const adapterAuFormat = (event) => {
+            if (event.matches) onClose();
         };
 
-        document.addEventListener("keydown", surTouche);
-
         const ancienOverflow = document.body.style.overflow;
+        dialogue.showModal();
         document.body.style.overflow = "hidden";
-
         fermerRef.current?.focus();
+        grandEcran.addEventListener("change", adapterAuFormat);
 
         return () => {
-            document.removeEventListener("keydown", surTouche);
+            grandEcran.removeEventListener("change", adapterAuFormat);
+            dialogue.close();
             document.body.style.overflow = ancienOverflow;
         };
     }, [ouvert, onClose]);
-
-    if (!ouvert) return null;
 
     const ouvrirProfil = () => {
         const destination = profilePathFor(user);
@@ -68,33 +70,33 @@ export default function MobileNavbar({
     ];
 
     return (
-        <div
-            className="fixed inset-0 z-[60] lg:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu de navigation"
+        <dialog
+            ref={dialogueRef}
+            id="talenta-menu-mobile"
+            className="talenta-menu-mobile"
+            aria-labelledby="talenta-menu-mobile-titre"
+            onCancel={(event) => {
+                event.preventDefault();
+                onClose();
+            }}
+            onClick={(event) => {
+                if (event.target === event.currentTarget) onClose();
+            }}
         >
-            <button
-                type="button"
-                className="absolute inset-0 h-full w-full cursor-default bg-slate-950/70"
-                onClick={onClose}
-                aria-label="Fermer le menu de navigation"
-            />
-
-            <div className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col overflow-y-auto bg-white p-5 shadow-2xl dark:bg-slate-950">
+            <div className="talenta-menu-mobile__contenu">
                 <div className="flex items-center justify-between">
-                    <span className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
-                        Menu
-                    </span>
+                    <h2 id="talenta-menu-mobile-titre" className="font-display text-2xl font-semibold">
+                        Menu de navigation
+                    </h2>
 
                     <button
                         ref={fermerRef}
                         type="button"
                         onClick={onClose}
                         aria-label="Fermer le menu"
-                        className="grid size-10 place-items-center rounded-xl hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:hover:bg-slate-800"
+                        className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-[var(--st-clay)]"
                     >
-                        <HiOutlineX size={22} />
+                        <HiOutlineX size={22} aria-hidden="true" />
                     </button>
                 </div>
 
@@ -102,25 +104,26 @@ export default function MobileNavbar({
                     className="mt-4 flex flex-1 flex-col gap-1"
                     aria-label="Navigation mobile"
                 >
-                    {liensNavigation.map((l, index) => (
-                        <Link
-                            key={`${l.href}-${index}`}
+                    {liensNavigation.map((l) => (
+                        <NavLink
+                            key={l.href}
                             to={l.href}
+                            end={l.href === "/"}
                             onClick={onClose}
-                            className="rounded-xl px-3 py-3 text-lg font-semibold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-100 dark:hover:bg-slate-800"
+                            className="talenta-menu-mobile__lien"
                         >
                             {l.label}
-                        </Link>
+                        </NavLink>
                     ))}
                 </nav>
 
-                <div className="grid gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+                <div className="mt-4 grid gap-2 border-t border-[var(--st-line)] pt-4">
                     {isAuthenticated ? (
                         <>
                             <button
                                 type="button"
                                 onClick={ouvrirProfil}
-                                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left font-semibold text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-100 dark:hover:bg-slate-800"
+                                className="talenta-menu-mobile__lien w-full gap-3 text-left"
                             >
                                 <HiOutlineUser size={20} />
                                 Mon profil
@@ -156,6 +159,7 @@ export default function MobileNavbar({
                     )}
                 </div>
             </div>
-        </div>
+        </dialog>
     );
 }
+

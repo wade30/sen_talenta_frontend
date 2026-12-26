@@ -3,22 +3,39 @@ import { HiOutlineUserGroup } from 'react-icons/hi';
 
 function Speakers({ list = [] }) {
     return (
-        <section className="space-y-4">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <HiOutlineUserGroup className="text-amber-500" size={20} /> Intervenants & Keynotes
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section aria-labelledby="event-intervenants" className="space-y-5">
+            <div className="flex items-center justify-between gap-4 border-t border-[var(--st-line)] pt-6">
+                <h2
+                    id="event-intervenants"
+                    className="st-kicker flex items-center gap-2 text-[var(--st-terra)]"
+                >
+                    <HiOutlineUserGroup size={16} aria-hidden="true" />
+                    Intervenants &amp; keynotes
+                </h2>
+                <span className="st-num text-[var(--st-muted)]">
+                    {String(list.length).padStart(2, '0')}
+                </span>
+            </div>
+
+            <div className="grid gap-3 sm:grid-cols-3">
                 {list.map((speaker, idx) => (
-                    <div key={idx} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-center space-y-2">
-                        <div className="w-16 h-16 rounded-2xl bg-slate-800 mx-auto border border-amber-500/30 flex items-center justify-center font-bold text-amber-500 text-lg">
+                    <article
+                        key={idx}
+                        className="rounded-[1.25rem] border border-[var(--st-line)] bg-[var(--st-card)] p-5"
+                    >
+                        <div className="st-arch-sm grid size-14 place-items-center overflow-hidden bg-[var(--st-clay)] font-display text-lg font-bold text-[var(--st-terra)]">
                             {speaker.avatar}
                         </div>
-                        <div>
-                            <h3 className="text-xs font-bold text-white">{speaker.name}</h3>
-                            <p className="text-[11px] text-amber-500 font-bold ">{speaker.role}</p>
-                            <p className="text-[11px] text-slate-400">{speaker.company}</p>
-                        </div>
-                    </div>
+                        <h3 className="mt-4 text-[14px] font-semibold leading-snug text-[var(--st-ink)]">
+                            {speaker.name}
+                        </h3>
+                        <p className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--st-terra)]">
+                            {speaker.role}
+                        </p>
+                        <p className="mt-1 text-[12px] leading-relaxed text-[var(--st-muted)]">
+                            {speaker.company}
+                        </p>
+                    </article>
                 ))}
             </div>
         </section>

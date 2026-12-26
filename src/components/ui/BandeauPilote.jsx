@@ -14,11 +14,11 @@ export default function BandeauPilote({ className = "" }) {
     return (
         <div
             role="note"
-            className={`flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-100 ${className}`}
+            className={`flex items-start gap-3 rounded-2xl border border-[var(--st-line)] bg-[var(--st-sun-soft)] p-4 text-[13px] leading-relaxed text-[var(--st-ink)] ${className}`}
         >
             <HiOutlineShieldCheck
-                size={20}
-                className="mt-0.5 shrink-0"
+                size={19}
+                className="mt-0.5 shrink-0 text-[var(--st-terra)]"
                 aria-hidden="true"
             />
 

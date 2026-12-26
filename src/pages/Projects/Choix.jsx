@@ -1,8 +1,22 @@
-/** Une option de filtre : bouton radio natif, donc accessible au clavier et lisible par les lecteurs d'écran. */
+/** Une option de filtre V3 : bouton radio natif, accessible au clavier. */
 export default function Choix({ nom, valeur, courant, onChange, children }) {
+    const actif = courant === valeur;
+
     return (
-        <label className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
-            <input type="radio" name={nom} checked={courant === valeur} onChange={() => onChange(valeur)} className="size-4 accent-blue-600" />
+        <label
+            className={`flex min-h-9 cursor-pointer items-center gap-2.5 rounded-md px-3 py-1.5 text-sm transition-colors focus-within:outline focus-within:outline-offset-2 focus-within:outline-[var(--st-terra)] ${
+                actif
+                    ? 'bg-[var(--st-forest)] text-[var(--st-on-forest)]'
+                    : 'text-[var(--st-muted)] hover:bg-[var(--st-clay)] hover:text-[var(--st-ink)]'
+            }`}
+        >
+            <input
+                type="radio"
+                name={nom}
+                checked={actif}
+                onChange={() => onChange(valeur)}
+                className="size-3.5 shrink-0 accent-[var(--st-terra)]"
+            />
             {children}
         </label>
     );

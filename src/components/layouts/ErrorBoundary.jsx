@@ -8,7 +8,7 @@ export default class ErrorBoundary extends Component {
     render() {
         if (!this.state.erreur) return this.props.children;
         return (
-            <div role="alert" className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-4 p-6 text-center">
+            <div role="alert" className="talenta-tisse mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center gap-4 p-6 text-center">
                 <div className="bande-wax w-24 rounded-full" aria-hidden="true" />
                 <h1 className="text-2xl font-extrabold">Un incident est survenu</h1>
                 <p className="text-slate-600 dark:text-slate-300">L’erreur a été signalée à l’équipe. Vous pouvez recharger la page ; vos données saisies ailleurs ne sont pas perdues.</p>
